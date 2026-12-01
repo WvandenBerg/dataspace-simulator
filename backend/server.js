@@ -619,6 +619,25 @@ app.patch('/api/dataspaces/:id', (req, res) => {
     res.json(dataspaceResponse(req.params.id));
 });
 
+// sim-agent holds its run in memory. It must end before the dataspace it acts in changes
+// under it. Without AGENT_URL nobody runs an agent, and a sim-agent that is down has no run.
+const AGENT_URL = process.env.AGENT_URL || null;
+
+async function stopAgentRun(dataspaceId, reason) {
+    if (!AGENT_URL) return;
+    try {
+        const res = await fetch(`${AGENT_URL}/run/stop`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dataspaceId, reason }),
+            signal: AbortSignal.timeout(5000),
+        });
+        if (!res.ok) throw new Error(`answered ${res.status}`);
+    } catch (err) {
+        console.warn(`Could not stop the agent's run in ${dataspaceId}: ${err.message}`);
+    }
+}
+
 // Fuseki goes first: if it is unreachable, nothing is removed and the user can retry.
 async function clearDataspace(dataspaceId, options) {
     await dropDataspaceGraphs(dataspaceId);
@@ -638,6 +657,7 @@ async function dropDataspaceGraphs(dataspaceId) {
 
 app.delete('/api/dataspaces/:id', async (req, res) => {
     if (!db.getDataspace(req.params.id)) return res.status(404).json({ error: 'Dataspace not found' });
+    await stopAgentRun(req.params.id, 'dataspace deleted');
     try {
         await clearDataspace(req.params.id, { removeEntry: true });
     } catch (err) {
@@ -652,6 +672,7 @@ app.post('/api/dataspaces/:id/reset', async (req, res) => {
     if (!row) return res.status(404).json({ error: 'Dataspace not found' });
     const scenario = row.scenario_id ? scenarios.getScenario(row.scenario_id) : null;
     if (row.scenario_id && !scenario) return res.status(409).json({ error: `Scenario ${row.scenario_id} no longer exists` });
+    await stopAgentRun(row.dataspace_id, 'dataspace reset');
     try {
         await clearDataspace(row.dataspace_id);
     } catch (err) {
