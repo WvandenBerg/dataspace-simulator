@@ -173,7 +173,9 @@ Request body fields:
 - `POST /transfer`
 
 ### Dataspaces
-- `GET /dataspaces`: each with its scenario and its participant and asset counts
+- `GET /dataspaces`: each with its scenario, its participant and asset counts, and its
+  scenario's agent participant (`agent: { participantId, name, mission }`, or `null`).
+  `participantId` is the node id in that dataspace. No LLM setting is ever included.
 - `POST /dataspaces` with `{ name, scenarioId? }`: creates it and loads the scenario
 - `PATCH /dataspaces/:id` with `{ name }`
 - `POST /dataspaces/:id/reset`: back to its scenario, or empty without one
