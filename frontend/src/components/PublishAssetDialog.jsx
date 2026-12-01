@@ -524,10 +524,19 @@ export default function PublishAssetDialog({
                         >
                             <input ref={fileRef} type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" onChange={e => pick(e.target.files[0])} style={{ display: 'none' }} disabled={mode === 'edit'} />
                             {file
-                                ? <>{(file.name.toLowerCase().endsWith('.json') || file.type === 'application/json') ? <FileJson size={28} color="#10b981" /> : <FileText size={28} color="#10b981" />}<p style={{ margin: '6px 0 1px', fontWeight: 500, color: 'var(--text-secondary)', fontSize: '0.88rem' }}>{file.name}</p><p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.72rem' }}>{(file.size / 1024).toFixed(1)} KB{mode === 'edit' ? '  ·  File cannot be changed' : ''}</p></>
-                                : <><Upload size={26} color={dragging ? '#3b82f6' : 'var(--text-muted)'} /><p style={{ margin: '6px 0 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>Drop JSON, CSV or TXT or click to select</p></>
+                                ? <>{(file.name.toLowerCase().endsWith('.json') || file.type === 'application/json') ? <FileJson size={28} color="#10b981" /> : <FileText size={28} color="#10b981" />}<p style={{ margin: '6px 0 1px', fontWeight: 500, color: 'var(--text-secondary)', fontSize: '0.88rem' }}>{file.name}</p><p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.72rem' }}>{(file.size / 1024).toFixed(1)} KB{mode === 'edit' ? '  ·  File cannot be changed' : ''}</p></>                                : <><Upload size={26} color={dragging ? '#3b82f6' : 'var(--text-muted)'} /><p style={{ margin: '6px 0 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>Drop JSON, CSV or TXT or click to select</p></>
                             }
                         </div>
+
+                        {/* Read-only preview of the stored content when editing */}
+                        {mode === 'edit' && initialAsset?.content && (
+                            <details style={{ marginTop: '-10px', marginBottom: '18px' }}>
+                                <summary style={{ ...lbl, cursor: 'pointer' }}>Show content</summary>
+                                <pre style={{ ...inp, margin: '6px 0 0', maxHeight: '240px', overflow: 'auto', whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '0.75rem' }}>
+                                    {String(initialAsset.content)}
+                                </pre>
+                            </details>
+                        )}
 
                         {/* Title + Description */}
                         <div style={{ marginBottom: '12px' }}>
