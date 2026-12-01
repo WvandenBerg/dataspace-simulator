@@ -190,7 +190,7 @@ Besides those it can declare:
 
 The agent's LLM is not scenario data, since it differs per machine and needs a key. Set it in
 `.env` (see `.env.example`): `AGENT_LLM_BASE_URL` and `AGENT_LLM_MODEL` default to Ollama on
-the host with `qwen3:32b`. For a shared server, also set `AGENT_LLM_API_KEY_HEADER` and
+the host with `qwen3.8:27b`. For a shared server, also set `AGENT_LLM_API_KEY_HEADER` and
 `AGENT_LLM_API_KEY`. Only the agent service receives these.
 
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
