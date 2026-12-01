@@ -35,6 +35,22 @@ function validationProblems(scenario) {
         }
     }
 
+    // One agent for now: an object, not a list. Several would arrive as a
+    // separate `agents` list, so this shape does not have to change for them.
+    if (scenario.agent !== undefined) {
+        const agent = scenario.agent;
+        if (agent === null || typeof agent !== 'object' || Array.isArray(agent)) {
+            problems.push('"agent" must be an object with "participantId" and "mission"');
+        } else {
+            if (!participantIds.has(agent.participantId)) {
+                problems.push(`agent names participantId "${agent.participantId}", which is not a participant`);
+            }
+            if (typeof agent.mission !== 'string' || !agent.mission.trim()) {
+                problems.push('agent needs a non-empty "mission"');
+            }
+        }
+    }
+
     if (scenario.catalogExport !== undefined) {
         const file = catalogExportFile(scenario);
         if (!file || !fs.existsSync(file)) {
@@ -92,7 +108,18 @@ function listScenarios() {
         participantCount: s.participants.length,
         assetCount: s.assets.length,
         participants: s.participants,
+        agent: s.agent ? { participantId: s.agent.participantId, mission: s.agent.mission } : null,
     }));
+}
+
+// The agent participant as it exists in one dataspace, under its scoped node id.
+function agentFor(scenario, dataspaceId) {
+    if (!scenario?.agent) return null;
+    return {
+        participantId: scopedId(dataspaceId, scenario.agent.participantId),
+        name: participantName(scenario, scenario.agent.participantId),
+        mission: scenario.agent.mission,
+    };
 }
 
 function getScenario(id) {
@@ -162,6 +189,7 @@ module.exports = {
     DEFAULT_SCENARIO_ID,
     listScenarios,
     getScenario,
+    agentFor,
     participantName,
     catalogExportFile,
     scenarioFile,
