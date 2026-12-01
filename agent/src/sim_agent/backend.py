@@ -26,6 +26,9 @@ class BackendClient:
         response = await self._client.get("/api/health", timeout=CHECK_TIMEOUT_S)
         response.raise_for_status()
 
+    async def dataspaces(self) -> list[dict[str, Any]]:
+        return await self._request("GET", "/api/dataspaces")
+
     async def nodes(self) -> list[dict[str, Any]]:
         return await self._request("GET", "/api/nodes")
 
