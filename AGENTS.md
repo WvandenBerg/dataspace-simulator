@@ -106,7 +106,7 @@ sidebar, to see a scenario as it now is.
 
 Code style, commits, branches, issues and pull requests are defined in
 `CODING_STANDARDS.md`. Follow it. Agent commits end with a
-`Co-Authored-By: <model> <noreply@anthropic.com>` trailer.
+`Co-Authored-By` trailer (either form is accepted, see its section 1).
 
 ## 6) Checks before committing
 

@@ -15,7 +15,7 @@ Conventional Commits, one concern per commit.
 
 <body, optional>
 
-Co-Authored-By: <model> <noreply@anthropic.com>
+Co-Authored-By: <agent trailer, see below>
 ```
 
 - **Types:** `feat`, `fix`, `docs`, `refactor`, `perf`, `chore`, `test`, `style`.
@@ -26,7 +26,11 @@ Co-Authored-By: <model> <noreply@anthropic.com>
   not the files touched.
 - **Body:** only when the *why* is not obvious from the subject (cause, measurement, trade-off).
   Wrap at 72. Do not restate the diff.
-- **Trailer:** a commit written by an agent ends with `Co-Authored-By: <model> <noreply@anthropic.com>`.
+- **Trailer:** a commit written by an agent ends with one of two accepted forms, the
+  agent's own default:
+  - `Co-Authored-By: <model> <noreply@anthropic.com>` (Claude, as in the history)
+  - `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` (GitHub Copilot)
+
   Human commits have no trailer.
 - **One concern per commit.** Split mixed changes. Docs that describe a feature go in their own
   `docs:` commit at the end of the branch, as the history does.
