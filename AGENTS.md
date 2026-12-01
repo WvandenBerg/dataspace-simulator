@@ -104,43 +104,11 @@ sidebar, to see a scenario as it now is.
 
 ## 5) Conventions
 
-**Language.** Write new code, comments and identifiers in English. Much of the existing
-codebase carries German comments from earlier development — leave them as they are unless
-you are already rewriting that code for another reason. Do not open a translation pass
-uninvited. German in demo *data* (participant tags, locations) is intentional.
+Code style, commits, branches, issues and pull requests are defined in
+`CODING_STANDARDS.md`. Follow it. Agent commits end with a
+`Co-Authored-By: <model> <noreply@anthropic.com>` trailer.
 
-**Comments.** Prefer code that does not need one. Where a comment earns its place, explain
-*why*, not *what*.
-
-**Style.** Match the surrounding file — it mixes inline styles and CSS classes; follow
-whichever the file already uses. Theme via the CSS custom properties in `Components.css`;
-never hardcode colours that only work in one theme.
-
-**Verify before claiming.** This project rewards checking. Probe the running stack over HTTP
-rather than inferring behaviour from source, and say plainly which you did.
-
-## 6) Commits
-
-Conventional Commits. **Keep messages brief.**
-
-```
-<type>: <subject>
-```
-
-- Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`.
-- Subject in the imperative, lowercase, no trailing period.
-- Body only when the *why* is not obvious. Wrap at 72 characters.
-- One concern per commit. Split mixed changes rather than bundling them.
-- Commits written by an agent end with a `Co-Authored-By: <model> <noreply@anthropic.com>`
-  trailer.
-
-```
-feat: add zoom in/out buttons to the canvas
-fix: apply policy filtering to catalog browse
-chore: translate German comments to English
-```
-
-## 7) Checks before committing
+## 6) Checks before committing
 
 ```bash
 cd frontend && npx eslint src        # 59 problems is the known baseline — do not add to it
