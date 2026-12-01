@@ -5,7 +5,7 @@ This document describes the technical design and runtime behavior of the standal
 
 ## 1) System overview
 
-The simulator consists of four containers:
+The simulator consists of five containers:
 
 | Service | Tech | Responsibility | Port |
 |---|---|---|---|
@@ -13,6 +13,7 @@ The simulator consists of four containers:
 | `sim-backend` | Node.js + Express | API, persistence orchestration, policy checks, state machine | 3001 |
 | `sim-fuseki` | Apache Jena Fuseki | RDF graph storage, SPARQL queries | 3030 |
 | `sim-validator` | Python, pyshacl | SHACL validation of catalog entries (Semantic Treehouse's json-ld-validator) | 8000 |
+| `sim-agent` | Python, FastAPI | Runs the scenario's agent participant with an OpenAI-compatible LLM | 8000 |
 
 High-level data flow:
 1. Frontend triggers backend APIs.
@@ -88,6 +89,19 @@ Negotiation states:
 Transfer states:
 - `STARTED -> COMPLETED`
 - `TERMINATED` on failure
+
+### `agent/` (`sim-agent`)
+
+A Python service, managed with uv, that will run the scenario's agent participant. It calls
+the dataspace only through `sim-backend`'s API.
+
+- `config.py`: settings from the `AGENT_LLM_*` variables and `BACKEND_URL`
+- `llm.py`: client for `/v1/chat/completions` with native tool calling. Sends the API key
+  in the configured header. Raises `LLMError` with a readable message when the LLM is
+  unreachable or answers with an error; nothing retries, so a run stops on it.
+- `backend.py`: HTTP client for `sim-backend`
+- `app.py`: `GET /health`, 200 when the LLM offers the configured model and `sim-backend`
+  answers, 503 with the reason otherwise. Never includes the API key.
 
 ## 3) Frontend modules
 
