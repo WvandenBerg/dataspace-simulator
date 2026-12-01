@@ -200,6 +200,18 @@ API with native tool calling, so Ollama, llama.cpp and vLLM on the host work, an
 remote server. `GET /health` on port 4050 reports whether the LLM answers and offers the
 model, and whether `sim-backend` answers. An LLM that fails is reported, never retried.
 
+Until the UI has controls for it, run the agent through the service's API:
+
+```bash
+curl -s -X POST localhost:4050/run -H 'Content-Type: application/json' -d '{"dataspaceId":"demo"}'
+curl -s localhost:4050/run                    # status, steps, and the answer once finished
+curl -s -X POST localhost:4050/run/pause      # or /run/resume, /run/stop
+docker compose logs -f sim-agent              # each step: what the model says and calls
+```
+
+The run ends when the agent calls `finish` with its answer, or when it is stopped. Resetting
+or deleting the dataspace stops it too. There is no step or time limit.
+
 To run it outside Docker, with [uv](https://docs.astral.sh/uv/):
 
 ```bash

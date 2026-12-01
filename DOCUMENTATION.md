@@ -92,7 +92,7 @@ Transfer states:
 
 ### `agent/` (`sim-agent`)
 
-A Python service, managed with uv, that will run the scenario's agent participant. It calls
+A Python service, managed with uv, that runs the scenario's agent participant. It calls
 the dataspace only through `sim-backend`'s API.
 
 - `config.py`: settings from the `AGENT_LLM_*` variables and `BACKEND_URL`
@@ -101,8 +101,29 @@ the dataspace only through `sim-backend`'s API.
   unreachable or answers with an error; nothing retries, so a run stops on it.
 - `backend.py`: HTTP client for `sim-backend`. Raises `BackendError` when it is unreachable
   or answers with an error.
-- `app.py`: `GET /health`, 200 when the LLM offers the configured model and `sim-backend`
-  answers, 503 with the reason otherwise. Never includes the API key.
+- `app.py`: the HTTP API.
+  - `GET /health`: 200 when the LLM offers the configured model and `sim-backend` answers,
+    503 with the reason otherwise. Never includes the API key.
+  - `GET /run`: `{ run }`, the active run or the last one that ended, `null` before the
+    first. A run has `id`, `status`, `dataspaceId`, `participant { id, name }`, `mission`,
+    `steps` (model calls), `startedAt`, `endedAt`, `answer`, `error` and `stopReason`.
+  - `POST /run` with `{ dataspaceId }`: starts that dataspace's agent on its mission. 201,
+    or 409 while a run is active or when the dataspace has no agent, 404 for an unknown
+    dataspace, and 503 until `sim-backend` and the LLM answer.
+  - `POST /run/pause` and `POST /run/resume`: 409 when the run is not in a state to.
+  - `POST /run/stop` with an optional `{ dataspaceId, reason }`: ends the active run, only
+    if it is in that dataspace when one is given. `{ run, stopped }`, where `stopped` says
+    whether a run ended.
+- `runner.py`: the run. A loop of model calls with the messages in memory: each step calls
+  the model with the tools, runs the tool calls it asks for in order, and feeds back the
+  results. A reply without tool calls is answered with a reminder to continue or finish.
+  - Status: `running`, `pausing` (until the current step ends), `paused`, then `finished`
+    (the agent called `finish`), `stopped` or `failed` (the LLM failed, with `error`).
+  - Stop cancels the loop, including a model call in flight. There is no step or time
+    budget, so stop is the only way to end a run that does not finish.
+  - One run at a time. Nothing is persisted: restarting `sim-agent` ends the run, and
+    nothing resumes it.
+  - Each step is logged: what the model says, and each tool call with its arguments.
 - `tools/`: what the model may call, as the agent's participant.
   - `registry.py`: a `Tool` gives its JSON-schema definition and runs a call. A `Toolbox`
     holds the agent's tools; a new capability is a `Tool` registered there. `call()` turns
@@ -117,6 +138,7 @@ the dataspace only through `sim-backend`'s API.
       standards come from the hub's profiles, only while the hub runs and the profile names a
       data-standard field. Its definition is rebuilt for every request.
     - Free text matches as one phrase.
+  - `finish.py`: `finish` with the agent's `answer`, which ends its run.
   - `compact.py`: keeps output small for the model. Record keys become CURIEs, text is cut to
     300 characters, and IRIs stay whole so a filter can match them. A catalog shows at most
     15 entries and a search at most 10 results, each with the total.
@@ -215,6 +237,9 @@ Request body fields:
 - `PATCH /dataspaces/:id` with `{ name }`
 - `POST /dataspaces/:id/reset`: back to its scenario, or empty without one
 - `DELETE /dataspaces/:id`: removes it with everything it holds, in SQLite and Fuseki
+
+Reset and delete first ask `sim-agent` (`AGENT_URL`) to stop a run in that dataspace. When
+it cannot be reached they log a warning and go ahead.
 
 ### Dataspace settings and validation
 - `GET /dataspaces/:id/settings`
@@ -318,6 +343,8 @@ Relevant environment variables:
 - `FUSEKI_USERNAME`
 - `FUSEKI_PASSWORD`
 - `VALIDATOR_URL`
+- `AGENT_URL` (backend): where `sim-agent` listens, to stop its run when a dataspace is
+  reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
 
 ## 11) Known limitations
