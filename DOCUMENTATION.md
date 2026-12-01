@@ -99,9 +99,30 @@ the dataspace only through `sim-backend`'s API.
 - `llm.py`: client for `/v1/chat/completions` with native tool calling. Sends the API key
   in the configured header. Raises `LLMError` with a readable message when the LLM is
   unreachable or answers with an error; nothing retries, so a run stops on it.
-- `backend.py`: HTTP client for `sim-backend`
+- `backend.py`: HTTP client for `sim-backend`. Raises `BackendError` when it is unreachable
+  or answers with an error.
 - `app.py`: `GET /health`, 200 when the LLM offers the configured model and `sim-backend`
   answers, 503 with the reason otherwise. Never includes the API key.
+- `tools/`: what the model may call, as the agent's participant.
+  - `registry.py`: a `Tool` gives its JSON-schema definition and runs a call. A `Toolbox`
+    holds the agent's tools; a new capability is a `Tool` registered there. `call()` turns
+    bad JSON, unknown tools or arguments, `ToolError` and `BackendError` into
+    `{"error": ...}`, so the model can correct itself.
+  - `browse.py`: the browse tools, the same data the UI shows for each action.
+    `list_participants` returns the other participants on the ring of the agent's
+    dataspace. `get_catalog` returns one provider's catalog from `GET /api/catalog`, which
+    accepts an id, the id without its dataspace prefix, or a name. `semantic_search` searches
+    all connected providers and leaves out the agent's own entries.
+    - Its filter fields come from the catalog profile, as fields some entry fills. Its data
+      standards come from the hub's profiles, only while the hub runs and the profile names a
+      data-standard field. Its definition is rebuilt for every request.
+    - Free text matches as one phrase.
+  - `compact.py`: keeps output small for the model. Record keys become CURIEs, text is cut to
+    300 characters, and IRIs stay whole so a filter can match them. A catalog shows at most
+    15 entries and a search at most 10 results, each with the total.
+
+  The catalog is whatever `GET /api/catalog` returns, which does not check access policy
+  (ISSUE-03).
 
 ## 3) Frontend modules
 
