@@ -48,6 +48,7 @@ Open:
 - Backend API: `http://localhost:4001`
 - Fuseki UI: `http://localhost:4030`
 - SHACL validator API: `http://localhost:4040/docs`
+- Agent service health: `http://localhost:4050/health`
 
 To reset to a clean first-run state (and re-apply demo seed data):
 
@@ -64,6 +65,7 @@ docker compose up -d --build
 | `sim-backend` | Node.js API, policy checks, state machine, persistence | 3001 |
 | `sim-fuseki` | RDF store and SPARQL endpoint for semantic metadata | 3030 |
 | `sim-validator` | Semantic Treehouse's SHACL validator (pyshacl), a published image | 8000 |
+| `sim-agent` | Runs the scenario's agent participant with an OpenAI-compatible LLM | 8000 |
 
 Persistence:
 - SQLite database inside backend container (`/data/simulator.db`), including dataspace
@@ -193,6 +195,23 @@ The agent's LLM is not scenario data, since it differs per machine and needs a k
 the host with `qwen3.8:27b`. For a shared server, also set `AGENT_LLM_API_KEY_HEADER` and
 `AGENT_LLM_API_KEY`. Only the agent service receives these.
 
+The agent service, `sim-agent`, speaks only the OpenAI-compatible `/v1/chat/completions`
+API with native tool calling, so Ollama, llama.cpp and vLLM on the host work, and so does a
+remote server. `GET /health` on port 4050 reports whether the LLM answers and offers the
+model, and whether `sim-backend` answers. An LLM that fails is reported, never retried.
+
+To run it outside Docker, with [uv](https://docs.astral.sh/uv/):
+
+```bash
+cd agent
+uv sync
+AGENT_LLM_BASE_URL=http://localhost:11434/v1 uv run sim-agent   # http://localhost:8000/health
+uv run ruff check && uv run ruff format --check
+```
+
+Outside Docker it reaches `sim-backend` at `http://localhost:4001`; set `BACKEND_URL`,
+`AGENT_HOST` or `AGENT_PORT` to change that.
+
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
 
 FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
@@ -303,6 +322,7 @@ simulator/
     validator.js         Checks a catalog against its profile with the SHACL validator
     scenarios.js         Scenario loading
     scenarios/           Scenario presets, with catalog-exports/ and catalog-profiles/
+  agent/                 sim-agent: Python (uv), runs a participant with an LLM
   frontend/
     src/
       components/        visualization and interaction components
