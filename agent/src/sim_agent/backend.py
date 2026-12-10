@@ -1,8 +1,19 @@
 """Client for sim-backend, the agent's only way into the dataspace."""
 
+from typing import Any
+from urllib.parse import quote
+
 import httpx
 
 from .config import CHECK_TIMEOUT_S, Settings
+
+
+class BackendError(Exception):
+    """sim-backend could not be reached or answered with an error."""
+
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class BackendClient:
@@ -15,5 +26,60 @@ class BackendClient:
         response = await self._client.get("/api/health", timeout=CHECK_TIMEOUT_S)
         response.raise_for_status()
 
+    async def nodes(self) -> list[dict[str, Any]]:
+        return await self._request("GET", "/api/nodes")
+
+    async def catalog(
+        self, dataspace_id: str, consumer_id: str, provider_id: str
+    ) -> list[dict[str, Any]]:
+        params = {
+            "dataspaceId": dataspace_id,
+            "consumerNodeId": consumer_id,
+            "providerNodeId": provider_id,
+        }
+        return await self._request("GET", "/api/catalog", params=params)
+
+    async def catalog_model(self, dataspace_id: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", f"/api/dataspaces/{quote(dataspace_id, safe='')}/catalog-model"
+        )
+
+    async def hub_profiles(self, dataspace_id: str) -> list[dict[str, Any]] | None:
+        """The hub's profiles, or None while the dataspace runs no hub."""
+        try:
+            return await self._request(
+                "GET", "/api/vocabhub/profiles", params={"dataspaceId": dataspace_id}
+            )
+        except BackendError as err:
+            if err.status == 409:
+                return None
+            raise
+
+    async def semantic_search(self, body: dict[str, Any]) -> dict[str, Any]:
+        return await self._request("POST", "/api/semantic/search", json=body)
+
     async def close(self) -> None:
         await self._client.aclose()
+
+    async def _request(self, method: str, path: str, **kwargs: Any) -> Any:
+        try:
+            response = await self._client.request(method, path, **kwargs)
+        except httpx.HTTPError as err:
+            raise BackendError(f"sim-backend is unreachable: {err or type(err).__name__}") from err
+        if response.is_error:
+            raise BackendError(
+                f"sim-backend answered {response.status_code} to {method} {path}: "
+                f"{_error_text(response)}",
+                status=response.status_code,
+            )
+        return response.json()
+
+
+def _error_text(response: httpx.Response) -> str:
+    try:
+        body = response.json()
+    except ValueError:
+        return response.text[:200]
+    if isinstance(body, dict):
+        return str(body.get("details") or body.get("error") or body)[:200]
+    return str(body)[:200]
