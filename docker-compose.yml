@@ -37,6 +37,7 @@ services:
       - AUTO_ACCEPT_NEGOTIATIONS=${AUTO_ACCEPT_NEGOTIATIONS:-true}
       - HEARTBEAT_TIMEOUT_MS=${HEARTBEAT_TIMEOUT_MS:-120000}
       - VALIDATOR_URL=http://sim-validator:8000
+      - AGENT_URL=http://sim-agent:8000
     volumes:
       - backend-data:/data
     depends_on:
