@@ -103,6 +103,11 @@ new profiles, and a dataspace that never chose one gets the first, so old entrie
 checked against a new profile. Reset the dataspace to its scenario, from its menu in the
 sidebar, to see a scenario as it now is.
 
+**The agent's run lives only in `sim-agent`'s memory.** Restarting or rebuilding `sim-agent`
+ends it, and nothing resumes it. The backend stops it, through `stopAgentRun`, before a reset
+or delete clears its dataspace. A new path that clears a dataspace must do the same, or the
+agent keeps acting on data that is gone.
+
 ## 5) Conventions
 
 Code style, commits, branches, issues and pull requests are defined in
@@ -124,6 +129,7 @@ There is no test suite. Verify behaviour against the running stack:
 
 ```bash
 curl -s localhost:4050/health                       # 503 unless the LLM and backend answer
+curl -s localhost:4050/run                          # the agent's run, see DOCUMENTATION.md
 curl -s localhost:4001/api/health
 curl -s "localhost:4001/api/catalog?consumerNodeId=<id>"
 curl -s -X POST localhost:4001/api/semantic/search \
