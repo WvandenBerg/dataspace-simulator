@@ -27,7 +27,7 @@
 <rect width="1150" height="830" fill="#ffffff"/>
 <g id="legend">
   <line x1="30" y1="22" x2="62" y2="22" class="ex" stroke-width="2"/><text x="70" y="26" class="t">EXISTING</text><text x="138" y="26" class="s">on main or in use</text>
-  <line x1="270" y1="22" x2="302" y2="22" class="pr" stroke-width="2"/><text x="310" y="26" class="t">PR</text><text x="332" y="26" class="s">open stack #18 → #19 → #21 → #22</text>
+  <line x1="270" y1="22" x2="302" y2="22" class="pr" stroke-width="2"/><text x="310" y="26" class="t">MERGED</text><text x="372" y="26" class="s">stack #18 → #19 → #21 → #22</text>
   <line x1="560" y1="22" x2="592" y2="22" class="pp" stroke-width="2"/><text x="600" y="26" class="t">PROPOSED</text><text x="682" y="26" class="s">needed for the KIP scope (milestones on GitHub)</text>
 </g>
 <g transform="translate(0,40)">

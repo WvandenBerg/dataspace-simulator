@@ -7,8 +7,8 @@ in the GitHub milestones and issues.
 ![Architecture: agents reach the dataspace through a participant MCP gateway](architecture.svg)
 
 The colours show the status at the time of writing: blue exists on `main` or is in use, orange
-is in the open pull requests #18–#22, purple is proposed. Update the image (and this text) in the
-same pull request that changes the architecture.
+came in with the merged pull requests #18–#22 and is restructured or parked as shown, purple is
+proposed. Update the image (and this text) in the same pull request that changes the architecture.
 
 ## Components
 
