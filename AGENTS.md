@@ -22,6 +22,8 @@ Start with `docker compose up -d --build`. See `README.md` and `DOCUMENTATION.md
   cause is often not where the symptom appears.
 - `USER-STORIES.md` — what the simulator should do, including the Vocabulary Hub alignment
   extension (US-6) that the project is building toward.
+- `docs/architecture.md` — how AI agents act as participants (MCP gateway, agent clients,
+  Semantic Treehouse) and why. Read it before working on `agent/` or agent issues.
 
 ## 3) Project provenance — this matters
 
