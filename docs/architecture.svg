@@ -7,7 +7,7 @@
   .s { fill: #59636e; font-size: 10.5px; }
   .tag { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; }
   .ex { stroke: #2563eb; }
-  .pr { stroke: #d97706; stroke-dasharray: 7 4; }
+  .pr { stroke: #FF0000; stroke-dasharray: 7 4; }
   .pp { stroke: #9333ea; stroke-dasharray: 2 4; }
   rect.ex, rect.pr, rect.pp { fill: #f6f8fa; stroke-width: 1.5; }
   rect.role { fill: none; }
@@ -27,8 +27,8 @@
 <rect width="1150" height="830" fill="#ffffff"/>
 <g id="legend">
   <line x1="30" y1="22" x2="62" y2="22" class="ex" stroke-width="2"/><text x="70" y="26" class="t">EXISTING</text><text x="138" y="26" class="s">on main or in use</text>
-  <line x1="270" y1="22" x2="302" y2="22" class="pr" stroke-width="2"/><text x="310" y="26" class="t">MERGED</text><text x="372" y="26" class="s">stack #18 → #19 → #21 → #22</text>
-  <line x1="560" y1="22" x2="592" y2="22" class="pp" stroke-width="2"/><text x="600" y="26" class="t">PROPOSED</text><text x="682" y="26" class="s">needed for the KIP scope (milestones on GitHub)</text>
+  <line x1="270" y1="22" x2="302" y2="22" class="pp" stroke-width="2"/><text x="310" y="26" class="t">NEW</text><text x="372" y="26" class="s">needed for the KIP 2026 scope </text>
+  <line x1="560" y1="22" x2="592" y2="22" class="pr" stroke-width="2"/><text x="600" y="26" class="t">OUT OF SCOPE</text><text x="700" y="26" class="s">Related but not in scope for this KIP</text>
 </g>
 <g transform="translate(0,40)">
 
@@ -53,7 +53,7 @@
 
   <rect class="actor" x="30" y="148" width="190" height="102" rx="16"/>
   <circle class="icon" cx="202" cy="163" r="5"/><path class="icon" d="M194,179 a8,8 0 0 1 16,0"/>
-  <text x="44" y="174" class="t">Domain expert</text>
+  <text x="44" y="174" class="t">Participant (Domain exp.)</text>
   <text x="44" y="191" class="s">one per participant; answers</text>
   <text x="44" y="206" class="s">ask_domain_expert questions:</text>
   <text x="44" y="221" class="s">· OpenCode: elicitation form</text>
@@ -67,8 +67,8 @@
   <text x="42" y="375" class="s">setup: a folder per participant</text>
   <text x="42" y="390" class="s">tools: deny all, allow MCP only</text>
 
-  <rect class="pp" x="30" y="418" width="190" height="110" rx="6"/>
-  <text x="42" y="438" class="tag tpp">PARKED · MCP OFF BY ORG</text>
+  <rect class="pr" x="30" y="418" width="190" height="110" rx="6"/>
+  <text x="42" y="438" class="tag ">PARKED · MCP OFF BY ORG</text>
   <text x="42" y="456" class="t">Copilot clients</text>
   <text x="42" y="473" class="s">VS Code, Copilot CLI,</text>
   <text x="42" y="488" class="s">Copilot SDK runner (draft)</text>
@@ -86,9 +86,8 @@
   <rect class="ex" x="265" y="62" width="270" height="96" rx="6"/>
   <text x="277" y="82" class="tag tex">EXISTING</text>
   <text x="277" y="100" class="t">sim-frontend · React · :4000</text>
-  <text x="277" y="117" class="s">map, catalogs, search, negotiation</text>
-  <text x="277" y="132" class="s tpp">later: run controls, expert answers → sim-runner</text>
-  <text x="277" y="147" class="s tpr">#15/#16 timeline + animation: parked</text>
+  <text x="277" y="117" class="s">catalogs, search, negotiation</text>
+  
 
   <rect class="ex" x="555" y="62" width="130" height="96" rx="6"/>
   <text x="567" y="82" class="tag tex">EXISTING</text>
@@ -106,18 +105,16 @@
   <text x="277" y="224" class="t">sim-backend · Node/Express · :4001 · SQLite</text>
   <text x="277" y="242" class="s">REST API without auth: only the gateway calls it on behalf of agents</text>
   <text x="277" y="258" class="s">policy engine · negotiation · transfer · semantic search · vocabhub.js (STH export)</text>
-  <text x="277" y="275" class="s tpr">PR #18: scenario agent block { participantId, mission }</text>
-  <text x="277" y="291" class="s tpr">PR #22: tells sim-runner to stop on dataspace delete / reset</text>
 
   <!-- sim-gateway -->
   <rect class="pp" x="265" y="322" width="545" height="178" rx="6"/>
-  <text x="277" y="341" class="tag tpp">PROPOSED · TOOLBOX MOVED FROM PR #21</text>
+  <text x="277" y="341" class="tag tpp">TOOLBOX MOVED FROM SIM-RUNNER</text>
   <text x="277" y="359" class="t">sim-gateway · participant MCP gateway · /mcp (FastMCP)</text>
   <text x="277" y="376" class="s">token per participant → its own dataspace view; enforces policies (ISSUE-03)</text>
   <text x="277" y="391" class="s">logs every tool call, whichever runner made it (incl. expert questions)</text>
 
-  <rect class="pr" x="281" y="404" width="160" height="82" rx="5"/>
-  <text x="293" y="422" class="t">Toolbox (PR #21)</text>
+  <rect class="pp" x="281" y="404" width="160" height="82" rx="5"/>
+  <text x="293" y="422" class="t">Toolbox</text>
   <text x="293" y="438" class="s">list_participants</text>
   <text x="293" y="452" class="s">get_catalog</text>
   <text x="293" y="466" class="s">semantic_search</text>
@@ -135,7 +132,7 @@
 
   <!-- sim-runner -->
   <rect class="pr" x="265" y="530" width="545" height="215" rx="6"/>
-  <text x="277" y="549" class="tag tpr">PR #22 (+ #19) · RESTRUCTURED · PARKED UNTIL AFTER THE KIP</text>
+  <text x="277" y="549" class="tag tpr">RESTRUCTURED · PARKED UNTIL AFTER THE KIP</text>
   <text x="277" y="567" class="t">sim-runner · built-in runner with its own agent loop</text>
   <text x="277" y="583" class="s">an MCP client of the gateway, like the runners on the left</text>
 
@@ -169,7 +166,7 @@
   <text x="887" y="322" class="s">catalogue export (PROF / ADMS-AP)</text>
 
   <rect class="pr" x="875" y="620" width="255" height="120" rx="6"/>
-  <text x="887" y="640" class="tag tpr">PR #19: AGENT_LLM_* SETTINGS</text>
+  <text x="887" y="640" class="tag">AGENT_LLM_* SETTINGS</text>
   <text x="887" y="658" class="t">LLM (OpenAI-compatible)</text>
   <text x="887" y="676" class="s">default: Ollama on host,</text>
   <text x="887" y="690" class="s">qwen3.8:27b (big GPU)</text>
