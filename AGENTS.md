@@ -2,7 +2,7 @@
 
 ## 1) What this project is
 
-A standalone, local dataspace simulator for research and teaching. Four containers:
+A standalone, local dataspace simulator for research and teaching. Five containers:
 
 | Service | Role | Host port |
 |---|---|---|
@@ -10,6 +10,7 @@ A standalone, local dataspace simulator for research and teaching. Four containe
 | `sim-backend` | Node/Express API, policy engine, state machine, SQLite | 4001 |
 | `sim-fuseki` | Apache Jena Fuseki, RDF/DCAT store queried with SPARQL | 4030 |
 | `sim-validator` | Semantic Treehouse's SHACL validator (pyshacl), published image | 4040 |
+| `sim-agent` | Python (FastAPI) service that runs a participant with an LLM | 4050 |
 
 The semantic layer is real: metadata genuinely becomes RDF, is stored in named graphs
 partitioned by publisher and dataspace, and is queried with SPARQL. It is not mocked.
@@ -113,6 +114,7 @@ Code style, commits, branches, issues and pull requests are defined in
 ```bash
 cd frontend && npx eslint src        # 59 problems is the known baseline — do not add to it
 cd frontend && npx vite build        # must succeed
+cd agent && uv run ruff check && uv run ruff format --check
 ```
 
 The backend's dependencies only exist in its Docker image, so check backend changes there
@@ -121,6 +123,7 @@ or against the running stack.
 There is no test suite. Verify behaviour against the running stack:
 
 ```bash
+curl -s localhost:4050/health                       # 503 unless the LLM and backend answer
 curl -s localhost:4001/api/health
 curl -s "localhost:4001/api/catalog?consumerNodeId=<id>"
 curl -s -X POST localhost:4001/api/semantic/search \
