@@ -185,6 +185,13 @@ Besides those it can declare:
 - `metadataLanguage`: the language tag the title, description and other free text of
   entries are written in, e.g. `en`.
 - `catalogExport`: a Semantic Treehouse catalogue export with profiles and alignments.
+- `agent`: `{ participantId, mission }`, the one participant an agent runs, and its task in
+  plain language. The construction demo has one.
+
+The agent's LLM is not scenario data, since it differs per machine and needs a key. Set it in
+`.env` (see `.env.example`): `AGENT_LLM_BASE_URL` and `AGENT_LLM_MODEL` default to Ollama on
+the host with `qwen3.8:27b`. For a shared server, also set `AGENT_LLM_API_KEY_HEADER` and
+`AGENT_LLM_API_KEY`. Only the agent service receives these.
 
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
 

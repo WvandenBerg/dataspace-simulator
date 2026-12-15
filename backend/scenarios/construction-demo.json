@@ -14,6 +14,10 @@
             "https://w3id.org/mobilitydcat-ap#schema"
         ]
     }],
+    "agent": {
+        "participantId": "bergstein",
+        "mission": "You are the contractor building the A12 bridge. Find the concrete product passports and steel quality certificates published in this dataspace that document the materials for the bridge, and report which participant offers each one."
+    },
     "participants": [
         {
             "id": "nordbeton",

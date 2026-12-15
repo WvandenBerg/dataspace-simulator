@@ -532,6 +532,7 @@ function dataspaceToResponse(row, nodes, assets) {
         name: row.name,
         scenarioId: row.scenario_id,
         scenario: scenario ? { id: scenario.id, name: scenario.name, description: scenario.description || '' } : null,
+        agent: scenarios.agentFor(scenario, row.dataspace_id),
         createdAt: row.created_at,
         participants: nodes.filter((n) => nodeDataspaceId(n) === row.dataspace_id).length,
         assets: assets.filter((a) => assetDataspaceId(a) === row.dataspace_id).length,
