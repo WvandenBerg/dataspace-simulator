@@ -4,11 +4,15 @@ How AI agents act as dataspace participants in the simulator, and why it is buil
 This is the target for the KIP demonstrator (December 2026); what is done and what is open lives
 in the GitHub milestones and issues.
 
-![Architecture: agents reach the dataspace through a participant MCP gateway](architecture.svg)
+![Architecture: agents reach the dataspace through a participant MCP gateway](architecture.drawio.svg)
 
-The colours show the status at the time of writing: blue exists on `main` or is in use, orange
-came in with the merged pull requests #18–#22 and is restructured or parked as shown, purple is
-proposed. Update the image (and this text) in the same pull request that changes the architecture.
+The colours follow the legend: blue exists on `main` or is in use, purple is new and needed for
+the KIP 2026 scope, red is related but out of scope for this KIP. Update the diagram (and this
+text) in the same pull request that changes the architecture.
+
+The diagram is a draw.io file that is also an SVG image: GitHub shows the image, and draw.io
+edits it. In VS Code, install the extension *Draw.io Integration* (`hediet.vscode-drawio`) and
+open `architecture.drawio.svg`; saving updates both the drawing and the image.
 
 ## Components
 
