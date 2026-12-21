@@ -234,8 +234,10 @@ with one participant's token, and gets that participant's view: `list_participan
 an allow-list of STH's tools as `sth_*`. Every call is logged.
 
 ```bash
-# A gateway token in ~/.secrets, and with --sth an account and token in a local STH dev stack
-python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --sth
+# A gateway token in ~/.secrets, and with --sth an account and token in a local STH dev stack;
+# --sth-maintainer-of lets it create specifications and mappings in that STH project
+python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --sth \
+  --sth-maintainer-of demo-playground
 # Offer STH's tools: a local STH with STH_MCP_ENABLED=1, reached from the container
 STH_MCP_URL=http://host.docker.internal:8014/mcp docker compose up -d --build sim-gateway
 curl -s localhost:4060/health

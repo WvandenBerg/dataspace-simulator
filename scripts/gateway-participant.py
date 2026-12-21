@@ -10,6 +10,8 @@
 - With --sth: creates the STH account agent-<id> in a *local dev* STH database, if it does not
   exist, and a new STH token for it, which only the gateway holds. Earlier tokens this script
   made for the account are revoked.
+- With --sth-maintainer-of <project slug>: also makes the account a maintainer of that STH
+  project, so the agent may create specifications, code list entries and mappings in it.
 
 Only the standard library; STH is reached through `docker exec` into its MariaDB container.
 """
@@ -69,6 +71,11 @@ def parse_args() -> argparse.Namespace:
         help="let the STH token expire after this many days (default: never)",
     )
     p.add_argument(
+        "--sth-maintainer-of",
+        metavar="PROJECT_SLUG",
+        help="make the STH account a maintainer of this STH project",
+    )
+    p.add_argument(
         "--sth-db-container",
         help="STH's MariaDB container (default: found by its compose project semantic-treehouse)",
     )
@@ -77,7 +84,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--file", type=Path, default=REPO / "secrets" / "gateway-participants.json"
     )
-    return p.parse_args()
+    args = p.parse_args()
+    if args.sth_maintainer_of and not args.sth:
+        p.error("--sth-maintainer-of needs --sth")
+    return args
 
 
 def find_participant(args: argparse.Namespace) -> tuple[str, str]:
@@ -125,6 +135,7 @@ DELETE FROM oAuthToken WHERE accountId = {a} AND name = {sql_string(STH_TOKEN_NA
 INSERT INTO oAuthToken (id, name, tokenHash, accountId, createdAt, expiresAt)
   VALUES ({sql_string(f"OAuthToken_{uuid.uuid4()}")}, {sql_string(STH_TOKEN_NAME)},
           {sql_string(token_hash)}, {a}, NOW(), {expires});
+{maintainer_sql(account, args.sth_maintainer_of) if args.sth_maintainer_of else ""}
 COMMIT;
 SET FOREIGN_KEY_CHECKS = 1;
 """
@@ -139,7 +150,21 @@ SET FOREIGN_KEY_CHECKS = 1;
     )  # fmt: skip
     if run.returncode != 0:
         sys.exit(f"Creating the STH account failed in {container}:\n{run.stderr.strip()}")
+    if args.sth_maintainer_of and "maintainer-of-project" not in run.stdout:
+        sys.exit(f"STH has no project with slug {args.sth_maintainer_of!r}.")
     return raw
+
+
+def maintainer_sql(account: str, project_slug: str) -> str:
+    """A maintainer membership of the project, once; prints a marker if the project exists."""
+    a, membership = sql_string(account), sql_string(f"ProjectMembership_{account}_{project_slug}")
+    return f"""
+INSERT IGNORE INTO projectMembership (id, accountId, projectId, addedAt, updatedAt)
+  SELECT {membership}, {a}, id, NOW(), NOW() FROM project WHERE slug = {sql_string(project_slug)};
+INSERT IGNORE INTO projectMembership_role (projectMembershipId, roleId)
+  SELECT id, 'Beheerder' FROM projectMembership WHERE id = {membership};
+SELECT 'maintainer-of-project' FROM projectMembership WHERE id = {membership};
+"""
 
 
 def find_sth_db() -> str:
