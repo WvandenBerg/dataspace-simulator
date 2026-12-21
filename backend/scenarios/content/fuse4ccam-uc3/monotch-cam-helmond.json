@@ -1,0 +1,12 @@
+{
+  "platform": "TLEX",
+  "messageType": "CAM",
+  "fields": [
+    "stationID",
+    "referencePosition",
+    "speed",
+    "heading",
+    "vehicleRole"
+  ],
+  "pseudonymised": true
+}

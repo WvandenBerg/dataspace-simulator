@@ -33,6 +33,15 @@ function validationProblems(scenario) {
         if (!participantIds.has(asset.ownerId)) {
             problems.push(`asset "${asset.assetId}" names ownerId "${asset.ownerId}", which is not a participant`);
         }
+        if (asset.contentFile !== undefined) {
+            if (asset.content !== undefined) {
+                problems.push(`asset "${asset.assetId}" has both "content" and "contentFile"`);
+            }
+            const file = scenarioFile(asset.contentFile);
+            if (!file || !fs.existsSync(file)) {
+                problems.push(`asset "${asset.assetId}" contentFile "${asset.contentFile}" does not resolve to a file inside ${SCENARIO_DIR}`);
+            }
+        }
     }
 
     // One agent for now: an object, not a list. Several would arrive as a
@@ -142,8 +151,17 @@ function catalogExportFile(scenario) {
     return scenarioFile(scenario.catalogExport);
 }
 
-// Two-space output matches how the demo content was written when it lived in
-// server.js, so moving it here left the stored asset bytes untouched.
+// A content file is stored as written, in whatever text format it holds. Git
+// may check it out with CRLF on Windows, and the image copies the checkout, so
+// line endings are normalised to keep the stored content the same everywhere.
+// Inline content keeps the two-space output it had when it lived in server.js.
+function assetContent(asset) {
+    if (asset.contentFile !== undefined) {
+        return fs.readFileSync(scenarioFile(asset.contentFile), 'utf8').replace(/\r\n/g, '\n');
+    }
+    return JSON.stringify(asset.content ?? {}, null, 2);
+}
+
 function toAssetRow(asset, { dataspaceId, publishedAt }) {
     return {
         asset_id: scopedId(dataspaceId, asset.assetId),
@@ -152,7 +170,7 @@ function toAssetRow(asset, { dataspaceId, publishedAt }) {
         name: asset.name,
         description: asset.description || '',
         file_name: asset.fileName || '',
-        asset_content: JSON.stringify(asset.content ?? {}, null, 2),
+        asset_content: assetContent(asset),
         policy_id: asset.policyId || 'sys-open',
         dcat_fields: asset.dcatFields?.record
             ? { ...asset.dcatFields, record: expandRecord(asset.dcatFields.record) }

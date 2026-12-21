@@ -74,29 +74,7 @@
                     "Germany"
                 ]
             },
-            "content": {
-                "passportId": "CP-291",
-                "product": {
-                    "type": "Concrete",
-                    "tradeName": "CP-291",
-                    "compressiveStrengthClass": "C30/37",
-                    "densityKgPerM3": 2400
-                },
-                "batch": {
-                    "batchId": "NB-2026-03-CP291",
-                    "productionDate": "2026-03-15",
-                    "plant": "NordBeton Plant Hamburg"
-                },
-                "provenance": {
-                    "producer": "NordBeton AG",
-                    "countryOfOrigin": "Germany",
-                    "sourceQuarry": "Holcim Aggregates North"
-                },
-                "compliance": {
-                    "standard": "EN 206",
-                    "status": "conformant"
-                }
-            }
+            "contentFile": "content/construction-demo/cpp-cp-291.json"
         },
         {
             "assetId": "cpp-cp-317",
@@ -112,27 +90,7 @@
                     "Germany"
                 ]
             },
-            "content": {
-                "passportId": "CP-317",
-                "product": {
-                    "type": "Concrete",
-                    "tradeName": "CP-317",
-                    "compressiveStrengthClass": "C35/45",
-                    "exposureClass": [
-                        "XC4",
-                        "XF1"
-                    ]
-                },
-                "batch": {
-                    "batchId": "NB-2026-03-CP317",
-                    "productionDate": "2026-03-16",
-                    "plant": "NordBeton Plant Hamburg"
-                },
-                "provenance": {
-                    "producer": "NordBeton AG",
-                    "countryOfOrigin": "Germany"
-                }
-            }
+            "contentFile": "content/construction-demo/cpp-cp-317.json"
         },
         {
             "assetId": "cpp-cp-442",
@@ -148,24 +106,7 @@
                     "Germany"
                 ]
             },
-            "content": {
-                "passportId": "CP-442",
-                "product": {
-                    "type": "Concrete",
-                    "tradeName": "CP-442",
-                    "co2KgPerM3": 175,
-                    "recycledContentPercent": 22
-                },
-                "batch": {
-                    "batchId": "NB-2026-03-CP442",
-                    "productionDate": "2026-03-18",
-                    "plant": "NordBeton Plant Hamburg"
-                },
-                "provenance": {
-                    "producer": "NordBeton AG",
-                    "countryOfOrigin": "Germany"
-                }
-            }
+            "contentFile": "content/construction-demo/cpp-cp-442.json"
         },
         {
             "assetId": "bmp-bim-bridge-a12",
@@ -181,21 +122,7 @@
                     "Germany"
                 ]
             },
-            "content": {
-                "packageId": "BMP-A12",
-                "project": "A12 Bridge Segment",
-                "owner": "Bergstein Bau GmbH",
-                "artifacts": [
-                    {
-                        "type": "ifc",
-                        "reference": "s3://demo/bergstein/a12.ifc"
-                    },
-                    {
-                        "type": "schedule",
-                        "reference": "s3://demo/bergstein/a12-schedule.json"
-                    }
-                ]
-            }
+            "contentFile": "content/construction-demo/bmp-bim-bridge-a12.json"
         },
         {
             "assetId": "swc-steel-cert-884",
@@ -211,14 +138,7 @@
                     "Germany"
                 ]
             },
-            "content": {
-                "certificateId": "SWC-884",
-                "supplier": "Stahlwerk Weber",
-                "grade": "S355",
-                "lotNumber": "LOT-884",
-                "issuedAt": "2026-03-10",
-                "origin": "Germany"
-            }
+            "contentFile": "content/construction-demo/swc-steel-cert-884.json"
         }
     ]
 }

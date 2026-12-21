@@ -1,0 +1,8 @@
+{
+  "platform": "Urban Data Platform",
+  "signalisedIntersections": 1800,
+  "observedProperties": [
+    "signalState",
+    "forecastStateChange"
+  ]
+}

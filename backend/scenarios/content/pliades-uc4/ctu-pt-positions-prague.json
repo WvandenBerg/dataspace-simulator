@@ -1,0 +1,12 @@
+{
+  "fields": [
+    "vehicle_id",
+    "route",
+    "timestamp",
+    "latitude",
+    "longitude",
+    "delay_s",
+    "next_stop_scheduled_time"
+  ],
+  "updateIntervalS": 60
+}

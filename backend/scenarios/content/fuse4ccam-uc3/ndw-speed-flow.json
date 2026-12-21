@@ -1,0 +1,8 @@
+{
+  "measurementSites": 24000,
+  "aggregationSeconds": 60,
+  "measures": [
+    "averageVehicleSpeed",
+    "vehicleFlow"
+  ]
+}

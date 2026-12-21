@@ -1,0 +1,8 @@
+{
+  "intersections": 24,
+  "updateIntervalMs": 100,
+  "messageTypes": [
+    "SPATEM",
+    "MAPEM"
+  ]
+}

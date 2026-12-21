@@ -1,0 +1,14 @@
+{
+  "project": "MITHOS",
+  "sensors": [
+    "camera",
+    "radar"
+  ],
+  "objectClasses": [
+    "car",
+    "truck",
+    "cyclist",
+    "pedestrian"
+  ],
+  "updateIntervalMs": 100
+}

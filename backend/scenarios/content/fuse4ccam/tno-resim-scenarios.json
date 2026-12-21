@@ -1,0 +1,16 @@
+{
+  "scenarioSet": "helmond-resim-2027",
+  "scenarioLevel": "logical",
+  "count": 148,
+  "derivedFrom": "DITM field operational test, 2026",
+  "odd": {
+    "roadType": [
+      "urban arterial",
+      "motorway"
+    ],
+    "weather": [
+      "clear",
+      "rain"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "passportId": "CP-291",
+  "product": {
+    "type": "Concrete",
+    "tradeName": "CP-291",
+    "compressiveStrengthClass": "C30/37",
+    "densityKgPerM3": 2400
+  },
+  "batch": {
+    "batchId": "NB-2026-03-CP291",
+    "productionDate": "2026-03-15",
+    "plant": "NordBeton Plant Hamburg"
+  },
+  "provenance": {
+    "producer": "NordBeton AG",
+    "countryOfOrigin": "Germany",
+    "sourceQuarry": "Holcim Aggregates North"
+  },
+  "compliance": {
+    "standard": "EN 206",
+    "status": "conformant"
+  }
+}

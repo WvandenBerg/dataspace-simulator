@@ -1,0 +1,13 @@
+{
+  "heightsM": [
+    20,
+    60,
+    120,
+    200
+  ],
+  "species": [
+    "CO2",
+    "CH4"
+  ],
+  "calibration": "WMO scales"
+}

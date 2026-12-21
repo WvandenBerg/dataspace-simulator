@@ -1,0 +1,9 @@
+{
+  "parameters": [
+    "CO2",
+    "CH4",
+    "N2O"
+  ],
+  "method": "headspace gas chromatography",
+  "samples": 420
+}

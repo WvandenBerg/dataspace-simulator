@@ -1,0 +1,8 @@
+{
+  "gridKm": 1,
+  "variables": [
+    "mole_fraction_of_methane_in_air",
+    "mass_concentration_of_ammonia_in_air"
+  ],
+  "timeStep": "1 hour"
+}

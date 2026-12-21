@@ -1,0 +1,12 @@
+{
+  "cameras": [
+    "camera_front",
+    "camera_left",
+    "camera_left_rect",
+    "camera_right",
+    "camera_right_rect"
+  ],
+  "imageFrames": 4213,
+  "lidar": "velodyne",
+  "pointClouds": 2548
+}

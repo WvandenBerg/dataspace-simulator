@@ -1,0 +1,12 @@
+{
+  "openlabel": {
+    "schema_version": "1.0.0"
+  },
+  "sequences": 96,
+  "objectTypes": [
+    "Car",
+    "Truck",
+    "Pedestrian",
+    "RoadSign"
+  ]
+}

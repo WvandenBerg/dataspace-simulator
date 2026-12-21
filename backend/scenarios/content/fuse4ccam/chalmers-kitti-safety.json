@@ -1,0 +1,9 @@
+{
+  "frames": 18400,
+  "conflictTypes": [
+    "rear-end",
+    "lane-change",
+    "vulnerable road user"
+  ],
+  "labelFormat": "type truncated occluded alpha bbox dimensions location rotation_y"
+}

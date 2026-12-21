@@ -1,0 +1,15 @@
+{
+  "packageId": "BMP-A12",
+  "project": "A12 Bridge Segment",
+  "owner": "Bergstein Bau GmbH",
+  "artifacts": [
+    {
+      "type": "ifc",
+      "reference": "s3://demo/bergstein/a12.ifc"
+    },
+    {
+      "type": "schedule",
+      "reference": "s3://demo/bergstein/a12-schedule.json"
+    }
+  ]
+}

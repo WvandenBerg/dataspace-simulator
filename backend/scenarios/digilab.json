@@ -325,18 +325,7 @@
                     ]
                 }
             },
-            "content": {
-                "intervalMinutes": 30,
-                "variables": [
-                    "FC",
-                    "FCH4",
-                    "LE",
-                    "H",
-                    "TA",
-                    "SWC"
-                ],
-                "gapFilled": true
-            }
+            "contentFile": "content/digilab/deltares-ec-fluxes-peat.json"
         },
         {
             "assetId": "deltares-ec-raw-logger",
@@ -434,19 +423,7 @@
                     ]
                 }
             },
-            "content": {
-                "samplingHz": 10,
-                "channels": [
-                    "Ux",
-                    "Uy",
-                    "Uz",
-                    "Ts",
-                    "CO2",
-                    "H2O",
-                    "CH4"
-                ],
-                "fileHeader": "TOA5"
-            }
+            "contentFile": "content/digilab/deltares-ec-raw-logger.json"
         },
         {
             "assetId": "deltares-lab-dissolved-ghg",
@@ -548,15 +525,7 @@
                     ]
                 }
             },
-            "content": {
-                "parameters": [
-                    "CO2",
-                    "CH4",
-                    "N2O"
-                ],
-                "method": "headspace gas chromatography",
-                "samples": 420
-            }
+            "contentFile": "content/digilab/deltares-lab-dissolved-ghg.json"
         },
         {
             "assetId": "deltares-floating-chambers",
@@ -658,14 +627,7 @@
                     ]
                 }
             },
-            "content": {
-                "chambers": 12,
-                "observedProperties": [
-                    "CH4 flux",
-                    "CO2 flux"
-                ],
-                "api": "SensorThings v1.1"
-            }
+            "contentFile": "content/digilab/deltares-floating-chambers.json"
         },
         {
             "assetId": "knmi-tall-tower-ghg",
@@ -767,19 +729,7 @@
                     ]
                 }
             },
-            "content": {
-                "heightsM": [
-                    20,
-                    60,
-                    120,
-                    200
-                ],
-                "species": [
-                    "CO2",
-                    "CH4"
-                ],
-                "calibration": "WMO scales"
-            }
+            "contentFile": "content/digilab/knmi-tall-tower-ghg.json"
         },
         {
             "assetId": "knmi-tropomi-ch4",
@@ -881,11 +831,7 @@
                     ]
                 }
             },
-            "content": {
-                "product": "L2__CH4___",
-                "variable": "methane_mixing_ratio_bias_corrected",
-                "pixelKm": "5.5 x 7"
-            }
+            "contentFile": "content/digilab/knmi-tropomi-ch4.json"
         },
         {
             "assetId": "rivm-air-quality-network",
@@ -990,17 +936,7 @@
                     ]
                 }
             },
-            "content": {
-                "pollutants": [
-                    "NO2",
-                    "PM10",
-                    "PM2.5",
-                    "O3",
-                    "NH3"
-                ],
-                "aggregation": "hourly mean",
-                "stations": 80
-            }
+            "contentFile": "content/digilab/rivm-air-quality-network.json"
         },
         {
             "assetId": "rivm-atmospheric-model-output",
@@ -1102,14 +1038,7 @@
                     ]
                 }
             },
-            "content": {
-                "gridKm": 1,
-                "variables": [
-                    "mole_fraction_of_methane_in_air",
-                    "mass_concentration_of_ammonia_in_air"
-                ],
-                "timeStep": "1 hour"
-            }
+            "contentFile": "content/digilab/rivm-atmospheric-model-output.json"
         },
         {
             "assetId": "tno-ghg-emission-grid",
@@ -1211,14 +1140,7 @@
                     ]
                 }
             },
-            "content": {
-                "species": [
-                    "CO2",
-                    "CH4"
-                ],
-                "sectorClassification": "GNFR",
-                "gridKm": 1
-            }
+            "contentFile": "content/digilab/tno-ghg-emission-grid.json"
         },
         {
             "assetId": "tno-urban-co2-network",
@@ -1320,15 +1242,7 @@
                     ]
                 }
             },
-            "content": {
-                "sensors": 30,
-                "observedProperties": [
-                    "CO2",
-                    "NO2",
-                    "PM2.5"
-                ],
-                "api": "SensorThings v1.1"
-            }
+            "contentFile": "content/digilab/tno-urban-co2-network.json"
         },
         {
             "assetId": "tno-mobile-campaign",
@@ -1420,17 +1334,7 @@
                     ]
                 }
             },
-            "content": {
-                "transects": 64,
-                "columns": [
-                    "time",
-                    "lat",
-                    "lon",
-                    "ch4_ppb",
-                    "nh3_ppb",
-                    "co2_ppm"
-                ]
-            }
+            "contentFile": "content/digilab/tno-mobile-campaign.json"
         },
         {
             "assetId": "wur-dairy-barn-emissions",
@@ -1535,15 +1439,7 @@
                     ]
                 }
             },
-            "content": {
-                "compartments": 4,
-                "observedProperties": [
-                    "NH3 emission",
-                    "CH4 emission",
-                    "ventilation rate"
-                ],
-                "api": "SensorThings v1.1"
-            }
+            "contentFile": "content/digilab/wur-dairy-barn-emissions.json"
         },
         {
             "assetId": "wur-field-site-ec-fluxes",
@@ -1644,18 +1540,7 @@
                     ]
                 }
             },
-            "content": {
-                "intervalMinutes": 30,
-                "variables": [
-                    "FC",
-                    "LE",
-                    "H",
-                    "NETRAD",
-                    "TA",
-                    "SWC"
-                ],
-                "gapFilled": true
-            }
+            "contentFile": "content/digilab/wur-field-site-ec-fluxes.json"
         }
     ]
 }

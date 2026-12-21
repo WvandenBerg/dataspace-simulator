@@ -1,0 +1,9 @@
+{
+  "intersections": 31,
+  "detectors": 412,
+  "aggregationSeconds": 60,
+  "measures": [
+    "vehicleFlow",
+    "occupancy"
+  ]
+}

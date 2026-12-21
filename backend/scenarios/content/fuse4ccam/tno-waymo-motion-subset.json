@@ -1,0 +1,9 @@
+{
+  "segments": 2100,
+  "samplingHz": 10,
+  "agentTypes": [
+    "vehicle",
+    "pedestrian",
+    "cyclist"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "fields": [
+    "object_id",
+    "sensor_id",
+    "class",
+    "velocity",
+    "length",
+    "lp (pseudonymised)",
+    "slot_from",
+    "slot_to"
+  ],
+  "pseudonymised": true
+}

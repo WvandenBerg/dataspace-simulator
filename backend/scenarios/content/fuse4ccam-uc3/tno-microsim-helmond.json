@@ -1,0 +1,14 @@
+{
+  "lengthKm": 14.5,
+  "signalisedIntersections": 31,
+  "inputs": [
+    "monotch-spat-map-helmond",
+    "monotch-cam-helmond",
+    "helmond-detectors"
+  ],
+  "kpis": [
+    "travelTime",
+    "stops",
+    "co2"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "automationLevel": "SAE L3",
+  "scenery": {
+    "roadType": "motorway",
+    "laneCount": [
+      2,
+      4
+    ],
+    "junctions": false
+  },
+  "environmental": {
+    "weather": [
+      "clear",
+      "light rain"
+    ],
+    "illumination": [
+      "daylight",
+      "night"
+    ]
+  },
+  "dynamicElements": {
+    "trafficDensity": "free flow to dense",
+    "vulnerableRoadUsers": false
+  }
+}

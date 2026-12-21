@@ -1,0 +1,9 @@
+{
+  "segments": 512,
+  "aggregationMinutes": 5,
+  "measures": [
+    "meanSpeed",
+    "flow",
+    "penetrationRate"
+  ]
+}

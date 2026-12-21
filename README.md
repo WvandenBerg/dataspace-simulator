@@ -248,6 +248,13 @@ only its tools. Details, and running it with `uv run sim-gateway`, are in `DOCUM
 
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
 
+An entry's content lives in its own file, named by `contentFile` relative to
+`backend/scenarios/`; the scenarios keep theirs in `content/<scenario id>/<asset id>.json`.
+The file is stored as text exactly as written, so any text format works; binary files do
+not. Inline `content` still works too: a JSON value, stored with two-space indentation. Since
+the backend reads scenarios when it starts and the image contains them, rebuild `sim-backend`
+after editing a content file, then reset the dataspace to its scenario to see the change.
+
 FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
 3.0.0 profile's `vocabulary-subset.ttl` holds the code-list concepts its entries use. It is
 generated, so regenerate it after changing the entries:
@@ -355,7 +362,7 @@ simulator/
     catalogprofiles.js   Catalog profile files and the fields their shapes define
     validator.js         Checks a catalog against its profile with the SHACL validator
     scenarios.js         Scenario loading
-    scenarios/           Scenario presets, with catalog-exports/ and catalog-profiles/
+    scenarios/           Scenario presets, with catalog-exports/, catalog-profiles/ and content/
   agent/                 sim-agent: Python (uv), runs a participant with an LLM; and sim-gateway
   frontend/
     src/

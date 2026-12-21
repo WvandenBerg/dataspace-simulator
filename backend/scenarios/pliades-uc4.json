@@ -190,27 +190,7 @@
                     ]
                 }
             },
-            "content": {
-                "bags": 147,
-                "topics": {
-                    "/insia/gps": "sensor_msgs/msg/NavSatFix",
-                    "/insia/gps_imu": "sensor_msgs/msg/Imu",
-                    "/velodyne_points": "sensor_msgs/msg/PointCloud2",
-                    "/camera_front/image_raw": "sensor_msgs/msg/Image",
-                    "/camera_left/image_raw": "sensor_msgs/msg/Image",
-                    "/camera_right/image_raw": "sensor_msgs/msg/Image"
-                },
-                "sampleMessage": {
-                    "topic": "/insia/gps",
-                    "header": { "stamp": { "sec": 1729506451, "nanosec": 120000000 }, "frame_id": "gps" },
-                    "status": { "status": 2, "service": 1 },
-                    "latitude": 40.33912,
-                    "longitude": -3.75201,
-                    "altitude": 668.4,
-                    "position_covariance": [0.43, 0, 0, 0, 0.43, 0, 0, 0, 1.21],
-                    "position_covariance_type": 2
-                }
-            }
+            "contentFile": "content/pliades-uc4/uc3m-ros2-leganes.json"
         },
         {
             "assetId": "certh-gnss-leganes",
@@ -259,11 +239,7 @@
                     ]
                 }
             },
-            "content": {
-                "columns": ["timestamp", "latitude", "longitude", "altitude", "status", "service", "position_covariance", "position_covariance_type"],
-                "rows": 2556,
-                "sampleRow": ["2024-10-21T10:27:31.120Z", 40.33912, -3.75201, 668.4, 2, 1, "[0.43,0,0,0,0.43,0,0,0,1.21]", 2]
-            }
+            "contentFile": "content/pliades-uc4/certh-gnss-leganes.json"
         },
         {
             "assetId": "certh-camera-lidar-leganes",
@@ -315,12 +291,7 @@
                     ]
                 }
             },
-            "content": {
-                "cameras": ["camera_front", "camera_left", "camera_left_rect", "camera_right", "camera_right_rect"],
-                "imageFrames": 4213,
-                "lidar": "velodyne",
-                "pointClouds": 2548
-            }
+            "contentFile": "content/pliades-uc4/certh-camera-lidar-leganes.json"
         },
         {
             "assetId": "vicomtech-gnss-nmea",
@@ -367,11 +338,7 @@
                     ]
                 }
             },
-            "content": {
-                "sentences": ["GGA", "RMC"],
-                "rateHz": 10,
-                "receiver": "dual-antenna GNSS, RTK when available"
-            }
+            "contentFile": "content/pliades-uc4/vicomtech-gnss-nmea.json"
         },
         {
             "assetId": "vicomtech-openlabel",
@@ -417,11 +384,7 @@
                     ]
                 }
             },
-            "content": {
-                "levels": ["object", "action"],
-                "objectClasses": ["car", "truck", "bus", "cyclist", "pedestrian"],
-                "streams": ["fisheye_front", "fisheye_rear", "fisheye_left", "fisheye_right"]
-            }
+            "contentFile": "content/pliades-uc4/vicomtech-openlabel.json"
         },
         {
             "assetId": "bccam-gnss-nmea",
@@ -468,11 +431,7 @@
                     ]
                 }
             },
-            "content": {
-                "sentences": ["GGA", "VTG"],
-                "rateHz": 5,
-                "linkedTraces": ["V2X", "CAN bus"]
-            }
+            "contentFile": "content/pliades-uc4/bccam-gnss-nmea.json"
         },
         {
             "assetId": "ctu-pt-positions-prague",
@@ -520,10 +479,7 @@
                     ]
                 }
             },
-            "content": {
-                "fields": ["vehicle_id", "route", "timestamp", "latitude", "longitude", "delay_s", "next_stop_scheduled_time"],
-                "updateIntervalS": 60
-            }
+            "contentFile": "content/pliades-uc4/ctu-pt-positions-prague.json"
         },
         {
             "assetId": "ctu-traffic-detections-prague",
@@ -569,10 +525,7 @@
                     ]
                 }
             },
-            "content": {
-                "fields": ["object_id", "sensor_id", "class", "velocity", "length", "lp (pseudonymised)", "slot_from", "slot_to"],
-                "pseudonymised": true
-            }
+            "contentFile": "content/pliades-uc4/ctu-traffic-detections-prague.json"
         }
     ]
 }

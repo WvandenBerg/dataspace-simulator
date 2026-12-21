@@ -1,0 +1,12 @@
+{
+  "intervalMinutes": 30,
+  "variables": [
+    "FC",
+    "LE",
+    "H",
+    "NETRAD",
+    "TA",
+    "SWC"
+  ],
+  "gapFilled": true
+}

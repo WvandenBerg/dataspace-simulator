@@ -1,0 +1,19 @@
+{
+  "levels": [
+    "object",
+    "action"
+  ],
+  "objectClasses": [
+    "car",
+    "truck",
+    "bus",
+    "cyclist",
+    "pedestrian"
+  ],
+  "streams": [
+    "fisheye_front",
+    "fisheye_rear",
+    "fisheye_left",
+    "fisheye_right"
+  ]
+}

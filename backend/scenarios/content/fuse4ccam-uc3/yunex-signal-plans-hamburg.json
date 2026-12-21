@@ -1,0 +1,9 @@
+{
+  "controllers": 120,
+  "dataTypes": [
+    "signalProgramme",
+    "detectorEvent",
+    "controllerStatus",
+    "publicTransportTelegram"
+  ]
+}

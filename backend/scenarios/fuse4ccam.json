@@ -202,13 +202,7 @@
                     ]
                 }
             },
-            "content": {
-                "scenarioSet": "helmond-resim-2027",
-                "scenarioLevel": "logical",
-                "count": 148,
-                "derivedFrom": "DITM field operational test, 2026",
-                "odd": { "roadType": ["urban arterial", "motorway"], "weather": ["clear", "rain"] }
-            }
+            "contentFile": "content/fuse4ccam/tno-resim-scenarios.json"
         },
         {
             "assetId": "tno-waymo-motion-subset",
@@ -253,11 +247,7 @@
                     ]
                 }
             },
-            "content": {
-                "segments": 2100,
-                "samplingHz": 10,
-                "agentTypes": ["vehicle", "pedestrian", "cyclist"]
-            }
+            "contentFile": "content/fuse4ccam/tno-waymo-motion-subset.json"
         },
         {
             "assetId": "cefriel-nuscenes-milan",
@@ -304,11 +294,7 @@
                     ]
                 }
             },
-            "content": {
-                "scenes": 340,
-                "sensors": ["lidar", "camera x6", "radar x5"],
-                "annotationClasses": ["car", "truck", "pedestrian", "bicycle", "traffic_cone"]
-            }
+            "contentFile": "content/fuse4ccam/cefriel-nuscenes-milan.json"
         },
         {
             "assetId": "idiada-scenario-catalogue",
@@ -353,11 +339,7 @@
                     ]
                 }
             },
-            "content": {
-                "scenarioLevel": "concrete",
-                "count": 612,
-                "manoeuvres": ["cut-in", "cut-out", "lead vehicle braking", "pedestrian crossing"]
-            }
+            "contentFile": "content/fuse4ccam/idiada-scenario-catalogue.json"
         },
         {
             "assetId": "vicomtech-openlabel-basque",
@@ -404,11 +386,7 @@
                     ]
                 }
             },
-            "content": {
-                "openlabel": { "schema_version": "1.0.0" },
-                "sequences": 96,
-                "objectTypes": ["Car", "Truck", "Pedestrian", "RoadSign"]
-            }
+            "contentFile": "content/fuse4ccam/vicomtech-openlabel-basque.json"
         },
         {
             "assetId": "chalmers-kitti-safety",
@@ -454,11 +432,7 @@
                     ]
                 }
             },
-            "content": {
-                "frames": 18400,
-                "conflictTypes": ["rear-end", "lane-change", "vulnerable road user"],
-                "labelFormat": "type truncated occluded alpha bbox dimensions location rotation_y"
-            }
+            "contentFile": "content/fuse4ccam/chalmers-kitti-safety.json"
         },
         {
             "assetId": "avl-odd-motorway",
@@ -505,12 +479,7 @@
                     ]
                 }
             },
-            "content": {
-                "automationLevel": "SAE L3",
-                "scenery": { "roadType": "motorway", "laneCount": [2, 4], "junctions": false },
-                "environmental": { "weather": ["clear", "light rain"], "illumination": ["daylight", "night"] },
-                "dynamicElements": { "trafficDensity": "free flow to dense", "vulnerableRoadUsers": false }
-            }
+            "contentFile": "content/fuse4ccam/avl-odd-motorway.json"
         },
         {
             "assetId": "hamburg-hdmap-tavf",
@@ -558,12 +527,7 @@
                     ]
                 }
             },
-            "content": {
-                "roads": 214,
-                "junctions": 37,
-                "lengthKm": 9.2,
-                "geoReference": "+proj=utm +zone=32 +ellps=GRS80"
-            }
+            "contentFile": "content/fuse4ccam/hamburg-hdmap-tavf.json"
         },
         {
             "assetId": "helmond-spatmap-ditm",
@@ -611,11 +575,7 @@
                     ]
                 }
             },
-            "content": {
-                "intersections": 24,
-                "updateIntervalMs": 100,
-                "messageTypes": ["SPATEM", "MAPEM"]
-            }
+            "contentFile": "content/fuse4ccam/helmond-spatmap-ditm.json"
         },
         {
             "assetId": "eonax-cdg-shuttle-fot",
@@ -661,12 +621,7 @@
                     ]
                 }
             },
-            "content": {
-                "operator": "Beti",
-                "vehicles": 6,
-                "tripCount": 41200,
-                "signals": ["position", "speed", "heading", "disengagement"]
-            }
+            "contentFile": "content/fuse4ccam/eonax-cdg-shuttle-fot.json"
         },
         {
             "assetId": "helmond-fcd-mixed-traffic",
@@ -705,11 +660,7 @@
                     ]
                 }
             },
-            "content": {
-                "segments": 512,
-                "aggregationMinutes": 5,
-                "measures": ["meanSpeed", "flow", "penetrationRate"]
-            }
+            "contentFile": "content/fuse4ccam/helmond-fcd-mixed-traffic.json"
         }
     ]
 }
