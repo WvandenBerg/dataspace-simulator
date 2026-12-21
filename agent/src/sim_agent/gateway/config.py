@@ -6,9 +6,10 @@ from pathlib import Path
 
 from ..config import DEFAULT_BACKEND_URL
 
-# Semantic Treehouse's tools that agents may call, without the `sth_` prefix. Read tools only,
-# chosen for what the missions need: who am I, finding and reading specifications, mappings,
-# issues, ontologies and code lists. STH_TOOLS replaces this list.
+# Semantic Treehouse's tools that agents may call, without the `sth_` prefix, chosen for what the
+# missions need: who am I, finding and reading specifications, mappings, issues, ontologies and
+# code lists; and, on an STH build that has them, creating message models (from LinkML), code
+# lists and mappings, and opening and commenting on issues. STH_TOOLS replaces this list.
 DEFAULT_STH_TOOLS = (
     "get_my_account",
     "list_projects",
@@ -30,6 +31,13 @@ DEFAULT_STH_TOOLS = (
     "get_group",
     "list_group_members",
     "get_meeting",
+    "create_specification",
+    "create_spec_version",
+    "import_linkml_message_model",
+    "add_codelist_entries",
+    "save_mapping",
+    "create_issue",
+    "add_issue_comment",
 )
 
 
