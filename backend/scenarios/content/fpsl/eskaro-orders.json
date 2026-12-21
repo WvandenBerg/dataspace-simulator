@@ -1,0 +1,140 @@
+[
+  {
+    "shipmentSeq": 51201,
+    "carrier": "OOCL",
+    "importExport": "I",
+    "fullEmpty": "F",
+    "vesselName": "Polder Star",
+    "resourceNo": "OOLU 812044-2",
+    "isoContainerCode": "45G1",
+    "teu": 2,
+    "collect address": "ECT Delta Terminal",
+    "cargopoint city": "OOSTERHOUT",
+    "cargopoint zip": "4906",
+    "cargopoint date": "2027-03-22",
+    "cargopoint time": "08:00",
+    "dropoff address": "UCT",
+    "goods": {
+      "description": "Garden furniture",
+      "packageCode": "CONTAIN1",
+      "estimateWeight": 14200,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  },
+  {
+    "shipmentSeq": 51207,
+    "carrier": "HAPAG",
+    "importExport": "I",
+    "fullEmpty": "F",
+    "vesselName": "Maas Pioneer",
+    "resourceNo": "HLXU 230571-5",
+    "isoContainerCode": "45G1",
+    "teu": 2,
+    "collect address": "ECT Euromax Terminal",
+    "cargopoint city": "HOEVELAKEN ",
+    "cargopoint zip": "3871",
+    "cargopoint date": "2027-03-27",
+    "cargopoint time": "09:00",
+    "dropoff address": "UCT",
+    "goods": {
+      "description": "Flower bulbs",
+      "packageCode": "CONTAIN1",
+      "estimateWeight": 9800,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  },
+  {
+    "shipmentSeq": 51212,
+    "carrier": "OOCL",
+    "importExport": "E",
+    "fullEmpty": "F",
+    "vesselName": "Delta Venture",
+    "resourceNo": "OOLU 812391-9",
+    "isoContainerCode": "22G1",
+    "teu": 1,
+    "collect address": "Ridderkerk Container Depot",
+    "cargopoint city": "NIJMEGEN",
+    "cargopoint zip": "6541",
+    "cargopoint date": "2027-03-23",
+    "cargopoint time": "10:30",
+    "dropoff address": "APM 2 Terminal",
+    "goods": {
+      "description": "Machine parts",
+      "packageCode": "CONTAIN1",
+      "estimateWeight": 17450,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  },
+  {
+    "shipmentSeq": 51218,
+    "carrier": "HAPAG",
+    "importExport": "E",
+    "fullEmpty": "F",
+    "vesselName": "Delta Venture",
+    "resourceNo": "HLXU 230688-2",
+    "isoContainerCode": "45G1",
+    "teu": 2,
+    "collect address": "Ridderkerk Container Depot",
+    "cargopoint city": "Hattem",
+    "cargopoint zip": "8051",
+    "cargopoint date": "2027-03-24",
+    "cargopoint time": "08:00",
+    "dropoff address": "ECT Delta Terminal",
+    "goods": {
+      "description": "Dairy products",
+      "packageCode": "CONTAIN1",
+      "estimateWeight": 21000,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  },
+  {
+    "shipmentSeq": 51223,
+    "carrier": "DOLE",
+    "importExport": "I",
+    "fullEmpty": "F",
+    "vesselName": "Southern Reefer",
+    "resourceNo": "DOLU 401122-6",
+    "isoContainerCode": "45R1",
+    "teu": 2,
+    "collect address": "UCT",
+    "cargopoint city": "VENLO",
+    "cargopoint zip": "5928",
+    "cargopoint date": "2027-03-24",
+    "cargopoint time": "07:00",
+    "dropoff address": "UCT",
+    "goods": {
+      "description": "Fresh fruit",
+      "packageCode": "CONTAIN1",
+      "estimateWeight": 22100,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  },
+  {
+    "shipmentSeq": 51230,
+    "carrier": "OOCL",
+    "importExport": "I",
+    "fullEmpty": "F",
+    "vesselName": "Polder Star",
+    "resourceNo": "OOLU 812503-8",
+    "isoContainerCode": "45G1",
+    "teu": 2,
+    "collect address": "ECT Delta Terminal",
+    "cargopoint city": "Woudenberg",
+    "cargopoint zip": "3931",
+    "cargopoint date": "2027-03-24",
+    "cargopoint time": "10:00",
+    "dropoff address": "UCT",
+    "goods": {
+      "description": "Medical equipment",
+      "packageCode": "COLLI",
+      "estimateWeight": 3200,
+      "limitedQuantities": "N",
+      "wasteYn": "N"
+    }
+  }
+]
