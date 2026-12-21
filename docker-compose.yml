@@ -89,6 +89,30 @@ services:
       - simulator-network
     restart: unless-stopped
 
+  # The agents' one way into the dataspace and Semantic Treehouse, over MCP. Only this
+  # service mounts ./secrets: the participants file with its tokens.
+  sim-gateway:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    command: ["uv", "run", "--frozen", "--no-dev", "--no-sync", "sim-gateway"]
+    ports:
+      - "4060:8000"
+    environment:
+      BACKEND_URL: http://sim-backend:3001
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: "8000"
+      GATEWAY_PARTICIPANTS_FILE: /secrets/gateway-participants.json
+      GATEWAY_CALL_LOG: /data/gateway-calls.jsonl
+    volumes:
+      - ./secrets:/secrets:ro
+      - gateway-data:/data
+    depends_on:
+      - sim-backend
+    networks:
+      - simulator-network
+    restart: unless-stopped
+
 networks:
   simulator-network:
     driver: bridge
@@ -96,3 +120,4 @@ networks:
 volumes:
   backend-data:
   fuseki-data:
+  gateway-data:
