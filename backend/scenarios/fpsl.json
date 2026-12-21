@@ -21,7 +21,6 @@
   ],
   "sthSeed": [
     "sth-seed/fpsl/universal-order.schema.json",
-    "sth-seed/fpsl/universal-order.description.md",
     "sth-seed/fpsl/container-types-sample.json",
     "sth-seed/fpsl/carriers-sample.json",
     "sth-seed/fpsl/locations-sample.json"

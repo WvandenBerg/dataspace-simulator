@@ -176,7 +176,12 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     change at their next `tools/list`. Either way, a call is checked against the current options.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
-    STH's resources and prompts are not offered. The default is read tools only.
+    STH's resources and prompts are not offered. The default has read tools, and the write
+    tools of the STH build for the simulator (`dataspace-simulator-demo` branch):
+    `create_specification` (message model, code list or mapping), `create_spec_version`,
+    `import_linkml_message_model`, `add_codelist_entries`, `save_mapping`, `create_issue` and
+    `add_issue_comment`. An allow-listed tool that STH does not have is not offered.
+  - The LinkML import needs STH's LinkML web service (`STH_LINKML_SERVICE_ENDPOINT` in STH).
   - Each call opens its own connection to STH with the participant's own STH token and
     forwards none of the agent's headers. The agent never sees an STH token, STH never sees
     the gateway token, and STH's own permissions apply to the participant's account.
@@ -209,7 +214,11 @@ python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --s
   token does not expire unless `--sth-expires-days` is given. It does this with SQL in the
   MariaDB container of a local STH dev stack (compose project `semantic-treehouse`, or
   `--sth-db-container`), so it is for a local STH only. The account belongs to no project:
-  what it may see and edit is up to STH's own permissions.
+  what it may see and edit is up to STH's own permissions. It may open and comment on
+  issues, but not create specifications or mappings.
+- With `--sth-maintainer-of <project slug>`, the STH account also becomes a maintainer of that
+  STH project, so the write tools work in it: creating specifications, code list entries and
+  mappings. It fails if STH has no such project.
 
 ## 3) Frontend modules
 
