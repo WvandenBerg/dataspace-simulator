@@ -49,6 +49,7 @@ Open:
 - Fuseki UI: `http://localhost:4030`
 - SHACL validator API: `http://localhost:4040/docs`
 - Agent service health: `http://localhost:4050/health`
+- Participant gateway (MCP): `http://localhost:4060/mcp`, health at `http://localhost:4060/health`
 
 To reset to a clean first-run state (and re-apply demo seed data):
 
@@ -66,6 +67,7 @@ docker compose up -d --build
 | `sim-fuseki` | RDF store and SPARQL endpoint for semantic metadata | 3030 |
 | `sim-validator` | Semantic Treehouse's SHACL validator (pyshacl), a published image | 8000 |
 | `sim-agent` | Runs the scenario's agent participant with an OpenAI-compatible LLM | 8000 |
+| `sim-gateway` | MCP endpoint for agent clients: the dataspace and Semantic Treehouse as one participant | 8000 |
 
 Persistence:
 - SQLite database inside backend container (`/data/simulator.db`), including dataspace
@@ -224,6 +226,26 @@ uv run ruff check && uv run ruff format --check
 Outside Docker it reaches `sim-backend` at `http://localhost:4001`; set `BACKEND_URL`,
 `AGENT_HOST` or `AGENT_PORT` to change that.
 
+### Agents through the participant gateway
+
+An agent client such as OpenCode connects to `sim-gateway` at `http://localhost:4060/mcp`
+with one participant's token, and gets that participant's view: `list_participants`,
+`get_catalog`, `semantic_search`, and, if the participant has a Semantic Treehouse account,
+an allow-list of STH's tools as `sth_*`. Every call is logged.
+
+```bash
+# A gateway token in ~/.secrets, and with --sth an account and token in a local STH dev stack
+python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --sth
+# Offer STH's tools: a local STH with STH_MCP_ENABLED=1, reached from the container
+STH_MCP_URL=http://host.docker.internal:8014/mcp docker compose up -d --build sim-gateway
+curl -s localhost:4060/health
+docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool call
+```
+
+In OpenCode, add the gateway as a remote MCP server with
+`"headers": { "Authorization": "Bearer {file:~/.secrets/participant-<id>-token}" }`, and allow
+only its tools. Details, and running it with `uv run sim-gateway`, are in `DOCUMENTATION.md`.
+
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
 
 FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
@@ -334,13 +356,14 @@ simulator/
     validator.js         Checks a catalog against its profile with the SHACL validator
     scenarios.js         Scenario loading
     scenarios/           Scenario presets, with catalog-exports/ and catalog-profiles/
-  agent/                 sim-agent: Python (uv), runs a participant with an LLM
+  agent/                 sim-agent: Python (uv), runs a participant with an LLM; and sim-gateway
   frontend/
     src/
       components/        visualization and interaction components
       pages/             application pages
   demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
-  scripts/               Generates a profile's vocabulary file from a scenario
+  scripts/               A profile's vocabulary file; gateway and STH access for a participant
+  secrets/               Gateway participants and tokens, gitignored, mounted into sim-gateway
   docker-compose.yml
   README.md
   PRESENTATION.md

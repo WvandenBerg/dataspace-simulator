@@ -1,0 +1,63 @@
+"""Gateway settings from the environment, described in `DOCUMENTATION.md`."""
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from ..config import DEFAULT_BACKEND_URL
+
+# Semantic Treehouse's tools that agents may call, without the `sth_` prefix. Read tools only,
+# chosen for what the missions need: who am I, finding and reading specifications, mappings,
+# issues, ontologies and code lists. STH_TOOLS replaces this list.
+DEFAULT_STH_TOOLS = (
+    "get_my_account",
+    "list_projects",
+    "search_elements",
+    "get_element",
+    "get_message_model_tree",
+    "get_message_model_diff_tree",
+    "get_mapping",
+    "get_mapping_version",
+    "get_mapping_version_sssom",
+    "list_issues",
+    "get_issue",
+    "list_ontology_classes",
+    "list_discussion_posts",
+    "get_ontology_class",
+    "get_codelist_version",
+    "list_codelist_entries",
+    "list_groups",
+    "get_group",
+    "list_group_members",
+    "get_meeting",
+)
+
+
+@dataclass(frozen=True)
+class GatewaySettings:
+    backend_url: str
+    participants_file: Path
+    call_log_file: Path
+    # Empty: no Semantic Treehouse tools.
+    sth_mcp_url: str
+    sth_tools: tuple[str, ...]
+    host: str
+    port: int
+
+    @classmethod
+    def from_env(cls) -> "GatewaySettings":
+        def env(name: str, default: str = "") -> str:
+            return os.environ.get(name, "").strip() or default
+
+        sth_tools = tuple(t.strip() for t in env("STH_TOOLS").split(",") if t.strip())
+        return cls(
+            backend_url=env("BACKEND_URL", DEFAULT_BACKEND_URL).rstrip("/"),
+            participants_file=Path(
+                env("GATEWAY_PARTICIPANTS_FILE", "../secrets/gateway-participants.json")
+            ),
+            call_log_file=Path(env("GATEWAY_CALL_LOG", "gateway-calls.jsonl")),
+            sth_mcp_url=env("STH_MCP_URL"),
+            sth_tools=sth_tools or DEFAULT_STH_TOOLS,
+            host=env("GATEWAY_HOST", "127.0.0.1"),
+            port=int(env("GATEWAY_PORT", "8000")),
+        )
