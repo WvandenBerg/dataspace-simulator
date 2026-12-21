@@ -1,9 +1,8 @@
 /**
  * scenarios.js — data-driven demo presets.
  *
- * A scenario owns both halves of a demo: the participants on the ring and the
- * assets they publish. Keeping the two in one file is what stops a dataspace
- * ending up with participants that have nothing to serve.
+ * A scenario defines the participants on the ring and the
+ * assets they publish. 
  */
 
 const fs = require('fs');
@@ -56,6 +55,44 @@ function validationProblems(scenario) {
             }
             if (typeof agent.mission !== 'string' || !agent.mission.trim()) {
                 problems.push('agent needs a non-empty "mission"');
+            }
+        }
+    }
+
+    // Agents run from outside (e.g. OpenCode). The expert knowledge and expected outcome files
+    // are for the people running and checking them; nothing serves them to an agent.
+    if (scenario.agents !== undefined) {
+        if (!Array.isArray(scenario.agents)) {
+            problems.push('"agents" must be a list');
+        } else {
+            const seen = new Set();
+            for (const [i, agent] of scenario.agents.entries()) {
+                if (!participantIds.has(agent?.participantId)) {
+                    problems.push(`agents[${i}] names participantId "${agent?.participantId}", which is not a participant`);
+                } else if (seen.has(agent.participantId)) {
+                    problems.push(`agents[${i}]: participant "${agent.participantId}" has more than one agent`);
+                }
+                seen.add(agent?.participantId);
+                if (typeof agent?.mission !== 'string' || !agent.mission.trim()) {
+                    problems.push(`agents[${i}] needs a non-empty "mission"`);
+                }
+                for (const key of ['expertKnowledge', 'expectedOutcome']) {
+                    if (agent?.[key] !== undefined && !fs.existsSync(scenarioFile(agent[key]) || '')) {
+                        problems.push(`agents[${i}].${key} does not resolve to a file inside ${SCENARIO_DIR}`);
+                    }
+                }
+            }
+        }
+    }
+
+    if (scenario.sthSeed !== undefined) {
+        if (!Array.isArray(scenario.sthSeed) || scenario.sthSeed.length === 0) {
+            problems.push('"sthSeed" must be a non-empty list of files');
+        } else {
+            for (const rel of scenario.sthSeed) {
+                if (!fs.existsSync(scenarioFile(rel) || '')) {
+                    problems.push(`sthSeed file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
+                }
             }
         }
     }
