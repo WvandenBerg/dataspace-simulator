@@ -22,9 +22,14 @@ DEFAULT_STH_TOOLS = (
     "list_issues",
     "get_issue",
     "list_ontology_classes",
+    "list_discussion_posts",
     "get_ontology_class",
     "get_codelist_version",
     "list_codelist_entries",
+    "list_groups",
+    "get_group",
+    "list_group_members",
+    "get_meeting",
 )
 
 
