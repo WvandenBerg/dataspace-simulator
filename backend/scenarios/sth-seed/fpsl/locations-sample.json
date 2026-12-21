@@ -1,0 +1,174 @@
+{
+  "title": "Locations, sample",
+  "description": "Location names that occur in the sample orders, each with its town and WGS84 coordinates. One name can occur with different coordinates.",
+  "locations": [
+    {
+      "name": "apm 2 terminal",
+      "town": "Rotterdam",
+      "lat": 51.95530655,
+      "lon": 4.015572971
+    },
+    {
+      "name": "botlek",
+      "town": "Rotterdam",
+      "lat": 51.88466886,
+      "lon": 4.28466814
+    },
+    {
+      "name": "duisburg",
+      "town": "Duisburg",
+      "lat": 51.43373708,
+      "lon": 6.75742111
+    },
+    {
+      "name": "e.c.t. delta",
+      "town": "Rotterdam",
+      "lat": 51.95326697,
+      "lon": 4.02700722
+    },
+    {
+      "name": "ect delta",
+      "town": "Maasvlakte",
+      "lat": 51.956487071983844,
+      "lon": 4.040333068305305
+    },
+    {
+      "name": "ect delta terminal",
+      "town": "Rotterdam",
+      "lat": 51.98003906,
+      "lon": 4.043013252
+    },
+    {
+      "name": "ect euromax terminal",
+      "town": "Rotterdam",
+      "lat": 51.98003906,
+      "lon": 4.043013252
+    },
+    {
+      "name": "euromax",
+      "town": "Rotterdam",
+      "lat": 51.98003906,
+      "lon": 4.04301325
+    },
+    {
+      "name": "euromax terminal",
+      "town": "Maasvlakte",
+      "lat": 51.980072196099336,
+      "lon": 4.043627368563442
+    },
+    {
+      "name": "gouda",
+      "town": "Gouda",
+      "lat": 52.0115,
+      "lon": 4.7105
+    },
+    {
+      "name": "hoevelaken",
+      "town": "Hoevelaken",
+      "lat": 52.174,
+      "lon": 5.458
+    },
+    {
+      "name": "k1700ant",
+      "town": "Antwerpen",
+      "lat": 51.28258487,
+      "lon": 4.26644215
+    },
+    {
+      "name": "k1742ant",
+      "town": "Antwerpen",
+      "lat": 51.28293682,
+      "lon": 4.24552484
+    },
+    {
+      "name": "nijmegen",
+      "town": "Nijmegen",
+      "lat": 51.8126,
+      "lon": 5.8372
+    },
+    {
+      "name": "oosterhout",
+      "town": "Oosterhout",
+      "lat": 51.645,
+      "lon": 4.859
+    },
+    {
+      "name": "oss",
+      "town": "Oss",
+      "lat": 51.765,
+      "lon": 5.518
+    },
+    {
+      "name": "rotterdam",
+      "town": "Rotterdam",
+      "lat": 51.92496483829346,
+      "lon": 4.477611693946773
+    },
+    {
+      "name": "rotterdam havens",
+      "town": "Rotterdam",
+      "lat": 51.94974625251455,
+      "lon": 4.146056931798189
+    },
+    {
+      "name": "rotterdam maasvlakte",
+      "town": "Maasvlakte",
+      "lat": 51.88841399,
+      "lon": 4.41330416
+    },
+    {
+      "name": "rotterdam maasvlakte",
+      "town": "Rotterdam",
+      "lat": 51.9522022,
+      "lon": 4.02490752
+    },
+    {
+      "name": "rotterdam world gateway",
+      "town": "Rotterdam",
+      "lat": 51.9391657,
+      "lon": 3.97745937
+    },
+    {
+      "name": "tilburg",
+      "town": "Tilburg",
+      "lat": 51.561996559364005,
+      "lon": 5.081938479590438
+    },
+    {
+      "name": "uct",
+      "town": "Spijkenisse",
+      "lat": 51.84981247240072,
+      "lon": 4.31328706627314
+    },
+    {
+      "name": "uct/3 rotterdam",
+      "town": "Rotterdam",
+      "lat": 51.889624,
+      "lon": 4.409222584
+    },
+    {
+      "name": "uctrott",
+      "town": "Rotterdam",
+      "lat": 51.87944767,
+      "lon": 4.32287499
+    },
+    {
+      "name": "venlo",
+      "town": "Venlo",
+      "lat": 51.3704,
+      "lon": 6.1724
+    },
+    {
+      "name": "waalwijk",
+      "town": "Waalwijk",
+      "lat": 51.688382830018924,
+      "lon": 5.059469997252319
+    },
+    {
+      "name": "woudenberg",
+      "town": "Woudenberg",
+      "lat": 52.08,
+      "lon": 5.417
+    }
+  ]
+}
