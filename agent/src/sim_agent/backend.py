@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 import httpx
 
-from .config import CHECK_TIMEOUT_S, Settings
+from .config import CHECK_TIMEOUT_S
 
 
 class BackendError(Exception):
@@ -17,9 +17,9 @@ class BackendError(Exception):
 
 
 class BackendClient:
-    def __init__(self, settings: Settings) -> None:
-        self.base_url = settings.backend_url
-        self._client = httpx.AsyncClient(base_url=settings.backend_url, timeout=30.0)
+    def __init__(self, backend_url: str) -> None:
+        self.base_url = backend_url
+        self._client = httpx.AsyncClient(base_url=backend_url, timeout=30.0)
 
     async def check(self) -> None:
         """Raise httpx.HTTPError unless sim-backend answers its health check."""
