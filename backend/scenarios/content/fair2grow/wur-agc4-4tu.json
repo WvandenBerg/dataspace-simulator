@@ -1,0 +1,5 @@
+{
+  "compartments": 6,
+  "intervalMinutes": 5,
+  "images": "RGBD canopy camera, 4 times a day"
+}

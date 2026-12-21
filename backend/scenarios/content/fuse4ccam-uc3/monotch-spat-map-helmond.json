@@ -1,0 +1,15 @@
+{
+  "platform": "TLEX",
+  "intersections": 31,
+  "messageTypes": [
+    "SPATEM",
+    "MAPEM"
+  ],
+  "spatUpdateIntervalMs": 100,
+  "timingFields": [
+    "minEndTime",
+    "maxEndTime",
+    "likelyTime",
+    "confidence"
+  ]
+}

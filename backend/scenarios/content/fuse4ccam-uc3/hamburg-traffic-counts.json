@@ -1,0 +1,9 @@
+{
+  "platform": "Urban Data Platform",
+  "countingStations": 650,
+  "aggregationMinutes": 15,
+  "observedProperties": [
+    "vehicleCount",
+    "cyclistCount"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "platform": "UDAP",
+  "messageType": "DENM",
+  "causeCodes": [
+    "roadworks",
+    "stationaryVehicle",
+    "emergencyVehicleApproaching",
+    "dangerousEndOfQueue"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sensors": 30,
+  "observedProperties": [
+    "CO2",
+    "NO2",
+    "PM2.5"
+  ],
+  "api": "SensorThings v1.1"
+}

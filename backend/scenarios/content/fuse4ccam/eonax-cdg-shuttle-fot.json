@@ -1,0 +1,11 @@
+{
+  "operator": "Beti",
+  "vehicles": 6,
+  "tripCount": 41200,
+  "signals": [
+    "position",
+    "speed",
+    "heading",
+    "disengagement"
+  ]
+}

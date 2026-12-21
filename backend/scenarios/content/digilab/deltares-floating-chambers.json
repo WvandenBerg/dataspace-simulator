@@ -1,0 +1,8 @@
+{
+  "chambers": 12,
+  "observedProperties": [
+    "CH4 flux",
+    "CO2 flux"
+  ],
+  "api": "SensorThings v1.1"
+}

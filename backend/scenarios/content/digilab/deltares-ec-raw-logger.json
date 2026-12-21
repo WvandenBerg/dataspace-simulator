@@ -1,0 +1,13 @@
+{
+  "samplingHz": 10,
+  "channels": [
+    "Ux",
+    "Uy",
+    "Uz",
+    "Ts",
+    "CO2",
+    "H2O",
+    "CH4"
+  ],
+  "fileHeader": "TOA5"
+}

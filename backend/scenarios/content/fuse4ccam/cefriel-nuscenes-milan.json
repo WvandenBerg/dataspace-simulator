@@ -1,0 +1,15 @@
+{
+  "scenes": 340,
+  "sensors": [
+    "lidar",
+    "camera x6",
+    "radar x5"
+  ],
+  "annotationClasses": [
+    "car",
+    "truck",
+    "pedestrian",
+    "bicycle",
+    "traffic_cone"
+  ]
+}

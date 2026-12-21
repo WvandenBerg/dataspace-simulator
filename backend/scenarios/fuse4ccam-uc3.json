@@ -194,13 +194,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "TLEX",
-                "intersections": 31,
-                "messageTypes": ["SPATEM", "MAPEM"],
-                "spatUpdateIntervalMs": 100,
-                "timingFields": ["minEndTime", "maxEndTime", "likelyTime", "confidence"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/monotch-spat-map-helmond.json"
         },
         {
             "assetId": "monotch-srem-ssem-helmond",
@@ -247,12 +241,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "TLEX",
-                "requestorRoles": ["ambulance", "fire", "police", "publicTransport"],
-                "responseStatuses": ["granted", "rejected", "watchOtherTraffic"],
-                "requestsPerDay": 420
-            }
+            "contentFile": "content/fuse4ccam-uc3/monotch-srem-ssem-helmond.json"
         },
         {
             "assetId": "monotch-cam-helmond",
@@ -299,12 +288,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "TLEX",
-                "messageType": "CAM",
-                "fields": ["stationID", "referencePosition", "speed", "heading", "vehicleRole"],
-                "pseudonymised": true
-            }
+            "contentFile": "content/fuse4ccam-uc3/monotch-cam-helmond.json"
         },
         {
             "assetId": "monotch-denm-nl",
@@ -351,11 +335,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "UDAP",
-                "messageType": "DENM",
-                "causeCodes": ["roadworks", "stationaryVehicle", "emergencyVehicleApproaching", "dangerousEndOfQueue"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/monotch-denm-nl.json"
         },
         {
             "assetId": "helmond-detectors",
@@ -402,12 +382,7 @@
                     ]
                 }
             },
-            "content": {
-                "intersections": 31,
-                "detectors": 412,
-                "aggregationSeconds": 60,
-                "measures": ["vehicleFlow", "occupancy"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/helmond-detectors.json"
         },
         {
             "assetId": "ndw-speed-flow",
@@ -453,11 +428,7 @@
                     ]
                 }
             },
-            "content": {
-                "measurementSites": 24000,
-                "aggregationSeconds": 60,
-                "measures": ["averageVehicleSpeed", "vehicleFlow"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/ndw-speed-flow.json"
         },
         {
             "assetId": "ndw-srti",
@@ -503,9 +474,7 @@
                     ]
                 }
             },
-            "content": {
-                "srtiCategories": ["wrongWayDriver", "obstacleOnRoad", "unprotectedAccidentArea", "shortTermRoadWorks", "reducedVisibility"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/ndw-srti.json"
         },
         {
             "assetId": "hamburg-signal-forecasts",
@@ -553,11 +522,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "Urban Data Platform",
-                "signalisedIntersections": 1800,
-                "observedProperties": ["signalState", "forecastStateChange"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/hamburg-signal-forecasts.json"
         },
         {
             "assetId": "hamburg-traffic-counts",
@@ -603,12 +568,7 @@
                     ]
                 }
             },
-            "content": {
-                "platform": "Urban Data Platform",
-                "countingStations": 650,
-                "aggregationMinutes": 15,
-                "observedProperties": ["vehicleCount", "cyclistCount"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/hamburg-traffic-counts.json"
         },
         {
             "assetId": "yunex-signal-plans-hamburg",
@@ -653,10 +613,7 @@
                     ]
                 }
             },
-            "content": {
-                "controllers": 120,
-                "dataTypes": ["signalProgramme", "detectorEvent", "controllerStatus", "publicTransportTelegram"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/yunex-signal-plans-hamburg.json"
         },
         {
             "assetId": "dlr-trajectories-hamburg",
@@ -703,12 +660,7 @@
                     ]
                 }
             },
-            "content": {
-                "project": "MITHOS",
-                "sensors": ["camera", "radar"],
-                "objectClasses": ["car", "truck", "cyclist", "pedestrian"],
-                "updateIntervalMs": 100
-            }
+            "contentFile": "content/fuse4ccam-uc3/dlr-trajectories-hamburg.json"
         },
         {
             "assetId": "tno-microsim-helmond",
@@ -754,12 +706,7 @@
                     ]
                 }
             },
-            "content": {
-                "lengthKm": 14.5,
-                "signalisedIntersections": 31,
-                "inputs": ["monotch-spat-map-helmond", "monotch-cam-helmond", "helmond-detectors"],
-                "kpis": ["travelTime", "stops", "co2"]
-            }
+            "contentFile": "content/fuse4ccam-uc3/tno-microsim-helmond.json"
         }
     ]
 }

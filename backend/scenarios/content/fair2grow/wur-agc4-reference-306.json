@@ -1,0 +1,14 @@
+{
+  "cultivation": "autonomous_greenhouse_challenge4",
+  "components": [
+    "reference/compartment_306",
+    "weather",
+    "weather_forecast"
+  ],
+  "datastreams": 55,
+  "intervalMinutes": 5,
+  "columns": [
+    "DateTime",
+    "value"
+  ]
+}

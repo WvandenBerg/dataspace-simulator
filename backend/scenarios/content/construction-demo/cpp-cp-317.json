@@ -1,0 +1,21 @@
+{
+  "passportId": "CP-317",
+  "product": {
+    "type": "Concrete",
+    "tradeName": "CP-317",
+    "compressiveStrengthClass": "C35/45",
+    "exposureClass": [
+      "XC4",
+      "XF1"
+    ]
+  },
+  "batch": {
+    "batchId": "NB-2026-03-CP317",
+    "productionDate": "2026-03-16",
+    "plant": "NordBeton Plant Hamburg"
+  },
+  "provenance": {
+    "producer": "NordBeton AG",
+    "countryOfOrigin": "Germany"
+  }
+}

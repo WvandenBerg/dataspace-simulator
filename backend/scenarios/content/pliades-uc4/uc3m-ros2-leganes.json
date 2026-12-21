@@ -1,0 +1,40 @@
+{
+  "bags": 147,
+  "topics": {
+    "/insia/gps": "sensor_msgs/msg/NavSatFix",
+    "/insia/gps_imu": "sensor_msgs/msg/Imu",
+    "/velodyne_points": "sensor_msgs/msg/PointCloud2",
+    "/camera_front/image_raw": "sensor_msgs/msg/Image",
+    "/camera_left/image_raw": "sensor_msgs/msg/Image",
+    "/camera_right/image_raw": "sensor_msgs/msg/Image"
+  },
+  "sampleMessage": {
+    "topic": "/insia/gps",
+    "header": {
+      "stamp": {
+        "sec": 1729506451,
+        "nanosec": 120000000
+      },
+      "frame_id": "gps"
+    },
+    "status": {
+      "status": 2,
+      "service": 1
+    },
+    "latitude": 40.33912,
+    "longitude": -3.75201,
+    "altitude": 668.4,
+    "position_covariance": [
+      0.43,
+      0,
+      0,
+      0,
+      0.43,
+      0,
+      0,
+      0,
+      1.21
+    ],
+    "position_covariance_type": 2
+  }
+}

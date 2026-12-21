@@ -1,0 +1,10 @@
+{
+  "scenarioLevel": "concrete",
+  "count": 612,
+  "manoeuvres": [
+    "cut-in",
+    "cut-out",
+    "lead vehicle braking",
+    "pedestrian crossing"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "compartments": 4,
+  "observedProperties": [
+    "NH3 emission",
+    "CH4 emission",
+    "ventilation rate"
+  ],
+  "api": "SensorThings v1.1"
+}

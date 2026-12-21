@@ -1,0 +1,15 @@
+{
+  "platform": "TLEX",
+  "requestorRoles": [
+    "ambulance",
+    "fire",
+    "police",
+    "publicTransport"
+  ],
+  "responseStatuses": [
+    "granted",
+    "rejected",
+    "watchOtherTraffic"
+  ],
+  "requestsPerDay": 420
+}

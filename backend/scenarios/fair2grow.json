@@ -245,20 +245,7 @@
           ]
         }
       },
-      "content": {
-        "cultivation": "autonomous_greenhouse_challenge4",
-        "components": [
-          "reference/compartment_306",
-          "weather",
-          "weather_forecast"
-        ],
-        "datastreams": 55,
-        "intervalMinutes": 5,
-        "columns": [
-          "DateTime",
-          "value"
-        ]
-      }
+      "contentFile": "content/fair2grow/wur-agc4-reference-306.json"
     },
     {
       "assetId": "wur-agc4-4tu",
@@ -355,11 +342,7 @@
           ]
         }
       },
-      "content": {
-        "compartments": 6,
-        "intervalMinutes": 5,
-        "images": "RGBD canopy camera, 4 times a day"
-      }
+      "contentFile": "content/fair2grow/wur-agc4-4tu.json"
     },
     {
       "assetId": "tno-greenhouse-climate-model-input",
@@ -442,14 +425,7 @@
           ]
         }
       },
-      "content": {
-        "observationCollections": [
-          "AirTemperature",
-          "CO2Level",
-          "WindowPosition"
-        ],
-        "illustrative": true
-      }
+      "contentFile": "content/fair2grow/tno-greenhouse-climate-model-input.json"
     }
   ]
 }

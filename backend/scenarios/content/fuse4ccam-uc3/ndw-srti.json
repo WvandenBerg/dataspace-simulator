@@ -1,0 +1,9 @@
+{
+  "srtiCategories": [
+    "wrongWayDriver",
+    "obstacleOnRoad",
+    "unprotectedAccidentArea",
+    "shortTermRoadWorks",
+    "reducedVisibility"
+  ]
+}

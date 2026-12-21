@@ -1,0 +1,12 @@
+{
+  "intervalMinutes": 30,
+  "variables": [
+    "FC",
+    "FCH4",
+    "LE",
+    "H",
+    "TA",
+    "SWC"
+  ],
+  "gapFilled": true
+}

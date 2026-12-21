@@ -1,0 +1,8 @@
+{
+  "sentences": [
+    "GGA",
+    "RMC"
+  ],
+  "rateHz": 10,
+  "receiver": "dual-antenna GNSS, RTK when available"
+}

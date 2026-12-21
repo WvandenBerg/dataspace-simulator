@@ -1,0 +1,6 @@
+{
+  "roads": 214,
+  "junctions": 37,
+  "lengthKm": 9.2,
+  "geoReference": "+proj=utm +zone=32 +ellps=GRS80"
+}

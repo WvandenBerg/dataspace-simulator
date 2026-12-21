@@ -1,0 +1,11 @@
+{
+  "transects": 64,
+  "columns": [
+    "time",
+    "lat",
+    "lon",
+    "ch4_ppb",
+    "nh3_ppb",
+    "co2_ppm"
+  ]
+}

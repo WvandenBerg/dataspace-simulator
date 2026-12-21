@@ -1,0 +1,11 @@
+{
+  "sentences": [
+    "GGA",
+    "VTG"
+  ],
+  "rateHz": 5,
+  "linkedTraces": [
+    "V2X",
+    "CAN bus"
+  ]
+}

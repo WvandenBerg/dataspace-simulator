@@ -1,0 +1,11 @@
+{
+  "pollutants": [
+    "NO2",
+    "PM10",
+    "PM2.5",
+    "O3",
+    "NH3"
+  ],
+  "aggregation": "hourly mean",
+  "stations": 80
+}

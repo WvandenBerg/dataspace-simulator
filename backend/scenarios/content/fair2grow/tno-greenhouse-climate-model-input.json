@@ -1,0 +1,8 @@
+{
+  "observationCollections": [
+    "AirTemperature",
+    "CO2Level",
+    "WindowPosition"
+  ],
+  "illustrative": true
+}
