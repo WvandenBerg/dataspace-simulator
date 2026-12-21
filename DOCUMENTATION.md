@@ -166,6 +166,14 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
 - `dataspace.py`: `list_participants`, `get_catalog` and `semantic_search` from `tools/`,
   unchanged in behaviour, run as the token's participant. Their descriptions and schemas are
   built for the caller on every `tools/list`, since they depend on its dataspace.
+  - The enums in `semantic_search` change with the dataspace: a new catalog profile, the hub
+    going on or off, or an entry that fills a field for the first time. Every
+    `GATEWAY_TOOLS_POLL_S` seconds (default 10, 0 turns it off) the gateway builds each
+    participant's definitions again and, if any changed, sends
+    `notifications/tools/list_changed`. Clients on the 2026-07-28 protocol, such as OpenCode by
+    default, receive it on their `subscriptions/listen` stream and list their tools again.
+    Clients on the handshake-era protocol (`"protocol": "legacy"`) are not told; they see the
+    change at their next `tools/list`. Either way, a call is checked against the current options.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
     STH's resources and prompts are not offered. The default is read tools only.
@@ -403,8 +411,8 @@ Relevant environment variables:
 - `AGENT_URL` (backend): where `sim-agent` listens, to stop its run when a dataspace is
   reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
-- `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`
-  (`sim-gateway`): see its section above.
+- `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`,
+  `GATEWAY_TOOLS_POLL_S` (`sim-gateway`): see its section above.
 - `STH_MCP_URL` (`sim-gateway`): STH's MCP endpoint, e.g.
   `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
 - `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,

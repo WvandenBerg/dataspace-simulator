@@ -1,9 +1,13 @@
 """The participant gateway: the agents' one way into the dataspace and Semantic Treehouse."""
 
+import asyncio
+import contextlib
 import logging
+from collections.abc import AsyncIterator
 
 import httpx
 from fastmcp import FastMCP
+from fastmcp.server.lifespan import lifespan
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
@@ -11,7 +15,7 @@ from ..backend import BackendClient
 from ..config import CHECK_TIMEOUT_S, display_url
 from .calllog import CallLog
 from .config import GatewaySettings
-from .dataspace import ParticipantSchemas, dataspace_tools
+from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
 from .participants import Participants, ParticipantTokenVerifier
 from .sth import NAMESPACE, SthProvider
 
@@ -27,14 +31,34 @@ INSTRUCTIONS = (
 def build(settings: GatewaySettings) -> FastMCP:
     participants = Participants(settings.participants_file)
     backend = BackendClient(settings.backend_url)
+    tools = dataspace_tools(backend)
+
+    @lifespan
+    async def watch_tools(server: FastMCP) -> AsyncIterator[dict]:
+        if settings.tools_poll_s <= 0:
+            log.info("GATEWAY_TOOLS_POLL_S is 0: clients are not told when tools change.")
+            yield {}
+            return
+        watch = ToolListWatch(
+            tools, participants, server.notify_tools_changed, settings.tools_poll_s
+        )
+        task = asyncio.create_task(watch.run())
+        try:
+            yield {}
+        finally:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+
     mcp = FastMCP(
         "sim-gateway",
         instructions=INSTRUCTIONS,
         auth=ParticipantTokenVerifier(participants),
+        lifespan=watch_tools,
     )
     mcp.add_middleware(CallLog(settings.call_log_file))
     mcp.add_middleware(ParticipantSchemas())
-    for tool in dataspace_tools(backend):
+    for tool in tools:
         mcp.add_tool(tool)
     if settings.sth_mcp_url:
         mcp.add_provider(SthProvider(settings.sth_mcp_url, settings.sth_tools), namespace=NAMESPACE)

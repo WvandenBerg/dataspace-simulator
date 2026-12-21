@@ -1,8 +1,10 @@
 """The browse tools from `sim_agent.tools`, served over MCP as the calling participant."""
 
+import asyncio
+import hashlib
 import json
 import logging
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 import mcp_types as mt
@@ -16,7 +18,7 @@ from ..tools import ToolContext
 from ..tools import ToolError as AgentToolError
 from ..tools.browse import GetCatalog, ListParticipants, SemanticSearch
 from ..tools.registry import Tool as AgentTool
-from .participants import current_participant
+from .participants import Participant, Participants, current_participant
 
 log = logging.getLogger(__name__)
 
@@ -34,9 +36,12 @@ class DataspaceTool(Tool):
         wrapped._tool, wrapped._backend = tool, backend
         return wrapped
 
-    def context(self) -> ToolContext:
-        participant = current_participant()
+    def context(self, participant: Participant | None = None) -> ToolContext:
+        participant = participant or current_participant()
         return ToolContext(self._backend, participant.dataspace_id, participant.participant_id)
+
+    async def definition_for(self, participant: Participant) -> dict[str, Any]:
+        return await self._tool.definition(self.context(participant))
 
     async def for_caller(self) -> "DataspaceTool":
         definition = await self._tool.definition(self.context())
@@ -80,3 +85,60 @@ class ParticipantSchemas(Middleware):
                     log.warning("Cannot describe %s for this participant: %s", tool.name, err)
             out.append(tool)
         return out
+
+
+class ToolListWatch:
+    """Tells listening clients when a dataspace tool changes for any participant.
+
+    A tool's definition follows its dataspace: a new catalog profile, the hub going on or off,
+    or an entry that fills a field for the first time all change `semantic_search`. The
+    backend pushes nothing, so this builds every participant's definitions again each
+    interval, as `ParticipantSchemas` would, and sends `notifications/tools/list_changed` when
+    one differs. It reaches every listening client, which then lists its own tools again.
+    Clients on the handshake-era protocol do not listen; they see a change at their next list.
+    """
+
+    def __init__(
+        self,
+        tools: Sequence[DataspaceTool],
+        participants: Participants,
+        notify: Callable[[], Awaitable[None]],
+        interval_s: float,
+    ) -> None:
+        self.tools = tools
+        self.participants = participants
+        self.notify = notify
+        self.interval_s = interval_s
+        self._seen: dict[tuple[str, str], str] = {}
+
+    async def run(self) -> None:
+        while True:
+            try:
+                await self.check()
+            except Exception:
+                log.exception("Checking the dataspace tools for changes failed.")
+            await asyncio.sleep(self.interval_s)
+
+    async def check(self) -> bool:
+        """Compare every participant's tools with the last check; notify if any changed."""
+        changed: list[str] = []
+        for participant in self.participants.all():
+            try:
+                fingerprint = await self._fingerprint(participant)
+            except (AgentToolError, BackendError) as err:
+                # Keep the last fingerprint: a backend that is briefly away changes nothing.
+                log.debug("Cannot describe tools for %s: %s", participant.participant_id, err)
+                continue
+            key = (participant.dataspace_id, participant.participant_id)
+            before = self._seen.get(key)
+            self._seen[key] = fingerprint
+            if before is not None and before != fingerprint:
+                changed.append(participant.participant_id)
+        if changed:
+            log.info("Dataspace tools changed for %s; telling clients.", ", ".join(changed))
+            await self.notify()
+        return bool(changed)
+
+    async def _fingerprint(self, participant: Participant) -> str:
+        definitions = [await tool.definition_for(participant) for tool in self.tools]
+        return hashlib.sha256(json.dumps(definitions, sort_keys=True).encode()).hexdigest()
