@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniversalOrder",
+  "description": "Universeel berichtformaat dat geproduceerd wordt door de pre-transformatie",
+  "type": "object",
+  "required": [
+    "id",
+    "company_reference",
+    "transport_company",
+    "trade",
+    "stops_locations",
+    "container_type",
+    "container_owner",
+    "stops_time_window"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Intern referentienummer, uniek over alle ontvangen orders"
+    },
+    "company_reference": {
+      "type": "string",
+      "description": "Referentienummer dat de inzender van de order intern gebruikt"
+    },
+    "transport_company": {
+      "type": "string",
+      "description": "Naam van de inzender"
+    },
+    "trade": {
+      "type": "string",
+      "enum": ["IMPORT", "EXPORT"],
+      "description": "Of het een import- of exportorder betreft"
+    },
+    "stops_locations": {
+      "type": "object",
+      "required": ["origin", "destination"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "type": "object",
+          "required": ["crs", "lat", "lon"],
+          "additionalProperties": false,
+          "properties": {
+            "crs": {
+              "type": "string",
+              "description": "Coordinate Reference System van de coördinaten (bijv. WGS84)"
+            },
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "description": "Breedtegraad van het vertrekcoördinaat"
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "description": "Lengtegraad van het vertrekcoördinaat"
+            }
+          }
+        },
+        "destination": {
+          "type": "object",
+          "required": ["crs", "lat", "lon"],
+          "additionalProperties": false,
+          "properties": {
+            "crs": {
+              "type": "string",
+              "description": "Coordinate Reference System van de coördinaten (bijv. WGS84)"
+            },
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "description": "Breedtegraad van het bestemmingscoördinaat"
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "description": "Lengtegraad van het bestemmingscoördinaat"
+            }
+          }
+        }
+      }
+    },
+    "container_type": {
+      "type": "string",
+      "description": "Type van de container volgens ISO 6346"
+    },
+    "container_owner": {
+      "type": "string",
+      "description": "Eigenaar van de container volgens ISO 6346"
+    },
+    "stops_time_window": {
+      "type": "object",
+      "required": ["origin", "destination"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "type": "object",
+          "required": ["start", "end"],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Starttijd van het tijdvenster waarbinnen de container opgehaald kan worden (ISO 8601)"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Eindtijd van het tijdvenster waarbinnen de container opgehaald kan worden (ISO 8601)"
+            }
+          }
+        },
+        "destination": {
+          "type": "object",
+          "required": ["start", "end"],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Starttijd van het tijdvenster waarbinnen de container bezorgd kan worden (ISO 8601)"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Eindtijd van het tijdvenster waarbinnen de container bezorgd kan worden (ISO 8601)"
+            }
+          }
+        }
+      }
+    }
+  }
+}
