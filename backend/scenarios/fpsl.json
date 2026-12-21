@@ -1,0 +1,301 @@
+{
+  "id": "fpsl",
+  "name": "FPSL: shared container planning",
+  "description": "Five container hauliers share their transport orders with a shared container planner, each in its own format. Based on the Future-Proof Small Logistics (FPSL) project; all companies and data are fictional.",
+  "metadataLanguage": "en",
+  "catalogProfiles": [
+    {
+      "profileId": "urn:vocabhub:profile:simulator-default",
+      "title": "Simulator default",
+      "version": "1",
+      "description": "The catalog entry fields the simulator offered before profiles could be loaded. Claims no standard.",
+      "files": [
+        "catalog-profiles/simulator-default/simulator-default_shacl.ttl"
+      ],
+      "dataStandardPath": [
+        "http://www.w3.org/ns/dcat#distribution",
+        "https://w3id.org/mobilitydcat-ap#mobilityDataStandard",
+        "https://w3id.org/mobilitydcat-ap#schema"
+      ]
+    }
+  ],
+  "sthSeed": [
+    "sth-seed/fpsl/universal-order.schema.json",
+    "sth-seed/fpsl/universal-order.description.md",
+    "sth-seed/fpsl/container-types.json",
+    "sth-seed/fpsl/carriers.json",
+    "sth-seed/fpsl/locations.json"
+  ],
+  "agents": [
+    {
+      "participantId": "altrava",
+      "mission": "You act for Altrava Transport, a container haulier. Together with four other hauliers, Altrava Transport shares its container transport orders with the Shared Container Planner, which matches import and export containers so fewer trucks drive empty. Altrava Transport's orders are in its data product 'Altrava Transport container transport orders' in this dataspace, as a daily planning export from its TMS (JSON, Dutch field names). The planner only understands its own universal order model, described in Semantic Treehouse.\n\nYour mission: describe Altrava Transport's order format in Semantic Treehouse, and map it to the planner's universal order model, field by field, including how values must be converted (codes, places, dates and times) and which orders must not be shared. The data does not tell you everything: ask Altrava Transport's domain expert whatever you cannot find out yourself, and record open questions for the planner as issues in Semantic Treehouse.",
+      "expertKnowledge": "experts/fpsl/altrava.md",
+      "expectedOutcome": "expected/fpsl/altrava.md"
+    },
+    {
+      "participantId": "brevando",
+      "mission": "You act for Brevando Containers, a container haulier. Together with four other hauliers, Brevando Containers shares its container transport orders with the Shared Container Planner, which matches import and export containers so fewer trucks drive empty. Brevando Containers's orders are in its data product 'Brevando Containers container transport orders' in this dataspace, as an export from its order system (JSON). The planner only understands its own universal order model, described in Semantic Treehouse.\n\nYour mission: describe Brevando Containers's order format in Semantic Treehouse, and map it to the planner's universal order model, field by field, including how values must be converted (codes, places, dates and times) and which orders must not be shared. The data does not tell you everything: ask Brevando Containers's domain expert whatever you cannot find out yourself, and record open questions for the planner as issues in Semantic Treehouse.",
+      "expertKnowledge": "experts/fpsl/brevando.md",
+      "expectedOutcome": "expected/fpsl/brevando.md"
+    },
+    {
+      "participantId": "corvalis",
+      "mission": "You act for Corvalis Logistiek, a container haulier. Together with four other hauliers, Corvalis Logistiek shares its container transport orders with the Shared Container Planner, which matches import and export containers so fewer trucks drive empty. Corvalis Logistiek's orders are in its data product 'Corvalis Logistiek container transport orders' in this dataspace, as an XML export from its ERP (Dutch field names). The planner only understands its own universal order model, described in Semantic Treehouse.\n\nYour mission: describe Corvalis Logistiek's order format in Semantic Treehouse, and map it to the planner's universal order model, field by field, including how values must be converted (codes, places, dates and times) and which orders must not be shared. The data does not tell you everything: ask Corvalis Logistiek's domain expert whatever you cannot find out yourself, and record open questions for the planner as issues in Semantic Treehouse.",
+      "expertKnowledge": "experts/fpsl/corvalis.md",
+      "expectedOutcome": "expected/fpsl/corvalis.md"
+    },
+    {
+      "participantId": "eskaro",
+      "mission": "You act for Eskaro Transport, a container haulier. Together with four other hauliers, Eskaro Transport shares its container transport orders with the Shared Container Planner, which matches import and export containers so fewer trucks drive empty. Eskaro Transport's orders are in its data product 'Eskaro Transport container transport orders' in this dataspace, as its planning feed (JSON). The planner only understands its own universal order model, described in Semantic Treehouse.\n\nYour mission: describe Eskaro Transport's order format in Semantic Treehouse, and map it to the planner's universal order model, field by field, including how values must be converted (codes, places, dates and times) and which orders must not be shared. The data does not tell you everything: ask Eskaro Transport's domain expert whatever you cannot find out yourself, and record open questions for the planner as issues in Semantic Treehouse.",
+      "expertKnowledge": "experts/fpsl/eskaro.md",
+      "expectedOutcome": "expected/fpsl/eskaro.md"
+    },
+    {
+      "participantId": "fyndra",
+      "mission": "You act for Fyndra Logistics, a container haulier. Together with four other hauliers, Fyndra Logistics shares its container transport orders with the Shared Container Planner, which matches import and export containers so fewer trucks drive empty. Fyndra Logistics's orders are in its data product 'Fyndra Logistics container transport orders' in this dataspace, as a track-and-trace platform's Order API response (JSON). The planner only understands its own universal order model, described in Semantic Treehouse.\n\nYour mission: describe Fyndra Logistics's order format in Semantic Treehouse, and map it to the planner's universal order model, field by field, including how values must be converted (codes, places, dates and times) and which orders must not be shared. The data does not tell you everything: ask Fyndra Logistics's domain expert whatever you cannot find out yourself, and record open questions for the planner as issues in Semantic Treehouse.",
+      "expertKnowledge": "experts/fpsl/fyndra.md",
+      "expectedOutcome": "expected/fpsl/fyndra.md"
+    }
+  ],
+  "participants": [
+    {
+      "id": "altrava",
+      "name": "Altrava Transport",
+      "bpn": "did:web:altrava.sim.local",
+      "location": "Venlo, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    },
+    {
+      "id": "brevando",
+      "name": "Brevando Containers",
+      "bpn": "did:web:brevando.sim.local",
+      "location": "Tilburg, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    },
+    {
+      "id": "corvalis",
+      "name": "Corvalis Logistiek",
+      "bpn": "did:web:corvalis.sim.local",
+      "location": "Gouda, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "XML"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    },
+    {
+      "id": "eskaro",
+      "name": "Eskaro Transport",
+      "bpn": "did:web:eskaro.sim.local",
+      "location": "Amersfoort, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    },
+    {
+      "id": "fyndra",
+      "name": "Fyndra Logistics",
+      "bpn": "did:web:fyndra.sim.local",
+      "location": "Rotterdam, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    },
+    {
+      "id": "container-planner",
+      "name": "Shared Container Planner",
+      "bpn": "did:web:container-planner.sim.local",
+      "location": "Rotterdam, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": false,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "platform"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "altrava-orders",
+      "ownerId": "altrava",
+      "name": "Altrava Transport container transport orders",
+      "description": "Container transport orders of Altrava Transport for the coming days: imports and exports between sea terminals and customers. Provided as a daily planning export from its TMS (JSON, Dutch field names).",
+      "fileName": "altrava-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Altrava Transport container transport orders",
+        "description": "Container transport orders of Altrava Transport for the coming days: imports and exports between sea terminals and customers. Provided as a daily planning export from its TMS (JSON, Dutch field names).",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/altrava-orders.json"
+    },
+    {
+      "assetId": "brevando-orders",
+      "ownerId": "brevando",
+      "name": "Brevando Containers container transport orders",
+      "description": "Container transport orders of Brevando Containers for the coming days: imports and exports between sea terminals and customers. Provided as an export from its order system (JSON).",
+      "fileName": "brevando-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Brevando Containers container transport orders",
+        "description": "Container transport orders of Brevando Containers for the coming days: imports and exports between sea terminals and customers. Provided as an export from its order system (JSON).",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/brevando-orders.json"
+    },
+    {
+      "assetId": "corvalis-orders",
+      "ownerId": "corvalis",
+      "name": "Corvalis Logistiek container transport orders",
+      "description": "Container transport orders of Corvalis Logistiek for the coming days: imports and exports between sea terminals and customers. Provided as an XML export from its ERP (Dutch field names).",
+      "fileName": "corvalis-orders.xml",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Corvalis Logistiek container transport orders",
+        "description": "Container transport orders of Corvalis Logistiek for the coming days: imports and exports between sea terminals and customers. Provided as an XML export from its ERP (Dutch field names).",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/corvalis-orders.xml"
+    },
+    {
+      "assetId": "eskaro-orders",
+      "ownerId": "eskaro",
+      "name": "Eskaro Transport container transport orders",
+      "description": "Container transport orders of Eskaro Transport for the coming days: imports and exports between sea terminals and customers. Provided as its planning feed (JSON).",
+      "fileName": "eskaro-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Eskaro Transport container transport orders",
+        "description": "Container transport orders of Eskaro Transport for the coming days: imports and exports between sea terminals and customers. Provided as its planning feed (JSON).",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/eskaro-orders.json"
+    },
+    {
+      "assetId": "fyndra-orders",
+      "ownerId": "fyndra",
+      "name": "Fyndra Logistics container transport orders",
+      "description": "Container transport orders of Fyndra Logistics for the coming days: imports and exports between sea terminals and customers. Provided as a track-and-trace platform's Order API response (JSON).",
+      "fileName": "fyndra-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Fyndra Logistics container transport orders",
+        "description": "Container transport orders of Fyndra Logistics for the coming days: imports and exports between sea terminals and customers. Provided as a track-and-trace platform's Order API response (JSON).",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/fyndra-orders.json"
+    }
+  ]
+}
