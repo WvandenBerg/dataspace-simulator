@@ -18,7 +18,7 @@ from .runner import Agent, RunConflict, Runner
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = Settings.from_env()
     app.state.llm = LLMClient(settings)
-    app.state.backend = BackendClient(settings)
+    app.state.backend = BackendClient(settings.backend_url)
     app.state.runner = Runner(app.state.llm, app.state.backend)
     yield
     await app.state.runner.shutdown()
