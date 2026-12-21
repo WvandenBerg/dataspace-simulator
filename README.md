@@ -31,6 +31,9 @@ What it does not include:
 
 ## Quick start
 
+New machine, or want an agent to run it? `docs/setup.md` goes from a clean machine to a running
+demo, step by step, marking what an agent can do and what you must do by hand.
+
 ```bash
 docker compose up -d --build
 ```
