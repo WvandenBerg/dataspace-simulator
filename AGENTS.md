@@ -2,7 +2,7 @@
 
 ## 1) What this project is
 
-A standalone, local dataspace simulator for research and teaching. Five containers:
+A standalone, local dataspace simulator for research and teaching. Six containers:
 
 | Service | Role | Host port |
 |---|---|---|
@@ -11,6 +11,7 @@ A standalone, local dataspace simulator for research and teaching. Five containe
 | `sim-fuseki` | Apache Jena Fuseki, RDF/DCAT store queried with SPARQL | 4030 |
 | `sim-validator` | Semantic Treehouse's SHACL validator (pyshacl), published image | 4040 |
 | `sim-agent` | Python (FastAPI) service that runs a participant with an LLM | 4050 |
+| `sim-gateway` | Python (FastMCP) MCP endpoint for agent clients, as one participant | 4060 |
 
 The semantic layer is real: metadata genuinely becomes RDF, is stored in named graphs
 partitioned by publisher and dataspace, and is queried with SPARQL. It is not mocked.
@@ -110,6 +111,11 @@ ends it, and nothing resumes it. The backend stops it, through `stopAgentRun`, b
 or delete clears its dataspace. A new path that clears a dataspace must do the same, or the
 agent keeps acting on data that is gone.
 
+**`secrets/` belongs to `sim-gateway` alone.** It holds the participants file, with each
+participant's Semantic Treehouse token. Only `sim-gateway` mounts it. Never mount it
+elsewhere, serve it, or move it into a scenario: an agent that can read it can act as any
+participant in STH. Agent clients get only their own gateway token, from `~/.secrets`.
+
 ## 5) Conventions
 
 Code style, commits, branches, issues and pull requests are defined in
@@ -132,6 +138,7 @@ There is no test suite. Verify behaviour against the running stack:
 ```bash
 curl -s localhost:4050/health                       # 503 unless the LLM and backend answer
 curl -s localhost:4050/run                          # the agent's run, see DOCUMENTATION.md
+curl -s localhost:4060/health                       # the gateway: participants, backend, sth
 curl -s localhost:4001/api/health
 curl -s "localhost:4001/api/catalog?consumerNodeId=<id>"
 curl -s -X POST localhost:4001/api/semantic/search \

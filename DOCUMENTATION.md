@@ -5,7 +5,7 @@ This document describes the technical design and runtime behavior of the standal
 
 ## 1) System overview
 
-The simulator consists of five containers:
+The simulator consists of six containers:
 
 | Service | Tech | Responsibility | Port |
 |---|---|---|---|
@@ -14,6 +14,7 @@ The simulator consists of five containers:
 | `sim-fuseki` | Apache Jena Fuseki | RDF graph storage, SPARQL queries | 3030 |
 | `sim-validator` | Python, pyshacl | SHACL validation of catalog entries (Semantic Treehouse's json-ld-validator) | 8000 |
 | `sim-agent` | Python, FastAPI | Runs the scenario's agent participant with an OpenAI-compatible LLM | 8000 |
+| `sim-gateway` | Python, FastMCP | The MCP endpoint agent clients use: the dataspace and Semantic Treehouse as one participant | 8000 |
 
 High-level data flow:
 1. Frontend triggers backend APIs.
@@ -145,6 +146,62 @@ the dataspace only through `sim-backend`'s API.
 
   The catalog is whatever `GET /api/catalog` returns, which does not check access policy
   (ISSUE-03).
+
+### `agent/src/sim_agent/gateway/` (`sim-gateway`)
+
+The MCP server agent clients such as OpenCode connect to, at `/mcp` (Streamable HTTP). It is
+the agents' only way into the dataspace and Semantic Treehouse (STH): a bearer token pins
+every call to one participant, and every call is logged. It shares the `agent/` project and
+image with `sim-agent`, but runs as its own process (`uv run sim-gateway`).
+
+Outside Docker, from `agent/`: `STH_MCP_URL=http://localhost:8014/mcp GATEWAY_PORT=4060 uv run
+sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
+`../secrets/gateway-participants.json` and logs to `gateway-calls.jsonl`.
+
+- `participants.py`: who may connect. The participants file (`GATEWAY_PARTICIPANTS_FILE`,
+  `secrets/gateway-participants.json`) lists each participant as `{ dataspaceId,
+  participantId, tokenSha256, sth?: { account, token } }`. It holds only the SHA-256 of a
+  gateway token; the token itself stays with the agent client. The STH token is the one
+  secret in it. The file is read again when it changes. An unknown or missing token gets 401.
+- `dataspace.py`: `list_participants`, `get_catalog` and `semantic_search` from `tools/`,
+  unchanged in behaviour, run as the token's participant. Their descriptions and schemas are
+  built for the caller on every `tools/list`, since they depend on its dataspace.
+- `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
+  - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
+    STH's resources and prompts are not offered. The default is read tools only.
+  - Each call opens its own connection to STH with the participant's own STH token and
+    forwards none of the agent's headers. The agent never sees an STH token, STH never sees
+    the gateway token, and STH's own permissions apply to the participant's account.
+  - A participant without an STH account, or a gateway without `STH_MCP_URL`, has no
+    `sth_*` tools. While STH is unreachable its tools drop out of the list and the dataspace
+    tools keep working.
+- `calllog.py`: one JSON line per tool call in `GATEWAY_CALL_LOG` (`/data/gateway-calls.jsonl`
+  in the `gateway-data` volume): `time`, `dataspaceId`, `participantId`, `tool`, `arguments`,
+  `session` (the client's `Mcp-Session-Id`, if it sends one; clients on the 2026-07-28
+  protocol have none), `sthAccount` for `sth_*` tools, `result` or `error` cut to 300
+  characters, and `ms`.
+- `server.py`: `GET /health`: `participants` (how many), `backend` and `sth` (`ok`, `off`, or
+  why not). 503 while `sim-backend` does not answer.
+
+#### Giving a participant access
+
+`scripts/gateway-participant.py` (Python, standard library only) does both steps:
+
+```bash
+python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --sth
+```
+
+- It checks the participant exists in `sim-backend` (`--backend`, default
+  `http://localhost:4001`) and takes its dataspace from there.
+- It writes a new gateway token to `~/.secrets/participant-<id>-token` (`--token-dir`), for
+  the agent client to read with `{file:...}`, and records its hash in the participants file.
+  Running it again replaces the token and keeps the STH account.
+- With `--sth`, it creates the STH account `agent-<id>` with the role `User`, if it does not
+  exist yet, and a new STH token named `sim-gateway`, revoking the one it made before. The
+  token does not expire unless `--sth-expires-days` is given. It does this with SQL in the
+  MariaDB container of a local STH dev stack (compose project `semantic-treehouse`, or
+  `--sth-db-container`), so it is for a local STH only. The account belongs to no project:
+  what it may see and edit is up to STH's own permissions.
 
 ## 3) Frontend modules
 
@@ -346,6 +403,12 @@ Relevant environment variables:
 - `AGENT_URL` (backend): where `sim-agent` listens, to stop its run when a dataspace is
   reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
+- `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`
+  (`sim-gateway`): see its section above.
+- `STH_MCP_URL` (`sim-gateway`): STH's MCP endpoint, e.g.
+  `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
+- `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,
+  that replaces the default allow-list.
 
 ## 11) Known limitations
 

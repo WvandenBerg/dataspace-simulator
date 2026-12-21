@@ -16,7 +16,7 @@ proposed. Update the image (and this text) in the same pull request that changes
 |---|---|---|
 | `sim-frontend`, `sim-backend`, Fuseki, validator | The simulated dataspace: participants, catalogs, policies, semantic search, the vocabulary hub | — |
 | `sim-gateway` | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged | #23, #24, #25 |
-| STH proxy in `sim-gateway` | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it | — |
+| STH proxy in `sim-gateway` | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it | #31, #32 |
 | `ask_domain_expert` in `sim-gateway` | Lets an agent ask the human expert of its own organisation; questions and answers are logged | — |
 | OpenCode v2 | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools are allowed | #26 |
 | `sim-runner` | Our own runner and agent loop for open models (from PRs #19–#22). Parked until after the KIP | #10–#13 |
