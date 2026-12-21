@@ -33,6 +33,12 @@ You install these yourself: they need admin rights or accounts.
   `docs/dev-setup-opencode-sth-mcp.md`, steps 3 to 5.
 - A Semantic Treehouse (STH) with MCP enabled: a local dev stack with `STH_MCP_ENABLED=1`, or
   another STH instance you can reach. See that guide's step 1 and the STH documentation.
+  For the write tools (`create_specification`, `import_linkml_message_model`,
+  `add_codelist_entries`, `save_mapping`) it must be the STH build for the simulator
+  (`dataspace-simulator-demo` branch) and have a project the participant can maintain.
+- STH's LinkML web service, for `import_linkml_message_model`: STH reaches it through
+  `STH_LINKML_SERVICE_ENDPOINT` in STH's own configuration. Without it that tool fails; see the
+  STH documentation for starting the service.
 
 ## 2. Get and configure
 
@@ -76,7 +82,8 @@ This creates a token for one participant, which the agent client uses at the gat
 runs it because it writes secrets:
 
 ```bash
-python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth
+python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth \
+  --sth-maintainer-of <project slug>
 ```
 
 - The token ends up in `~/.secrets/participant-<id>-token`. The participant is recorded in
@@ -84,7 +91,10 @@ python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth
 - `--sth` also creates an STH account and token for the participant in a local STH dev stack.
   (For another STH instance, create the account and token there and put the token in the
   participant's entry in `secrets/gateway-participants.json` by hand.)
-  Add `--sth-maintainer-of <project slug>` to let it write specifications and mappings there.
+- `--sth-maintainer-of <project slug>` makes the account a maintainer of that STH project (it
+  fails if the project does not exist). Without it the participant can read and open and
+  comment on issues, but not create specifications, code list entries or mappings. Use a
+  project that exists in your STH, e.g. `demo-playground`.
 - `secrets/` is mounted by `sim-gateway` alone. Anything that can read it can act as any
   participant in STH, so never mount it elsewhere, serve it, or hand it to an agent.
 - No restart is needed: the gateway reads the file again when it changes. If you changed
@@ -138,5 +148,7 @@ docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool
 |---|---|
 | `:4060/health` is 503 | `sim-backend` does not answer yet; wait for startup. |
 | 401 from the gateway | Missing or unknown token. Run step 4 again (it replaces the token) and check the `{file:...}` path in `opencode.jsonc`. Restart OpenCode after changing its config. |
+| STH write tools are refused or missing | The participant is not a maintainer of the project (run step 4 again with `--sth-maintainer-of`), or STH is not the simulator build. |
+| `import_linkml_message_model` fails | STH's LinkML web service is not running or `STH_LINKML_SERVICE_ENDPOINT` is not set in STH. |
 | No `sth_*` tools | `STH_MCP_URL` is empty or wrong, the participant was made without `--sth`, or STH has MCP off (`curl -i http://localhost:8014/mcp` must answer 401, not 404). Fix, then rebuild `sim-gateway`. |
 | Creating or resetting a dataspace is very slow | Startup reindexing is still running; wait a few minutes. |
