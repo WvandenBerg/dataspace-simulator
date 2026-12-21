@@ -49,6 +49,10 @@ class Participants:
         self._reload_if_changed()
         return len(self._by_hash)
 
+    def all(self) -> list[Participant]:
+        self._reload_if_changed()
+        return list(self._by_hash.values())
+
     def by_token(self, token: str) -> Participant | None:
         self._reload_if_changed()
         return self._by_hash.get(token_hash(token))

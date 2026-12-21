@@ -43,6 +43,8 @@ class GatewaySettings:
     sth_tools: tuple[str, ...]
     host: str
     port: int
+    # How often to check whether a participant's dataspace tools changed. 0: never.
+    tools_poll_s: float
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -60,4 +62,5 @@ class GatewaySettings:
             sth_tools=sth_tools or DEFAULT_STH_TOOLS,
             host=env("GATEWAY_HOST", "127.0.0.1"),
             port=int(env("GATEWAY_PORT", "8000")),
+            tools_poll_s=float(env("GATEWAY_TOOLS_POLL_S", "10")),
         )
