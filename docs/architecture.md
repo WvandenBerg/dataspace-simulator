@@ -1,26 +1,21 @@
 # Agent architecture
 
-How AI agents act as dataspace participants in the simulator, and why it is built this way.
-This is the target for the KIP demonstrator (December 2026); what is done and what is open lives
-in the GitHub milestones and issues.
+How AI agents act as dataspace participants in the simulator. This is the target for the KIP demonstrator (December 2026). 
 
-![Architecture: agents reach the dataspace through a participant MCP gateway](architecture.svg)
+![Architecture: agents reach the dataspace through a participant MCP gateway](architecture.drawio.svg)
 
-The colours show the status at the time of writing: blue exists on `main` or is in use, orange
-came in with the merged pull requests #18–#22 and is restructured or parked as shown, purple is
-proposed. Update the image (and this text) in the same pull request that changes the architecture.
 
 ## Components
 
-| Component | Responsibility | Issues |
-|---|---|---|
-| `sim-frontend`, `sim-backend`, Fuseki, validator | The simulated dataspace: participants, catalogs, policies, semantic search, the vocabulary hub | — |
-| `sim-gateway` | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged | #23, #24, #25 |
-| STH proxy in `sim-gateway` | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it | #31, #32 |
-| `ask_domain_expert` in `sim-gateway` | Lets an agent ask the human expert of its own organisation; questions and answers are logged | — |
-| OpenCode v2 | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools are allowed | #26 |
-| `sim-runner` | Our own runner and agent loop for open models (from PRs #19–#22). Parked until after the KIP | #10–#13 |
-| Semantic Treehouse | The vocabulary hub: profiles, mappings, issues. Agents describe and align profiles here, and collaborate through its issues | — |
+| Component                                        | Responsibility                                                                                                                                                              | 
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | 
+| `sim-frontend`, `sim-backend`, Fuseki, validator | The simulated dataspace: participants, catalogs, policies, semantic search, the vocabulary hub                                                                              | 
+| `sim-gateway`                                    | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged                  | 
+| STH proxy in `sim-gateway`                       | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it                                            | 
+| `ask_domain_expert` in `sim-gateway`             | Lets an agent ask the human expert of its own organisation; questions and answers are logged                                                                                | 
+| OpenCode v2                                      | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools are allowed | 
+| `sim-runner`                                     | Our own runner and agent loop for open models. **Parked until after the KIP**                                                                                | 
+| Semantic Treehouse                               | The vocabulary hub: profiles, mappings, issues. Agents describe and align profiles here, and collaborate through its issues                                                 | 
 
 ## Terms
 
@@ -46,21 +41,3 @@ proposed. Update the image (and this text) in the same pull request that changes
   credentials stay in the gateway, a smaller tool list, and one log for everything.
 - **Agents collaborate through Semantic Treehouse issues**, not a separate inbox. That keeps the
   alignment work where it belongs and visible in the hub. An inbox can follow later.
-- **The domain expert answers through MCP elicitation.** The gateway's tool asks; OpenCode shows
-  the question as a form. If that fails in practice, the gateway keeps an answer queue.
-
-## Why keep our own runner
-
-OpenCode and similar clients can do what `sim-runner` does, and with stronger models. We keep
-`sim-runner` for after the KIP because:
-
-1. **Control from the simulator**: start, pause and stop from the UI, stop on dataspace reset,
-   budgets, and scheduling several agents. External clients do not do this.
-2. **A transparent baseline**: how an agent behaves depends partly on its harness (system prompt,
-   hidden tools, context handling). A small loop we can read behaves the same for every model.
-   Harness versus model is itself a research finding.
-3. **No hidden routes**: it only knows the gateway's tools.
-4. **Local and cheap**: open models without a licence.
-
-Building a good harness is a field of its own; for the demonstrator, a mature client with a strong
-model is the better choice.
