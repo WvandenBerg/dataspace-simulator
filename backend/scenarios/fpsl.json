@@ -20,11 +20,7 @@
     }
   ],
   "sthSeed": [
-    "sth-seed/fpsl/universal-order.schema.json",
-    "sth-seed/fpsl/universal-order.description.md",
-    "sth-seed/fpsl/container-types.json",
-    "sth-seed/fpsl/carriers.json",
-    "sth-seed/fpsl/locations.json"
+    "sth-seed/fpsl/universal-order.schema.json"
   ],
   "agents": [
     {
