@@ -104,9 +104,14 @@ services:
       GATEWAY_PORT: "8000"
       GATEWAY_PARTICIPANTS_FILE: /secrets/gateway-participants.json
       GATEWAY_CALL_LOG: /data/gateway-calls.jsonl
+      STH_MCP_URL: ${STH_MCP_URL:-}
+      STH_TOOLS: ${STH_TOOLS:-}
     volumes:
       - ./secrets:/secrets:ro
       - gateway-data:/data
+    # Lets host.docker.internal reach a local Semantic Treehouse on Linux too.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - sim-backend
     networks:

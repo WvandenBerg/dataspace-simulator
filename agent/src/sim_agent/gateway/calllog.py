@@ -38,6 +38,8 @@ class CallLog(Middleware):
             "arguments": context.message.arguments or {},
             "session": get_http_headers(include={"mcp-session-id"}).get("mcp-session-id"),
         }
+        if context.message.name.startswith("sth_"):
+            entry["sthAccount"] = participant.sth_account
         start = time.monotonic()
         try:
             result = await call_next(context)

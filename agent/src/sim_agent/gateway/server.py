@@ -1,4 +1,6 @@
-"""The participant gateway: the agents' one way into the dataspace."""
+"""The participant gateway: the agents' one way into the dataspace and Semantic Treehouse."""
+
+import logging
 
 import httpx
 from fastmcp import FastMCP
@@ -6,14 +8,19 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from ..backend import BackendClient
+from ..config import CHECK_TIMEOUT_S, display_url
 from .calllog import CallLog
 from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, dataspace_tools
 from .participants import Participants, ParticipantTokenVerifier
+from .sth import NAMESPACE, SthProvider
+
+log = logging.getLogger(__name__)
 
 INSTRUCTIONS = (
     "You act as one participant in a simulated dataspace. These tools are your only way into "
-    "it: they show the dataspace as your participant sees it."
+    "it: they show the dataspace as your participant sees it. Tools starting with sth_ reach "
+    "Semantic Treehouse, the vocabulary hub, with your participant's own account."
 )
 
 
@@ -29,6 +36,15 @@ def build(settings: GatewaySettings) -> FastMCP:
     mcp.add_middleware(ParticipantSchemas())
     for tool in dataspace_tools(backend):
         mcp.add_tool(tool)
+    if settings.sth_mcp_url:
+        mcp.add_provider(SthProvider(settings.sth_mcp_url, settings.sth_tools), namespace=NAMESPACE)
+        log.info(
+            "Proxying %d Semantic Treehouse tool(s) from %s.",
+            len(settings.sth_tools),
+            display_url(settings.sth_mcp_url),
+        )
+    else:
+        log.info("STH_MCP_URL is empty: no Semantic Treehouse tools.")
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(request: Request) -> JSONResponse:
@@ -38,8 +54,23 @@ def build(settings: GatewaySettings) -> FastMCP:
             body["backend"] = "ok"
         except httpx.HTTPError as err:
             body["backend"] = f"unreachable: {err or type(err).__name__}"
+        body["sth"] = await _sth_status(settings.sth_mcp_url)
         ok = body["backend"] == "ok"
         body["status"] = "ok" if ok else "degraded"
         return JSONResponse(body, status_code=200 if ok else 503)
 
     return mcp
+
+
+async def _sth_status(url: str) -> str:
+    """STH answers an unauthenticated request with 401 when its MCP server is on."""
+    if not url:
+        return "off"
+    try:
+        async with httpx.AsyncClient(timeout=CHECK_TIMEOUT_S) as client:
+            response = await client.get(url)
+    except httpx.HTTPError as err:
+        return f"unreachable: {err or type(err).__name__}"
+    if response.status_code == 401:
+        return "ok"
+    return f"unexpected answer {response.status_code}, is its MCP server enabled?"
