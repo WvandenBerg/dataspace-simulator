@@ -59,6 +59,8 @@ class GatewaySettings:
     port: int
     # How often to check whether a participant's dataspace tools changed. 0: never.
     tools_poll_s: float
+    # How often a subscriber's event stream reads STH for new issues. 0: no events.
+    events_poll_s: float
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -77,4 +79,5 @@ class GatewaySettings:
             host=env("GATEWAY_HOST", "127.0.0.1"),
             port=int(env("GATEWAY_PORT", "8000")),
             tools_poll_s=float(env("GATEWAY_TOOLS_POLL_S", "10")),
+            events_poll_s=float(env("GATEWAY_EVENTS_POLL_S", "30")),
         )

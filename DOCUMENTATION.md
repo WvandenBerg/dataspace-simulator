@@ -195,6 +195,19 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     default, receive it on their `subscriptions/listen` stream and list their tools again.
     Clients on the handshake-era protocol (`"protocol": "legacy"`) are not told; they see the
     change at their next `tools/list`. Either way, a call is checked against the current options.
+- `events.py`: the MCP Events extension (SEP-3415, `fastmcp[events]`), only with
+  `STH_MCP_URL`. One event, `sth_issue_created`: an issue another account opened in STH that
+  the participant's STH account can see.
+  - STH pushes nothing. Each subscriber's stream (`events/stream`) or poll (`events/poll`)
+    reads STH's `list_issues` as that participant every `GATEWAY_EVENTS_POLL_S` seconds
+    (default 30, 0 turns events off), newest first, up to five pages.
+  - The data is `{ issue_id, number }`, with the issue's id as the event id; the agent reads
+    the rest with `sth_get_issue`.
+  - The cursor is the newest creation time seen with the ids created at that moment, built
+    from STH alone: a client that resumes after a gateway restart misses and repeats nothing.
+    A new subscription starts from now.
+  - Deliveries are logged (`sth_issue_created: 1 new STH issue(s) for <participant>`), not
+    written to the call log. A participant without an STH account is refused.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
     STH's resources and prompts are not offered. The default has read tools, including
@@ -460,7 +473,7 @@ Relevant environment variables:
   reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
 - `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`,
-  `GATEWAY_TOOLS_POLL_S` (`sim-gateway`): see its section above.
+  `GATEWAY_TOOLS_POLL_S`, `GATEWAY_EVENTS_POLL_S` (`sim-gateway`): see its section above.
 - `STH_MCP_URL` (`sim-gateway`): STH's MCP endpoint, e.g.
   `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
 - `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,

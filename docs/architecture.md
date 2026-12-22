@@ -42,10 +42,15 @@ How AI agents act as dataspace participants in the simulator. This is the target
   `automation_*`, so an agent can wake itself later, e.g. to check for new STH issues on a
   timer. Its shell and code actions stay refused through the denied `shell` and `execute`
   permissions, so a scheduled run can do nothing a prompted one cannot. Unattended agents run
-  in OpenCode; `sim-runner` gets no scheduler while it is parked. Event triggers (MCP Events,
-  the gateway pushing new issues) would replace polling. FastMCP supports them through
-  `fastmcp[events]` (4.2.11 or later; 4.2.10 omits `inputSchema` and OpenCode skips the event),
-  but the gateway does not offer any yet.
+  in OpenCode; `sim-runner` gets no scheduler while it is parked.
+- **Events from the gateway wake agents instead of polling.** The gateway offers the MCP Events
+  extension (`fastmcp[events]`, 4.2.11 or later; 4.2.10 omits `inputSchema` and OpenCode
+  skips the event) with one event, `sth_issue_created`, which an OpenCode automation can
+  watch. STH pushes nothing, so the gateway reads STH's newest issues for each subscriber, as
+  that participant, on an interval; the agent spends a model turn only when an issue appears.
+  The event carries only the issue's id and number: the agent reads the issue itself through
+  `sth_get_issue`, so nothing another account wrote reaches it unchecked through the event.
+  Issues the participant opened itself are skipped, so agents do not wake themselves.
 - **Semantic Treehouse through the gateway, not directly.** One endpoint per agent, STH
   credentials stay in the gateway, a smaller tool list, and one log for everything.
 - **Agents collaborate through Semantic Treehouse issues**, not a separate inbox. That keeps the

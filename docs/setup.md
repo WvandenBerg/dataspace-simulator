@@ -106,7 +106,8 @@ Make an empty folder for the agent with `git init`, one per participant. Never c
 another participant's folder: OpenCode groups folders with the same git history into one
 project, and within a project one agent can prompt another's session and change its
 automations. Add an `opencode.jsonc` that adds the gateway as a remote MCP server, denies
-every built-in tool, and allows only the gateway's tools and OpenCode's automation tools:
+every built-in tool, and allows only the gateway's tools, OpenCode's automation tools, and
+watching the gateway's events:
 
 ```jsonc
 {
@@ -125,7 +126,11 @@ every built-in tool, and allows only the gateway's tools and OpenCode's automati
     { "action": "gateway_*", "resource": "*", "effect": "allow" },
     // Lets the agent schedule prompts to itself. Shell and code automations stay refused,
     // since they need the denied shell and execute permissions.
-    { "action": "automation_*", "resource": "*", "effect": "allow" }
+    { "action": "automation_*", "resource": "*", "effect": "allow" },
+    // Lets the agent list and watch the gateway's events (sth_issue_created), and nothing
+    // from another MCP server.
+    { "action": "opencode_list_mcp_events", "resource": "gateway", "effect": "allow" },
+    { "action": "opencode_watch_mcp_event", "resource": "gateway", "effect": "allow" }
   ]
 }
 ```
@@ -151,6 +156,16 @@ to list, pause or delete what it scheduled. Automations live in OpenCode's backg
 so they fire with the TUI closed and after a restart, but not while the service is stopped or
 the machine sleeps. Each run is a full model turn on your Copilot licence: prefer long
 intervals and an end time. List them all with `opencode api GET /api/experimental/automation`.
+
+**Reacting to new issues**: instead of checking on a timer, the agent can be woken when an
+issue is opened in STH. Tell it, once: *"Create an automation named new-sth-issues, triggered
+by the gateway event sth_issue_created, that prompts this session: A new issue was created in
+Semantic Treehouse. Handle it as AGENTS.md says."* Put in the folder's `AGENTS.md` what
+handling means, e.g. read the issue with `gateway_sth_get_issue`, decide whether this
+participant has something to add, and if so comment once with `gateway_sth_add_issue_comment`.
+The event names only the issue (`issue_id`, `number`), never its text, and only issues another
+account opened and the participant's STH account can see. It arrives within
+`GATEWAY_EVENTS_POLL_S` (30 s). Each issue costs every watching agent one model turn.
 
 ## 7. Reset and troubleshoot (Agent)
 

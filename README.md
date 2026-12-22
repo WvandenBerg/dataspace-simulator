@@ -255,7 +255,8 @@ docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool
 
 In OpenCode, add the gateway as a remote MCP server with
 `"headers": { "Authorization": "Bearer {file:~/.secrets/participant-<id>-token}" }`, and allow
-only its tools and `automation_*`, so the agent can schedule prompts to itself (`docs/setup.md`).
+only its tools, `automation_*`, and watching its events, so the agent can schedule prompts to
+itself and be woken when an STH issue is opened (`docs/setup.md`).
 Details, and running it with `uv run sim-gateway`, are in `DOCUMENTATION.md`.
 
 Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.

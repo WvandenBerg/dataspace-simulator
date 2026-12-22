@@ -16,6 +16,7 @@ from ..config import CHECK_TIMEOUT_S, display_url
 from .calllog import CallLog
 from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
+from .events import ISSUE_CREATED, issue_events
 from .participants import Participants, ParticipantTokenVerifier
 from .sth import NAMESPACE, SthProvider
 
@@ -67,6 +68,15 @@ def build(settings: GatewaySettings) -> FastMCP:
             len(settings.sth_tools),
             display_url(settings.sth_mcp_url),
         )
+        if settings.events_poll_s > 0:
+            mcp.add_extension(issue_events(settings.sth_mcp_url, settings.events_poll_s))
+            log.info(
+                "Offering event %s, read from STH every %g s.",
+                ISSUE_CREATED,
+                settings.events_poll_s,
+            )
+        else:
+            log.info("GATEWAY_EVENTS_POLL_S is 0: no events.")
     else:
         log.info("STH_MCP_URL is empty: no Semantic Treehouse tools.")
 
