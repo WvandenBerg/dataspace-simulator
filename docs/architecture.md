@@ -43,7 +43,9 @@ How AI agents act as dataspace participants in the simulator. This is the target
   timer. Its shell and code actions stay refused through the denied `shell` and `execute`
   permissions, so a scheduled run can do nothing a prompted one cannot. Unattended agents run
   in OpenCode; `sim-runner` gets no scheduler while it is parked. Event triggers (MCP Events,
-  the gateway pushing new issues) would replace polling, but FastMCP does not support them yet.
+  the gateway pushing new issues) would replace polling. FastMCP supports them through
+  `fastmcp[events]` (4.2.11 or later; 4.2.10 omits `inputSchema` and OpenCode skips the event),
+  but the gateway does not offer any yet.
 - **Semantic Treehouse through the gateway, not directly.** One endpoint per agent, STH
   credentials stay in the gateway, a smaller tool list, and one log for everything.
 - **Agents collaborate through Semantic Treehouse issues**, not a separate inbox. That keeps the
