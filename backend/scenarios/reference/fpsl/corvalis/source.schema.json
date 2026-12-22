@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corvalis Source Schema",
+  "description": "XML source schema for Corvalis container orders from ERP system. Individual messages sent per container order.",
+  "type": "object",
+  "required": ["OpdrachtID", "LaLo", "Container"],
+  "oneOf": [
+    {
+      "title": "Los (Unload/Import) Order",
+      "description": "Container order for unloading (import). Populates Los* fields.",
+      "properties": {
+        "LaLo": {
+          "const": "Los"
+        },
+        "LosDatum": {
+          "type": "string",
+          "description": "Unload date in DD-MM-YYYY format"
+        },
+        "LosTijd": {
+          "type": "string",
+          "description": "Unload time in HH:MM:SS format (optional)"
+        },
+        "LosWoonplaats": {
+          "type": "string",
+          "description": "City/location where container is unloaded"
+        }
+      },
+      "required": ["LosDatum", "LosWoonplaats"]
+    },
+    {
+      "title": "Laad (Load/Export) Order",
+      "description": "Container order for loading (export). Populates Laad* fields.",
+      "properties": {
+        "LaLo": {
+          "const": "Laad"
+        },
+        "LaadDatum": {
+          "type": "string",
+          "description": "Load date in DD-MM-YYYY format"
+        },
+        "LaadTijd": {
+          "type": "string",
+          "description": "Load time in HH:MM:SS format (optional)"
+        },
+        "LaadWoonplaats": {
+          "type": "string",
+          "description": "City/location where container is loaded"
+        }
+      },
+      "required": ["LaadDatum", "LaadWoonplaats"]
+    }
+  ],
+  "properties": {
+    "OpdrachtID": {
+      "type": "string",
+      "description": "Order ID from ERP system"
+    },
+    "ActiviteitID": {
+      "type": "string",
+      "description": "Activity ID from ERP system"
+    },
+    "LaLo": {
+      "type": "string",
+      "enum": ["Los", "Laad"],
+      "description": "Operation type: Los (unload/import) or Laad (load/export). Determines which fields are populated."
+    },
+    "Opdrachtsoort": {
+      "type": "string",
+      "description": "Order type (e.g., 'Halen vol', 'Brengen vol', or empty). Always optional."
+    },
+    "Scaccode": {
+      "type": "string",
+      "description": "SCAC code for shipping line/carrier"
+    },
+    "ScacOmschrijving": {
+      "type": "string",
+      "description": "Description/name of the carrier"
+    },
+    "Container": {
+      "type": "string",
+      "description": "Container ID/reference number"
+    },
+    "LosDatum": {
+      "type": "string",
+      "description": "Unload date in DD-MM-YYYY format (populated when LaLo='Los')"
+    },
+    "LosTijd": {
+      "type": "string",
+      "description": "Unload time in HH:MM:SS format (optional, populated when LaLo='Los')"
+    },
+    "LosWoonplaats": {
+      "type": "string",
+      "description": "City/location where container is unloaded (populated when LaLo='Los')"
+    },
+    "LaadDatum": {
+      "type": "string",
+      "description": "Load date in DD-MM-YYYY format (populated when LaLo='Laad')"
+    },
+    "LaadTijd": {
+      "type": "string",
+      "description": "Load time in HH:MM:SS format (optional, populated when LaLo='Laad')"
+    },
+    "LaadWoonplaats": {
+      "type": "string",
+      "description": "City/location where container is loaded (populated when LaLo='Laad')"
+    },
+    "OpzetDatum": {
+      "type": "string",
+      "description": "Setup date in DD-MM-YYYY format (optional, populated for both Los and Laad)"
+    },
+    "OpzetTijd": {
+      "type": "string",
+      "description": "Setup time in HH:MM:SS format (optional, populated for both Los and Laad)"
+    },
+    "OpzetPlaats": {
+      "type": "string",
+      "description": "Setup location/place (optional, populated for both Los and Laad)"
+    },
+    "AfzetDatum": {
+      "type": "string",
+      "description": "Drop-off date in DD-MM-YYYY format (optional, populated for both Los and Laad)"
+    },
+    "AfzetTijd": {
+      "type": "string",
+      "description": "Drop-off time in HH:MM:SS format (optional, populated for both Los and Laad)"
+    },
+    "AfzetPlaats": {
+      "type": "string",
+      "description": "Drop-off location (optional, populated for both Los and Laad)"
+    },
+    "Type": {
+      "type": "string",
+      "description": "Container type (e.g., '20 FT', '40 FT HC R')"
+    }
+  }
+}

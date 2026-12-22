@@ -1,0 +1,46 @@
+{
+  "title": "Altrava places",
+  "description": "Names used in Ophaal Naam, Los Plaats and Inlever Naam",
+  "entries": [
+    {
+      "code": "DEPOT-WEST",
+      "description": "Our empty depot, Rotterdam"
+    },
+    {
+      "code": "EUROMAX",
+      "description": "Euromax Terminal"
+    },
+    {
+      "code": "RWG",
+      "description": "Rotterdam World Gateway"
+    },
+    {
+      "code": "ECT DELTA",
+      "description": "ECT Delta Terminal"
+    },
+    {
+      "code": "K1700ANT",
+      "description": "Antwerp, quay 1700"
+    },
+    {
+      "code": "K1742ANT",
+      "description": "Antwerp, quay 1742"
+    },
+    {
+      "code": "Venlo",
+      "description": "Venlo"
+    },
+    {
+      "code": "Duisburg",
+      "description": "Duisburg"
+    },
+    {
+      "code": "Tilburg",
+      "description": "Tilburg"
+    },
+    {
+      "code": "Rotterdam",
+      "description": "Rotterdam"
+    }
+  ]
+}

@@ -1,0 +1,4531 @@
+[
+  {
+    "summary": {
+      "id": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+      "vesselName": "Polder Star",
+      "customerTransportReference": "20270401",
+      "orderType": "EXPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108201",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270401",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "b1db98d3-5ca3-5c86-840d-9345ecde6d6d",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7101",
+        "requestedStartDatetime": "2027-03-23T05:00:00Z",
+        "requestedEndDatetime": "2027-03-23T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "CMAU9201145",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STUFFING",
+        "transportOrderId": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "56842093-f756-53a2-87b2-f8ea2492762e",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7101",
+        "requestedStartDatetime": "2027-03-23T09:30:00Z",
+        "requestedEndDatetime": "2027-03-23T09:30:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "b1db98d3-5ca3-5c86-840d-9345ecde6d6d",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7101",
+        "requestedStartDatetime": "2027-03-23T05:00:00Z",
+        "requestedEndDatetime": "2027-03-23T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STUFFING",
+        "transportOrderId": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "56842093-f756-53a2-87b2-f8ea2492762e",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7101",
+        "requestedStartDatetime": "2027-03-23T09:30:00Z",
+        "requestedEndDatetime": "2027-03-23T09:30:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+        "addressLocation": {
+          "locationName": "EUROMAX",
+          "address": {
+            "name": "Euromax Terminal",
+            "street": "Maasvlakteweg",
+            "number": "951",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 LZ",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0418,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.981
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0425,
+                  51.9803
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "896be8af-b121-5620-b673-0e27a04c819d",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7101",
+        "requestedStartDatetime": "2027-03-23T19:30:00Z",
+        "requestedEndDatetime": "2027-03-23T19:30:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "CMAU9201145",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "800f47b5-0f33-5256-ae8c-12ed6954682a",
+    "vesselName": "Polder Star",
+    "customerTransportReference": "20270401",
+    "orderType": "EXPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108201",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270401",
+    "pickUpLocation": {
+      "lon": 4.2873,
+      "lat": 51.8836
+    },
+    "dropOffLocation": {
+      "lon": 4.0425,
+      "lat": 51.9803
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-23T07:00:00.000Z",
+      "endTime": "2027-03-23T19:00:00.000Z",
+      "location": "PKBOTT1"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-23T19:30:00Z",
+      "endTime": "2027-03-23T22:00:00Z",
+      "location": "EUROMAX"
+    }
+  },
+  {
+    "summary": {
+      "id": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+      "vesselName": "Maas Pioneer",
+      "customerTransportReference": "20270402",
+      "orderType": "EXPORT",
+      "status": "ONGOING",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108202",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270402",
+      "currentEvent": {
+        "eventType": "DISCONNECT",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "968c5438-2243-5cd1-a152-458ae96ce711",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": "2027-03-24T08:00:00Z",
+        "requestedEndDatetime": "2027-03-24T08:00:00Z",
+        "reportedStartTime": "2027-03-24T08:10:00Z",
+        "reportedEndTime": "2027-03-24T08:10:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "MSMU1183427",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSC",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STUFFING",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "c039c851-cf3e-5517-b2b2-8aa5a5441be6",
+        "sequenceNumber": 13,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": "2027-03-24T13:00:00Z",
+        "requestedEndDatetime": "2027-03-24T13:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "a5afee6a-757e-5712-8152-d53164f865d6",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": "2027-03-24T05:00:00Z",
+        "requestedEndDatetime": "2027-03-24T05:00:00Z",
+        "reportedStartTime": "2027-03-24T05:20:00Z",
+        "reportedEndTime": "2027-03-24T05:20:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DISCONNECT",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "968c5438-2243-5cd1-a152-458ae96ce711",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": "2027-03-24T08:00:00Z",
+        "requestedEndDatetime": "2027-03-24T08:00:00Z",
+        "reportedStartTime": "2027-03-24T08:10:00Z",
+        "reportedEndTime": "2027-03-24T08:10:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "CONNECT",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "6e19acd7-5582-5df3-ac0c-dbfd979d14bc",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STUFFING",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "c039c851-cf3e-5517-b2b2-8aa5a5441be6",
+        "sequenceNumber": 13,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": "2027-03-24T13:00:00Z",
+        "requestedEndDatetime": "2027-03-24T13:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+        "addressLocation": {
+          "locationName": "EUROMAX",
+          "address": {
+            "name": "Euromax Terminal",
+            "street": "Maasvlakteweg",
+            "number": "951",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 LZ",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0418,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.981
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0425,
+                  51.9803
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "07c7b0e1-5203-59ef-b223-bb221bc0024f",
+        "sequenceNumber": 14,
+        "activityReference": "0",
+        "reference": "CUST-0417/7102",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "MSMU1183427",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSC",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "4fdbf469-da2e-555a-b9d0-5199ef1fb161",
+    "vesselName": "Maas Pioneer",
+    "customerTransportReference": "20270402",
+    "orderType": "EXPORT",
+    "status": "ONGOING",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108202",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270402",
+    "pickUpLocation": {
+      "lon": 4.2873,
+      "lat": 51.8836
+    },
+    "dropOffLocation": {
+      "lon": 4.0425,
+      "lat": 51.9803
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-24T07:00:00.000Z",
+      "endTime": "2027-03-24T19:00:00.000Z",
+      "location": "PKBOTT1"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-24T13:00:00Z",
+      "endTime": null,
+      "location": "EUROMAX"
+    }
+  },
+  {
+    "summary": {
+      "id": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+      "vesselName": "Southern Reefer",
+      "customerTransportReference": "20270403",
+      "orderType": "IMPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108203",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270403",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "9611f53d-49d1-52c1-8ef2-6dde837752e9",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7103",
+        "requestedStartDatetime": "2027-03-25T04:00:00Z",
+        "requestedEndDatetime": "2027-03-25T04:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "MSKU4022770",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "4ce7b29f-c750-5979-ac32-2b40d2e9b4bd",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7103",
+        "requestedStartDatetime": "2027-03-25T08:00:00Z",
+        "requestedEndDatetime": "2027-03-25T08:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "9611f53d-49d1-52c1-8ef2-6dde837752e9",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7103",
+        "requestedStartDatetime": "2027-03-25T04:00:00Z",
+        "requestedEndDatetime": "2027-03-25T04:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "4ce7b29f-c750-5979-ac32-2b40d2e9b4bd",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7103",
+        "requestedStartDatetime": "2027-03-25T08:00:00Z",
+        "requestedEndDatetime": "2027-03-25T08:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "d3952667-07ba-55c2-90a5-219c83a5afc8",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7103",
+        "requestedStartDatetime": "2027-03-25T14:00:00Z",
+        "requestedEndDatetime": "2027-03-25T14:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "MSKU4022770",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "579a8ed7-e0fd-5bee-b4d1-184686236541",
+    "vesselName": "Southern Reefer",
+    "customerTransportReference": "20270403",
+    "orderType": "IMPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108203",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270403",
+    "pickUpLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "dropOffLocation": {
+      "lon": 6.135,
+      "lat": 51.399
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-25T04:00:00Z",
+      "endTime": "2027-03-25T04:00:00Z",
+      "location": "RWG"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-25T08:00:00Z",
+      "endTime": "2027-03-25T08:00:00Z",
+      "location": "VNLDC01"
+    }
+  },
+  {
+    "summary": {
+      "id": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+      "vesselName": "Maas Pioneer",
+      "customerTransportReference": "20270404",
+      "orderType": "IMPORT",
+      "status": "ONGOING",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108204",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270404",
+      "currentEvent": {
+        "eventType": "DISCONNECT",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "fb9bf1e6-ef0b-51a4-afb0-de30608175fa",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": "2027-03-26T07:00:00Z",
+        "requestedEndDatetime": "2027-03-26T07:00:00Z",
+        "reportedStartTime": "2027-03-26T07:05:00Z",
+        "reportedEndTime": "2027-03-26T07:05:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "CMAU9203770",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "4ef0f375-1b3d-5f1d-a579-bd5254923a29",
+        "sequenceNumber": 13,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": "2027-03-26T09:00:00Z",
+        "requestedEndDatetime": "2027-03-26T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "026aab61-c182-5d15-af74-a42ba941985d",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": "2027-03-26T04:00:00Z",
+        "requestedEndDatetime": "2027-03-26T04:00:00Z",
+        "reportedStartTime": "2027-03-26T04:15:00Z",
+        "reportedEndTime": "2027-03-26T04:15:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DISCONNECT",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "fb9bf1e6-ef0b-51a4-afb0-de30608175fa",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": "2027-03-26T07:00:00Z",
+        "requestedEndDatetime": "2027-03-26T07:00:00Z",
+        "reportedStartTime": "2027-03-26T07:05:00Z",
+        "reportedEndTime": "2027-03-26T07:05:00Z",
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "CONNECT",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "96ac9763-551a-546c-b55b-ad75642e21dc",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "4ef0f375-1b3d-5f1d-a579-bd5254923a29",
+        "sequenceNumber": 13,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": "2027-03-26T09:00:00Z",
+        "requestedEndDatetime": "2027-03-26T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "5e0f9f83-e7ea-5a2a-a7e5-6e4bd5998dfb",
+        "sequenceNumber": 14,
+        "activityReference": "0",
+        "reference": "CUST-0417/7104",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "CMAU9203770",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "f59848ac-7aad-5db0-93ac-d558c91d8a1e",
+    "vesselName": "Maas Pioneer",
+    "customerTransportReference": "20270404",
+    "orderType": "IMPORT",
+    "status": "ONGOING",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108204",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270404",
+    "pickUpLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "dropOffLocation": {
+      "lon": 6.135,
+      "lat": 51.399
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-26T04:00:00Z",
+      "endTime": "2027-03-26T04:00:00Z",
+      "location": "RWG"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-26T23:00:00.000Z",
+      "endTime": "2027-03-27T11:00:00.000Z",
+      "location": "VNLDC01"
+    }
+  },
+  {
+    "summary": {
+      "id": "80f546ba-99e8-52ce-8156-a72bc7182131",
+      "vesselName": "Southern Reefer",
+      "customerTransportReference": "20270405",
+      "orderType": "IMPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108205",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270405",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "80f546ba-99e8-52ce-8156-a72bc7182131",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "81763fe9-2763-5a89-95dd-f8fb1a6e4147",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7105",
+        "requestedStartDatetime": "2027-03-23T05:00:00Z",
+        "requestedEndDatetime": "2027-03-23T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "MSMU1189549",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "22T6",
+        "carrierSmdgCode": "MSC",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "80f546ba-99e8-52ce-8156-a72bc7182131",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "0ae524de-cfa1-5193-89ca-18f485a2ba0f",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7105",
+        "requestedStartDatetime": "2027-03-23T09:00:00Z",
+        "requestedEndDatetime": "2027-03-23T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "80f546ba-99e8-52ce-8156-a72bc7182131",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "81763fe9-2763-5a89-95dd-f8fb1a6e4147",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7105",
+        "requestedStartDatetime": "2027-03-23T05:00:00Z",
+        "requestedEndDatetime": "2027-03-23T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "80f546ba-99e8-52ce-8156-a72bc7182131",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "0ae524de-cfa1-5193-89ca-18f485a2ba0f",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7105",
+        "requestedStartDatetime": "2027-03-23T09:00:00Z",
+        "requestedEndDatetime": "2027-03-23T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "80f546ba-99e8-52ce-8156-a72bc7182131",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "9d93abd0-f474-5e00-9477-e63d05ae16b7",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7105",
+        "requestedStartDatetime": "2027-03-23T15:00:00Z",
+        "requestedEndDatetime": "2027-03-23T15:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "MSMU1189549",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "22T6",
+        "carrierSmdgCode": "MSC",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "80f546ba-99e8-52ce-8156-a72bc7182131",
+    "vesselName": "Southern Reefer",
+    "customerTransportReference": "20270405",
+    "orderType": "IMPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108205",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270405",
+    "pickUpLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "dropOffLocation": {
+      "lon": 6.135,
+      "lat": 51.399
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-23T05:00:00Z",
+      "endTime": "2027-03-23T05:00:00Z",
+      "location": "RWG"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-23T09:00:00Z",
+      "endTime": "2027-03-23T09:00:00Z",
+      "location": "VNLDC01"
+    }
+  },
+  {
+    "summary": {
+      "id": "abcfd257-78ed-562a-9024-90c2139128cb",
+      "vesselName": "Maas Pioneer",
+      "customerTransportReference": "20270406",
+      "orderType": "EXPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108206",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270406",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "abcfd257-78ed-562a-9024-90c2139128cb",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "a2640a59-4c4b-5e92-8065-faed588ce1f9",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7106",
+        "requestedStartDatetime": "2027-03-24T05:00:00Z",
+        "requestedEndDatetime": "2027-03-24T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "MSKU4023910",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STUFFING",
+        "transportOrderId": "abcfd257-78ed-562a-9024-90c2139128cb",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "038485e3-10cd-5836-8996-4dc2a770c548",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7106",
+        "requestedStartDatetime": "2027-03-24T10:00:00Z",
+        "requestedEndDatetime": "2027-03-24T10:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "abcfd257-78ed-562a-9024-90c2139128cb",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "a2640a59-4c4b-5e92-8065-faed588ce1f9",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7106",
+        "requestedStartDatetime": "2027-03-24T05:00:00Z",
+        "requestedEndDatetime": "2027-03-24T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STUFFING",
+        "transportOrderId": "abcfd257-78ed-562a-9024-90c2139128cb",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "038485e3-10cd-5836-8996-4dc2a770c548",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7106",
+        "requestedStartDatetime": "2027-03-24T10:00:00Z",
+        "requestedEndDatetime": "2027-03-24T10:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "abcfd257-78ed-562a-9024-90c2139128cb",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "7b175946-c7fc-5235-95b8-4637ee564d9b",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7106",
+        "requestedStartDatetime": "2027-03-24T19:30:00Z",
+        "requestedEndDatetime": "2027-03-24T19:30:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "MSKU4023910",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "abcfd257-78ed-562a-9024-90c2139128cb",
+    "vesselName": "Maas Pioneer",
+    "customerTransportReference": "20270406",
+    "orderType": "EXPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108206",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270406",
+    "pickUpLocation": null,
+    "dropOffLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-24T07:00:00.000Z",
+      "endTime": "2027-03-24T19:00:00.000Z",
+      "location": "UNKNOWN"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-24T19:30:00Z",
+      "endTime": "2027-03-24T22:00:00Z",
+      "location": "RWG"
+    }
+  },
+  {
+    "summary": {
+      "id": "15095221-afae-5d7a-b65d-b57a11f9668e",
+      "vesselName": "Polder Star",
+      "customerTransportReference": "20270407",
+      "orderType": "IMPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108207",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270407",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "15095221-afae-5d7a-b65d-b57a11f9668e",
+        "addressLocation": {
+          "locationName": "EUROMAX",
+          "address": {
+            "name": "Euromax Terminal",
+            "street": "Maasvlakteweg",
+            "number": "951",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 LZ",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0418,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.981
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0425,
+                  51.9803
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "63a28585-3718-5aca-9447-efcf53d5e7c3",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7107",
+        "requestedStartDatetime": "2027-03-24T04:00:00Z",
+        "requestedEndDatetime": "2027-03-24T04:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "CMAU9205027",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "15095221-afae-5d7a-b65d-b57a11f9668e",
+        "addressLocation": {
+          "locationName": "BEKRTDC",
+          "address": {
+            "name": "Kortrijk Distributiecentrum",
+            "street": "Kanaalweg",
+            "number": "3",
+            "district": null,
+            "city": "Kortrijk",
+            "stateRegion": "West-Vlaanderen",
+            "postCode": "8500",
+            "countryIso": "BE"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      3.2643,
+                      50.8277
+                    ],
+                    [
+                      3.2657000000000003,
+                      50.8277
+                    ],
+                    [
+                      3.2657000000000003,
+                      50.826299999999996
+                    ],
+                    [
+                      3.2643,
+                      50.826299999999996
+                    ],
+                    [
+                      3.2643,
+                      50.8277
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  3.265,
+                  50.827
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "BEKRT"
+          }
+        },
+        "publicId": "1a7e4f9f-67e3-54de-acf5-f60af03d8b9c",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7107",
+        "requestedStartDatetime": "2027-03-24T09:00:00Z",
+        "requestedEndDatetime": "2027-03-24T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "15095221-afae-5d7a-b65d-b57a11f9668e",
+        "addressLocation": {
+          "locationName": "EUROMAX",
+          "address": {
+            "name": "Euromax Terminal",
+            "street": "Maasvlakteweg",
+            "number": "951",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 LZ",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0418,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.981
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0425,
+                  51.9803
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "63a28585-3718-5aca-9447-efcf53d5e7c3",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7107",
+        "requestedStartDatetime": "2027-03-24T04:00:00Z",
+        "requestedEndDatetime": "2027-03-24T04:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "15095221-afae-5d7a-b65d-b57a11f9668e",
+        "addressLocation": {
+          "locationName": "BEKRTDC",
+          "address": {
+            "name": "Kortrijk Distributiecentrum",
+            "street": "Kanaalweg",
+            "number": "3",
+            "district": null,
+            "city": "Kortrijk",
+            "stateRegion": "West-Vlaanderen",
+            "postCode": "8500",
+            "countryIso": "BE"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      3.2643,
+                      50.8277
+                    ],
+                    [
+                      3.2657000000000003,
+                      50.8277
+                    ],
+                    [
+                      3.2657000000000003,
+                      50.826299999999996
+                    ],
+                    [
+                      3.2643,
+                      50.826299999999996
+                    ],
+                    [
+                      3.2643,
+                      50.8277
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  3.265,
+                  50.827
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "BEKRT"
+          }
+        },
+        "publicId": "1a7e4f9f-67e3-54de-acf5-f60af03d8b9c",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7107",
+        "requestedStartDatetime": "2027-03-24T09:00:00Z",
+        "requestedEndDatetime": "2027-03-24T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "15095221-afae-5d7a-b65d-b57a11f9668e",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "fe036df1-6ae4-526f-9fb1-8f1ba163265a",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7107",
+        "requestedStartDatetime": "2027-03-24T16:00:00Z",
+        "requestedEndDatetime": "2027-03-24T16:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "CMAU9205027",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "15095221-afae-5d7a-b65d-b57a11f9668e",
+    "vesselName": "Polder Star",
+    "customerTransportReference": "20270407",
+    "orderType": "IMPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108207",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270407",
+    "pickUpLocation": {
+      "lon": 4.0425,
+      "lat": 51.9803
+    },
+    "dropOffLocation": {
+      "lon": 3.265,
+      "lat": 50.827
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-24T04:00:00Z",
+      "endTime": "2027-03-24T04:00:00Z",
+      "location": "EUROMAX"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-24T09:00:00Z",
+      "endTime": "2027-03-24T09:00:00Z",
+      "location": "BEKRTDC"
+    }
+  },
+  {
+    "summary": {
+      "id": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+      "vesselName": "Maas Pioneer",
+      "customerTransportReference": "20270408",
+      "orderType": "IMPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108208",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270408",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "fa53bae6-5f93-56d1-8cf2-41a64137fc68",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7108",
+        "requestedStartDatetime": "2027-03-25T05:00:00Z",
+        "requestedEndDatetime": "2027-03-25T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "TRLU6104458",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "dd988f1a-258b-593a-87ae-5aa94a61ba46",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7108",
+        "requestedStartDatetime": "2027-03-25T10:00:00Z",
+        "requestedEndDatetime": "2027-03-25T10:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "fa53bae6-5f93-56d1-8cf2-41a64137fc68",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7108",
+        "requestedStartDatetime": "2027-03-25T05:00:00Z",
+        "requestedEndDatetime": "2027-03-25T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "dd988f1a-258b-593a-87ae-5aa94a61ba46",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7108",
+        "requestedStartDatetime": "2027-03-25T10:00:00Z",
+        "requestedEndDatetime": "2027-03-25T10:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "2d1d073c-d4ef-5f80-8e0d-4a60cd03bcdf",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7108",
+        "requestedStartDatetime": "2027-03-25T16:00:00Z",
+        "requestedEndDatetime": "2027-03-25T16:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "TRLU6104458",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "4acbde63-0f0b-5ec5-b7d7-c9b9d3b9bc14",
+    "vesselName": "Maas Pioneer",
+    "customerTransportReference": "20270408",
+    "orderType": "IMPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108208",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270408",
+    "pickUpLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "dropOffLocation": {
+      "lon": 6.135,
+      "lat": 51.399
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-25T05:00:00Z",
+      "endTime": "2027-03-25T05:00:00Z",
+      "location": "RWG"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-25T10:00:00Z",
+      "endTime": "2027-03-25T10:00:00Z",
+      "location": "VNLDC01"
+    }
+  },
+  {
+    "summary": {
+      "id": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+      "vesselName": "Polder Star",
+      "customerTransportReference": "20270409",
+      "orderType": "EXPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108209",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270409",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "eff184ac-02a5-56f0-abfc-b6ab983742ef",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7109",
+        "requestedStartDatetime": "2027-03-25T05:00:00Z",
+        "requestedEndDatetime": "2027-03-25T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "CMAU9206110",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STUFFING",
+        "transportOrderId": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "adede7aa-8243-57b4-8d58-78e8aba9229b",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7109",
+        "requestedStartDatetime": "2027-03-25T09:00:00Z",
+        "requestedEndDatetime": "2027-03-25T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "eff184ac-02a5-56f0-abfc-b6ab983742ef",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7109",
+        "requestedStartDatetime": "2027-03-25T05:00:00Z",
+        "requestedEndDatetime": "2027-03-25T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STUFFING",
+        "transportOrderId": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+        "addressLocation": {
+          "locationName": "PKBOTT1",
+          "address": {
+            "name": "Polderkoel Botlek",
+            "street": "Koelhuisweg",
+            "number": "7",
+            "district": "Botlek",
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3197 KX",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.2866,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8843
+                    ],
+                    [
+                      4.288,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8829
+                    ],
+                    [
+                      4.2866,
+                      51.8843
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.2873,
+                  51.8836
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "adede7aa-8243-57b4-8d58-78e8aba9229b",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7109",
+        "requestedStartDatetime": "2027-03-25T09:00:00Z",
+        "requestedEndDatetime": "2027-03-25T09:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+        "addressLocation": {
+          "locationName": "EUROMAX",
+          "address": {
+            "name": "Euromax Terminal",
+            "street": "Maasvlakteweg",
+            "number": "951",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 LZ",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0418,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.981
+                    ],
+                    [
+                      4.043200000000001,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.9796
+                    ],
+                    [
+                      4.0418,
+                      51.981
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0425,
+                  51.9803
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "e0039d41-15fc-5b43-8490-9dbe9c00e884",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7109",
+        "requestedStartDatetime": "2027-03-25T12:00:00Z",
+        "requestedEndDatetime": "2027-03-25T12:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "CMAU9206110",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "CMA",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "e100a9ce-419a-564b-b1c5-69b7c33374f6",
+    "vesselName": "Polder Star",
+    "customerTransportReference": "20270409",
+    "orderType": "EXPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108209",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270409",
+    "pickUpLocation": {
+      "lon": 4.2873,
+      "lat": 51.8836
+    },
+    "dropOffLocation": {
+      "lon": 4.0425,
+      "lat": 51.9803
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-25T07:00:00.000Z",
+      "endTime": "2027-03-25T19:00:00.000Z",
+      "location": "PKBOTT1"
+    },
+    "dropOffInformation": {
+      "startTime": "2027-03-25T12:00:00Z",
+      "endTime": "2027-03-25T14:00:00Z",
+      "location": "EUROMAX"
+    }
+  },
+  {
+    "summary": {
+      "id": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+      "vesselName": "Southern Reefer",
+      "customerTransportReference": "20270410",
+      "orderType": "IMPORT",
+      "status": "PLANNED",
+      "requiredActions": null,
+      "tenantCustomerReference": "CUST-0417",
+      "tenantOrderId": "5108210",
+      "created": "2027-03-15T09:12:00Z",
+      "transporterIdentifierName": "fyndra",
+      "contactReference": "PLANNER.CUST0417",
+      "purchaseOrderReference": "20270410",
+      "currentEvent": {
+        "eventType": "PICK_UP",
+        "transportOrderId": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "c95c5cf9-4caa-5f93-be07-cfa78dec4dd1",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7110",
+        "requestedStartDatetime": "2027-03-26T05:00:00Z",
+        "requestedEndDatetime": "2027-03-26T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      "equipment": {
+        "equipmentReference": "MSKU4024881",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "loadUnloadEvent": {
+        "eventType": "STRIPPING",
+        "transportOrderId": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "68b8bae6-32c6-5131-9f3c-4b7eba27bb3c",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7110",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    },
+    "events": [
+      {
+        "eventType": "PICK_UP",
+        "transportOrderId": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+        "addressLocation": {
+          "locationName": "RWG",
+          "address": {
+            "name": "Rotterdam World Gateway",
+            "street": "Prinses Amaliaweg",
+            "number": "10",
+            "district": null,
+            "city": "Rotterdam Havens",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3199 KA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.0056,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9568
+                    ],
+                    [
+                      4.007000000000001,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9554
+                    ],
+                    [
+                      4.0056,
+                      51.9568
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.0063,
+                  51.9561
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "c95c5cf9-4caa-5f93-be07-cfa78dec4dd1",
+        "sequenceNumber": 10,
+        "activityReference": "0",
+        "reference": "CUST-0417/7110",
+        "requestedStartDatetime": "2027-03-26T05:00:00Z",
+        "requestedEndDatetime": "2027-03-26T05:00:00Z",
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "STRIPPING",
+        "transportOrderId": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+        "addressLocation": {
+          "locationName": "VNLDC01",
+          "address": {
+            "name": "Venlo Distribution Centre",
+            "street": "Logistiekweg",
+            "number": "41",
+            "district": null,
+            "city": "Venlo",
+            "stateRegion": "Limburg",
+            "postCode": "5928 RA",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      6.1343,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3997
+                    ],
+                    [
+                      6.1357,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3983
+                    ],
+                    [
+                      6.1343,
+                      51.3997
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  6.135,
+                  51.399
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLVEN"
+          }
+        },
+        "publicId": "68b8bae6-32c6-5131-9f3c-4b7eba27bb3c",
+        "sequenceNumber": 11,
+        "activityReference": "0",
+        "reference": "CUST-0417/7110",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      },
+      {
+        "eventType": "DROP_OFF",
+        "transportOrderId": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+        "addressLocation": {
+          "locationName": "UCTROTT",
+          "address": {
+            "name": "UCT",
+            "street": "Bunschotenweg",
+            "number": "200",
+            "district": null,
+            "city": "Rotterdam",
+            "stateRegion": "Zuid-Holland",
+            "postCode": "3089 KC",
+            "countryIso": "NL"
+          },
+          "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [
+              {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      4.404,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.891000000000005
+                    ],
+                    [
+                      4.4054,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.8896
+                    ],
+                    [
+                      4.404,
+                      51.891000000000005
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "Point",
+                "coordinates": [
+                  4.4047,
+                  51.8903
+                ]
+              }
+            ]
+          },
+          "unLocation": {
+            "locationCode": "NLRTM"
+          }
+        },
+        "publicId": "6c6555d3-8ac7-57fb-99b9-a375bb42ca36",
+        "sequenceNumber": 12,
+        "activityReference": "0",
+        "reference": "CUST-0417/7110",
+        "requestedStartDatetime": null,
+        "requestedEndDatetime": null,
+        "reportedStartTime": null,
+        "reportedEndTime": null,
+        "createdAt": "2027-03-15T09:12:00Z",
+        "updatedAt": "2027-03-21T16:40:00Z",
+        "realizedDurationToNextPoint": null,
+        "impedimentFree": true
+      }
+    ],
+    "equipmentDetails": {
+      "equipment": {
+        "equipmentReference": "MSKU4024881",
+        "tareWeight": "3900.000",
+        "tareWeightUnit": "KG",
+        "isoEquipmentCode": "45G1",
+        "carrierSmdgCode": "MSK",
+        "isShipperOwned": true
+      },
+      "grossCargoWeight": "0.000",
+      "grossCargoWeightUnit": "KG",
+      "items": [],
+      "seals": []
+    },
+    "id": "e1b86ff3-1654-5f64-807c-d934be1b8674",
+    "vesselName": "Southern Reefer",
+    "customerTransportReference": "20270410",
+    "orderType": "IMPORT",
+    "status": "PLANNED",
+    "requiredActions": null,
+    "tenantCustomerReference": "CUST-0417",
+    "tenantOrderId": "5108210",
+    "created": "2027-03-15T09:12:00Z",
+    "transporterIdentifierName": "fyndra",
+    "contactReference": "PLANNER.CUST0417",
+    "purchaseOrderReference": "20270410",
+    "pickUpLocation": {
+      "lon": 4.0063,
+      "lat": 51.9561
+    },
+    "dropOffLocation": {
+      "lon": 6.135,
+      "lat": 51.399
+    },
+    "pickUpInformation": {
+      "startTime": "2027-03-26T05:00:00Z",
+      "endTime": "2027-03-26T05:00:00Z",
+      "location": "RWG"
+    },
+    "dropOffInformation": {
+      "startTime": null,
+      "endTime": null,
+      "location": "VNLDC01"
+    }
+  }
+]

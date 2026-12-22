@@ -167,6 +167,13 @@ The event names only the issue (`issue_id`, `number`), never its text, and only 
 account opened and the participant's STH account can see. It arrives within
 `GATEWAY_EVENTS_POLL_S` (30 s). Each issue costs every watching agent one model turn.
 
+The mission is in the scenario file, under `agents` (e.g. `backend/scenarios/fpsl.json`): copy it
+into OpenCode as your first message, so every run starts from the same text. Nothing reads that
+list for you: the gateway only knows which participant a token belongs to, so step 4 works for any
+participant, with or without an agent in the scenario. If participants have an `expertKnowledge`
+file, keep those at hand: when the agent asks something only a participant's people would know, you
+answer as that participant's expert, from its file.
+
 ## 7. Reset and troubleshoot (Agent)
 
 - Reset one dataspace to its scenario: its menu in the sidebar, or

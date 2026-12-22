@@ -1,0 +1,141 @@
+{
+  "title": "Carriers, sample",
+  "description": "Shipping lines that occur in the sample orders, by the code the hauliers translate them to, with the other spellings hauliers use for each. One spelling can stand for more than one code. Taken from the FPSL project's lookup tables, for the values in the original sample orders: a baseline of what the project had, not the answer key (see <haulier>/value-mappings.json).",
+  "codes": [
+    {
+      "code": "CMA",
+      "alternativeSpellings": [
+        "cgmy",
+        "cmau",
+        "cmdu",
+        "csh"
+      ]
+    },
+    {
+      "code": "COS",
+      "alternativeSpellings": [
+        "cbhu",
+        "cclu",
+        "coe",
+        "coeu",
+        "cosu",
+        "cslu",
+        "csnu",
+        "dia",
+        "oocl",
+        "oocu",
+        "ool",
+        "oolu"
+      ]
+    },
+    {
+      "code": "HLC",
+      "alternativeSpellings": [
+        "ccxl",
+        "fanu",
+        "hae",
+        "hamu",
+        "hlbu",
+        "hlcu",
+        "hlxu",
+        "uacu"
+      ]
+    },
+    {
+      "code": "Lease",
+      "alternativeSpellings": [
+        "ardu",
+        "axiu",
+        "beau",
+        "bhcu",
+        "bmou",
+        "bsiu",
+        "caau",
+        "caiu",
+        "caiu / caxu",
+        "chs",
+        "cxdu",
+        "dfsu",
+        "dryu",
+        "eitu",
+        "fbiu",
+        "fblu",
+        "fcio",
+        "fciu",
+        "ffau",
+        "fscu",
+        "ftau",
+        "gaou",
+        "gcxu",
+        "gesu",
+        "ica",
+        "kocu",
+        "krbu",
+        "magu",
+        "msou",
+        "ocvu",
+        "prsu",
+        "rayu",
+        "rcxu",
+        "scju",
+        "segu",
+        "seku",
+        "szlu",
+        "tcku",
+        "tclu",
+        "tcnu",
+        "temu",
+        "tgbu",
+        "tgcu",
+        "tghu",
+        "tiiu",
+        "tllu",
+        "tllu / tclu",
+        "trhu",
+        "tri",
+        "trlu",
+        "ttlu",
+        "ttnu",
+        "txgu",
+        "uetu",
+        "wngu"
+      ]
+    },
+    {
+      "code": "MSC",
+      "alternativeSpellings": [
+        "medu",
+        "msbu",
+        "msc.",
+        "mscu",
+        "msdu",
+        "msh",
+        "msmu",
+        "msnu"
+      ]
+    },
+    {
+      "code": "MSK",
+      "alternativeSpellings": [
+        "cniu",
+        "maeu",
+        "mnbu",
+        "mrku",
+        "mrsu",
+        "msk.",
+        "msku",
+        "ponu",
+        "sea",
+        "sejj"
+      ]
+    },
+    {
+      "code": "YML",
+      "alternativeSpellings": [
+        "ymja",
+        "ymlu",
+        "ymmu"
+      ]
+    }
+  ]
+}

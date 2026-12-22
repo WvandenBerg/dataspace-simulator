@@ -1,0 +1,26 @@
+{
+  "title": "Fyndra locations",
+  "description": "Values of addressLocation.locationName and pickUpInformation/dropOffInformation.location",
+  "entries": [
+    {
+      "code": "UCTROTT",
+      "description": "UCT, Rotterdam"
+    },
+    {
+      "code": "EUROMAX",
+      "description": "Euromax Terminal"
+    },
+    {
+      "code": "RWG",
+      "description": "Rotterdam World Gateway"
+    },
+    {
+      "code": "PKBOTT1",
+      "description": "Polderkoel Botlek (customer)"
+    },
+    {
+      "code": "VNLDC01",
+      "description": "Venlo Distribution Centre (customer)"
+    }
+  ]
+}

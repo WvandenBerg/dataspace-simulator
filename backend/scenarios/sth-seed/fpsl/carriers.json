@@ -1,0 +1,122 @@
+[
+  {
+    "code": "acl",
+    "name": "Atlantic Container Line"
+  },
+  {
+    "code": "bdp",
+    "name": "BDP International"
+  },
+  {
+    "code": "bgfl",
+    "name": "Bright Freight Lines"
+  },
+  {
+    "code": "boeck",
+    "name": "Boekmans"
+  },
+  {
+    "code": "bor",
+    "name": "Borchard Lines"
+  },
+  {
+    "code": "cma",
+    "name": "CMA CGM"
+  },
+  {
+    "code": "cos",
+    "name": "COSCO Shipping"
+  },
+  {
+    "code": "dia",
+    "name": "Diamond Lines"
+  },
+  {
+    "code": "eim",
+    "name": "Eimskip"
+  },
+  {
+    "code": "emc",
+    "name": "Evergreen (EMC)"
+  },
+  {
+    "code": "evg",
+    "name": "Evergreen"
+  },
+  {
+    "code": "gri",
+    "name": "Grimaldi"
+  },
+  {
+    "code": "hlc",
+    "name": "Hapag-Lloyd"
+  },
+  {
+    "code": "hmm",
+    "name": "HMM"
+  },
+  {
+    "code": "icl",
+    "name": "Independent Container Line"
+  },
+  {
+    "code": "kli",
+    "name": "K Line"
+  },
+  {
+    "code": "mfr",
+    "name": "Marfret"
+  },
+  {
+    "code": "msc",
+    "name": "MSC"
+  },
+  {
+    "code": "msk",
+    "name": "Maersk"
+  },
+  {
+    "code": "nir",
+    "name": "NIRINT Shipping"
+  },
+  {
+    "code": "nyk",
+    "name": "NYK Line"
+  },
+  {
+    "code": "one",
+    "name": "Ocean Network Express"
+  },
+  {
+    "code": "ool",
+    "name": "OOCL"
+  },
+  {
+    "code": "sam",
+    "name": "Samskip"
+  },
+  {
+    "code": "sci",
+    "name": "Shipping Corporation of India"
+  },
+  {
+    "code": "sejj",
+    "name": "Sealand (Maersk)"
+  },
+  {
+    "code": "yml",
+    "name": "Yang Ming"
+  },
+  {
+    "code": "zim",
+    "name": "ZIM"
+  },
+  {
+    "code": "lease",
+    "name": "Leased container (no shipping line)"
+  },
+  {
+    "code": "unknown",
+    "name": "Owner unknown"
+  }
+]

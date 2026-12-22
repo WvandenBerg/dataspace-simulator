@@ -1,0 +1,18 @@
+{
+  "title": "Eskaro carriers",
+  "description": "Values of carrier",
+  "entries": [
+    {
+      "code": "OOCL",
+      "description": "OOCL"
+    },
+    {
+      "code": "HAPAG",
+      "description": "Hapag-Lloyd"
+    },
+    {
+      "code": "DOLE",
+      "description": "Dole Ocean Cargo"
+    }
+  ]
+}

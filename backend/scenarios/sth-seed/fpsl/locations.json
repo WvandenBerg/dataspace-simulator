@@ -1,0 +1,250 @@
+[
+  {
+    "id": "euromax",
+    "name": "Euromax Terminal, Maasvlakte",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.98004,
+    "lon": 4.04301
+  },
+  {
+    "id": "rwg",
+    "name": "Rotterdam World Gateway, Maasvlakte",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.95271,
+    "lon": 3.98867
+  },
+  {
+    "id": "ect-delta",
+    "name": "ECT Delta Terminal, Maasvlakte",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.95327,
+    "lon": 4.02701
+  },
+  {
+    "id": "apm2",
+    "name": "APM Terminals Maasvlakte II",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.95531,
+    "lon": 4.01557
+  },
+  {
+    "id": "uct",
+    "name": "Uniport Multipurpose Terminal (UCT), Rotterdam",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.88962,
+    "lon": 4.40922
+  },
+  {
+    "id": "antwerp-k1700",
+    "name": "Antwerp quay 1700",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.28258,
+    "lon": 4.26644
+  },
+  {
+    "id": "antwerp-k1742",
+    "name": "Antwerp quay 1742",
+    "kind": "terminal",
+    "crs": "WGS84",
+    "lat": 51.28294,
+    "lon": 4.24552
+  },
+  {
+    "id": "rotterdam-maasvlakte",
+    "name": "Rotterdam Maasvlakte (port area)",
+    "kind": "area",
+    "crs": "WGS84",
+    "lat": 51.955,
+    "lon": 4.03
+  },
+  {
+    "id": "rotterdam",
+    "name": "Rotterdam",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.91851,
+    "lon": 4.49575
+  },
+  {
+    "id": "depot-west",
+    "name": "Depot West, Rotterdam (fictional)",
+    "kind": "depot",
+    "crs": "WGS84",
+    "lat": 51.889,
+    "lon": 4.3405
+  },
+  {
+    "id": "ridderkerk-depot",
+    "name": "Ridderkerk Container Depot (fictional)",
+    "kind": "depot",
+    "crs": "WGS84",
+    "lat": 51.8721,
+    "lon": 4.6046
+  },
+  {
+    "id": "polderkoel-botlek",
+    "name": "Polderkoel Botlek cold store (fictional)",
+    "kind": "customer site",
+    "crs": "WGS84",
+    "lat": 51.8836,
+    "lon": 4.2873
+  },
+  {
+    "id": "venlo-dc",
+    "name": "Venlo Distribution Centre (fictional)",
+    "kind": "customer site",
+    "crs": "WGS84",
+    "lat": 51.399,
+    "lon": 6.135
+  },
+  {
+    "id": "waddinxveen-coenecoop",
+    "name": "Waddinxveen, Coenecoop business park",
+    "kind": "area",
+    "crs": "WGS84",
+    "lat": 52.027,
+    "lon": 4.642
+  },
+  {
+    "id": "moerdijk-havenweg-12",
+    "name": "Moerdijk, Havenweg 12 (fictional)",
+    "kind": "customer site",
+    "crs": "WGS84",
+    "lat": 51.695,
+    "lon": 4.63
+  },
+  {
+    "id": "venlo",
+    "name": "Venlo",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.37013,
+    "lon": 6.16245
+  },
+  {
+    "id": "duisburg",
+    "name": "Duisburg",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.4347,
+    "lon": 6.7625
+  },
+  {
+    "id": "tilburg",
+    "name": "Tilburg",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.56634,
+    "lon": 5.06265
+  },
+  {
+    "id": "waalwijk",
+    "name": "Waalwijk",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.68432,
+    "lon": 5.0686
+  },
+  {
+    "id": "oss",
+    "name": "Oss",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.76428,
+    "lon": 5.51938
+  },
+  {
+    "id": "gouda",
+    "name": "Gouda",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.01671,
+    "lon": 4.71102
+  },
+  {
+    "id": "schoonhoven",
+    "name": "Schoonhoven",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.9485,
+    "lon": 4.85113
+  },
+  {
+    "id": "waddinxveen",
+    "name": "Waddinxveen",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.04081,
+    "lon": 4.64637
+  },
+  {
+    "id": "moerdijk",
+    "name": "Moerdijk",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.69515,
+    "lon": 4.62032
+  },
+  {
+    "id": "oosterhout",
+    "name": "Oosterhout",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.65527,
+    "lon": 4.90604
+  },
+  {
+    "id": "hoevelaken",
+    "name": "Hoevelaken",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.17483,
+    "lon": 5.46021
+  },
+  {
+    "id": "nijmegen",
+    "name": "Nijmegen",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.83119,
+    "lon": 5.83877
+  },
+  {
+    "id": "woudenberg",
+    "name": "Woudenberg",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.08122,
+    "lon": 5.42317
+  },
+  {
+    "id": "hattem",
+    "name": "Hattem",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.47376,
+    "lon": 6.05959
+  },
+  {
+    "id": "moordrecht",
+    "name": "Moordrecht",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 51.99137,
+    "lon": 4.66575
+  },
+  {
+    "id": "boskoop",
+    "name": "Boskoop",
+    "kind": "town",
+    "crs": "WGS84",
+    "lat": 52.0745,
+    "lon": 4.65645
+  }
+]

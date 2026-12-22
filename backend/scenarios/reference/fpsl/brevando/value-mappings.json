@@ -1,0 +1,120 @@
+{
+  "_note": "Answer key for brevando: every source value in content/fpsl/ mapped to the planner's codes (sth-seed/fpsl/) as 'target', or a 'signal' (filter, pending, error, unused, rule). 'layer' as in expected/fpsl/; 'source' FPSL = FPSL's lookup tables map it the same way. Per-order outcomes: expected/fpsl/.",
+  "trade": [
+    {
+      "value": "Import",
+      "target": "IMPORT"
+    },
+    {
+      "value": "Export",
+      "target": "EXPORT"
+    }
+  ],
+  "containerType": [
+    {
+      "value": "4510",
+      "target": "container_45g1",
+      "layer": "T",
+      "note": "old ISO code",
+      "source": "FPSL"
+    },
+    {
+      "value": "45G1",
+      "target": "container_45g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "2210",
+      "target": "container_22g1",
+      "layer": "T",
+      "note": "old ISO code",
+      "source": "FPSL"
+    },
+    {
+      "value": "40HQ",
+      "target": "container_45g1",
+      "layer": "D",
+      "source": "FPSL"
+    }
+  ],
+  "carrier": [
+    {
+      "value": "YML",
+      "target": "yml",
+      "source": "FPSL"
+    },
+    {
+      "value": "COS",
+      "target": "cos",
+      "source": "FPSL"
+    },
+    {
+      "value": "MSC",
+      "target": "msc",
+      "source": "FPSL"
+    },
+    {
+      "value": "CHS",
+      "target": "lease",
+      "layer": "D",
+      "source": "FPSL"
+    },
+    {
+      "value": null,
+      "signal": "error",
+      "layer": "D",
+      "note": "carrier missing"
+    }
+  ],
+  "place": [
+    {
+      "value": "Rotterdam World Gateway",
+      "target": "rwg",
+      "source": "FPSL"
+    },
+    {
+      "value": "E.C.T. Delta",
+      "target": "ect-delta",
+      "source": "FPSL"
+    },
+    {
+      "value": "Euromax",
+      "target": "euromax",
+      "source": "FPSL"
+    },
+    {
+      "value": "Uct/3 Rotterdam",
+      "target": "uct",
+      "source": "FPSL"
+    },
+    {
+      "value": "TILBURG",
+      "target": "tilburg",
+      "source": "FPSL"
+    },
+    {
+      "value": "WAALWIJK",
+      "target": "waalwijk",
+      "source": "FPSL"
+    },
+    {
+      "value": "OSS",
+      "target": "oss",
+      "source": "FPSL"
+    },
+    {
+      "value": "KEMPEN",
+      "target": "kempen",
+      "layer": "P",
+      "note": "the planner adds this place",
+      "source": "scenario"
+    },
+    {
+      "value": "Adres Volgt Later",
+      "signal": "pending",
+      "layer": "T",
+      "note": "address follows later",
+      "source": "scenario"
+    }
+  ]
+}
