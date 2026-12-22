@@ -96,6 +96,10 @@ On publish:
 - Asset and payload are persisted in SQLite
 - Semantic metadata is converted to RDF/DCAT and indexed in Fuseki
 
+An agent publishes through the gateway's `publish_asset` tool, as its own participant. Its
+entry is checked against the catalog profile first and only published without violations.
+The UI picks it up within a few seconds, without a reload.
+
 ### 3) Discovery and catalog access
 
 The consumer discovers available providers and requests catalogs.
@@ -165,7 +169,9 @@ every existing entry as failing until then.
 
 The Metadata Validator is a service of the Vocabulary Hub: switch it on under the Vocabulary
 Service in the Dataspace services panel. It checks every catalog entry against the shapes of
-the catalog's profile with real SHACL validation, and only reports; it never blocks a publish.
+the catalog's profile with real SHACL validation, and only reports; it never blocks a publish
+from the UI. An agent's publish through the gateway is checked first and refused while it has
+violations.
 
 It is drawn as a small disc on the hub's rim, showing how many entries have no violations.
 The disc opens the hub dialog's Validation tab, which lists the violations by field, with
@@ -230,7 +236,7 @@ Outside Docker it reaches `sim-backend` at `http://localhost:4001`; set `BACKEND
 
 An agent client such as OpenCode connects to `sim-gateway` at `http://localhost:4060/mcp`
 with one participant's token, and gets that participant's view: `list_participants`,
-`get_catalog`, `semantic_search`, and, if the participant has a Semantic Treehouse account,
+`get_catalog`, `semantic_search`, `publish_asset`, and, if the participant has a Semantic Treehouse account,
 an allow-list of STH's tools as `sth_*`. Every call is logged.
 
 ```bash

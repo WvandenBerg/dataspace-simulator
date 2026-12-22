@@ -220,7 +220,13 @@ export default function PublishAssetDialog({
         fetch(`${API_BASE}/policies/${encodeURIComponent(policyId)}`)
             .then(r => (r.ok ? r.json() : null))
             .then(pol => {
-                const value = pol?.constraints?.[0]?.value || '';
+                const constraint = pol?.constraints?.[0];
+                // A policy made for one asset (by an agent) shows as the kind it restricts by.
+                if (!POLICIES.some(p => p.id === policyId)) {
+                    const kind = POLICIES.find(p => p.constraint && p.constraint.key === constraint?.key);
+                    if (kind) setSelectedPolicy(kind.id);
+                }
+                const value = constraint?.value || '';
                 setSelectedValues(String(value).split(',').map(s => s.trim()).filter(Boolean));
             })
             .catch(() => setSelectedValues([]));

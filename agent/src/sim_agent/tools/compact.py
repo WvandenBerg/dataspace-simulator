@@ -45,6 +45,14 @@ def curie(iri: str) -> str:
     return iri
 
 
+def expand(term: str) -> str:
+    """A CURIE with a known prefix as its full IRI; anything else unchanged."""
+    prefix, sep, rest = term.partition(":")
+    if sep and rest and prefix in PREFIXES:
+        return PREFIXES[prefix] + rest
+    return term
+
+
 def text(value: Any, limit: int = MAX_TEXT) -> str:
     value = str(value or "")
     return value if len(value) <= limit else value[: limit - 1] + "…"

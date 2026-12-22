@@ -378,6 +378,7 @@ function SimulatorPage() {
                     onRequestContract={handleRequestContract}
                     runContractAnimation={runContractAnimation}
                     onContentChange={refreshDataspaces}
+                    onAssetsArrived={(assets) => assets.forEach((a) => addLog(`\u2713 Asset '${a.name}' published`, a.ownerNodeId))}
                     minimalView={minimalView}
                 />}
                 {dataspacesLoaded && !activeDataspace && (
