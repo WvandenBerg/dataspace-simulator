@@ -1,0 +1,152 @@
+{
+  "_note": "Answer key for corvalis: every source value in content/fpsl/ mapped to the planner's codes (sth-seed/fpsl/) as 'target', or a 'signal' (filter, pending, error, unused, rule). 'layer' as in expected/fpsl/; 'source' FPSL = FPSL's lookup tables map it the same way. Per-order outcomes: expected/fpsl/.",
+  "trade": [
+    {
+      "value": "Los",
+      "target": "IMPORT",
+      "layer": "T"
+    },
+    {
+      "value": "Laad",
+      "target": "EXPORT",
+      "layer": "T"
+    }
+  ],
+  "containerType": [
+    {
+      "value": "20 FT",
+      "target": "container_22g1",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "40 FT HC",
+      "target": "container_45g1",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "45 FT HC",
+      "target": "container_l5g1",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "40 FT HC R",
+      "target": "container_45r1",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "40 FT OPEN TOP",
+      "target": "container_42u1",
+      "layer": "D",
+      "source": "scenario"
+    },
+    {
+      "value": "20 FT TANK",
+      "target": "container_22t6",
+      "layer": "D",
+      "source": "scenario"
+    },
+    {
+      "value": "",
+      "signal": "filter",
+      "layer": "T",
+      "note": "type empty: incomplete"
+    }
+  ],
+  "carrier": [
+    {
+      "value": "CMDU",
+      "target": "cma",
+      "source": "FPSL"
+    },
+    {
+      "value": "MSCU",
+      "target": "msc",
+      "source": "FPSL"
+    },
+    {
+      "value": "YMLU",
+      "target": "yml",
+      "source": "FPSL"
+    },
+    {
+      "value": "ONEY",
+      "target": "one",
+      "layer": "D",
+      "source": "scenario"
+    },
+    {
+      "value": "CAIU",
+      "target": "lease",
+      "layer": "D",
+      "source": "FPSL"
+    },
+    {
+      "value": "",
+      "signal": "filter",
+      "layer": "T",
+      "note": "no SCAC code: part load"
+    }
+  ],
+  "place": [
+    {
+      "value": "Rotterdam Maasvlakte",
+      "target": "rotterdam-maasvlakte",
+      "note": "trailing spaces in the data",
+      "source": "FPSL"
+    },
+    {
+      "value": "Rotterdam",
+      "target": "rotterdam",
+      "source": "FPSL"
+    },
+    {
+      "value": "GOUDA",
+      "target": "gouda",
+      "source": "FPSL"
+    },
+    {
+      "value": "Waddinxveen (Coenecoop)",
+      "target": "waddinxveen-coenecoop",
+      "source": "scenario"
+    },
+    {
+      "value": "Schoonhoven",
+      "target": "schoonhoven",
+      "source": "scenario"
+    },
+    {
+      "value": "Boskoop",
+      "target": "boskoop",
+      "source": "scenario"
+    },
+    {
+      "value": "Moerdijk| Havenweg 12",
+      "target": "moerdijk-havenweg-12",
+      "source": "scenario"
+    },
+    {
+      "value": "LEKKERKERK",
+      "target": "lekkerkerk",
+      "layer": "P",
+      "note": "the planner adds this place",
+      "source": "scenario"
+    },
+    {
+      "value": "Geen Stad",
+      "signal": "filter",
+      "layer": "T",
+      "note": "already combined internally",
+      "source": "scenario"
+    },
+    {
+      "value": "",
+      "signal": "filter",
+      "layer": "T",
+      "note": "place empty: incomplete"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Corvalis places",
+  "description": "Values of the *Plaats and *Woonplaats fields",
+  "entries": [
+    {
+      "code": "GOUDA",
+      "description": ""
+    },
+    {
+      "code": "Waddinxveen (Coenecoop)",
+      "description": ""
+    },
+    {
+      "code": "Schoonhoven",
+      "description": ""
+    },
+    {
+      "code": "Boskoop",
+      "description": ""
+    },
+    {
+      "code": "Rotterdam",
+      "description": ""
+    },
+    {
+      "code": "Rotterdam Maasvlakte",
+      "description": ""
+    },
+    {
+      "code": "Moerdijk| Havenweg 12",
+      "description": ""
+    }
+  ]
+}
