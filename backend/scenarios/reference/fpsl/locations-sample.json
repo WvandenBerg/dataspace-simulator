@@ -1,6 +1,6 @@
 {
   "title": "Locations, sample",
-  "description": "Location names that occur in the sample orders, each with its town and WGS84 coordinates. One name can occur with different coordinates.",
+  "description": "Location names that occur in the sample orders, each with its town and WGS84 coordinates. One name can occur with different coordinates. Taken from the FPSL project's lookup tables, for the values in the original sample orders: a baseline of what the project had, not the answer key (see <haulier>/value-mappings.json).",
   "locations": [
     {
       "name": "apm 2 terminal",

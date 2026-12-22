@@ -1,6 +1,6 @@
 {
   "title": "Container types, sample",
-  "description": "Container types that occur in the sample orders, by ISO 6346 size-type code, with the other spellings hauliers use for each. 22G0 and 45G0 are included because spellings in the orders, 2210 and 4510, can stand for them. iso6346 says whether the code has the form of an ISO 6346 size-type code. One spelling can stand for more than one code.",
+  "description": "Container types that occur in the sample orders, by ISO 6346 size-type code, with the other spellings hauliers use for each. 22G0 and 45G0 are included because spellings in the orders, 2210 and 4510, can stand for them. iso6346 says whether the code has the form of an ISO 6346 size-type code. One spelling can stand for more than one code. Taken from the FPSL project's lookup tables, for the values in the original sample orders: a baseline of what the project had, not the answer key (see <haulier>/value-mappings.json).",
   "codes": [
     {
       "code": "22G0",

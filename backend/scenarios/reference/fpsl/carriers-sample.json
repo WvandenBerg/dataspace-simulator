@@ -1,6 +1,6 @@
 {
   "title": "Carriers, sample",
-  "description": "Shipping lines that occur in the sample orders, by the code the hauliers translate them to, with the other spellings hauliers use for each. One spelling can stand for more than one code.",
+  "description": "Shipping lines that occur in the sample orders, by the code the hauliers translate them to, with the other spellings hauliers use for each. One spelling can stand for more than one code. Taken from the FPSL project's lookup tables, for the values in the original sample orders: a baseline of what the project had, not the answer key (see <haulier>/value-mappings.json).",
   "codes": [
     {
       "code": "CMA",
