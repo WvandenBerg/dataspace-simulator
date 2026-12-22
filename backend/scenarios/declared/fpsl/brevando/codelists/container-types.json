@@ -1,0 +1,18 @@
+{
+  "title": "Brevando container types",
+  "description": "Values of container type",
+  "entries": [
+    {
+      "code": "2210",
+      "description": "20 ft dry"
+    },
+    {
+      "code": "4510",
+      "description": "40 ft high cube dry"
+    },
+    {
+      "code": "45G1",
+      "description": "40 ft high cube dry"
+    }
+  ]
+}

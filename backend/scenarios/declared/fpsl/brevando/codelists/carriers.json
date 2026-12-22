@@ -1,0 +1,18 @@
+{
+  "title": "Brevando carriers",
+  "description": "Values of carrier",
+  "entries": [
+    {
+      "code": "YML",
+      "description": "Yang Ming"
+    },
+    {
+      "code": "COS",
+      "description": "COSCO"
+    },
+    {
+      "code": "MSC",
+      "description": "MSC"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Brevando places",
+  "description": "Values of start port/terminal, end port/terminal and load/unload city",
+  "entries": [
+    {
+      "code": "Rotterdam World Gateway",
+      "description": ""
+    },
+    {
+      "code": "E.C.T. Delta",
+      "description": ""
+    },
+    {
+      "code": "Euromax",
+      "description": ""
+    },
+    {
+      "code": "Uct/3 Rotterdam",
+      "description": ""
+    },
+    {
+      "code": "TILBURG",
+      "description": ""
+    },
+    {
+      "code": "WAALWIJK",
+      "description": ""
+    },
+    {
+      "code": "OSS",
+      "description": ""
+    }
+  ]
+}
