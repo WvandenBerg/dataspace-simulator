@@ -133,8 +133,11 @@ the dataspace only through `sim-backend`'s API.
   - `browse.py`: the browse tools, the same data the UI shows for each action.
     `list_participants` returns the other participants on the ring of the agent's
     dataspace. `get_catalog` returns one provider's catalog from `GET /api/catalog`, which
-    accepts an id, the id without its dataspace prefix, or a name. `semantic_search` searches
-    all connected providers and leaves out the agent's own entries.
+    accepts an id, the id without its dataspace prefix, or a name; given the agent's own id
+    it points to `get_own_catalog`. `get_own_catalog` returns every entry the agent's
+    participant published, from `GET /api/catalog` without a consumer, so no policy filters
+    it; an entry without a policy is reported as open to every participant.
+    `semantic_search` searches all connected providers and leaves out the agent's own entries.
     - Its filter fields come from the catalog profile, as fields some entry fills. Its data
       standards come from the hub's profiles, only while the hub runs and the profile names a
       data-standard field. Its definition is rebuilt for every request.
@@ -179,7 +182,8 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
   participantId, tokenSha256, sth?: { account, token } }`. It holds only the SHA-256 of a
   gateway token; the token itself stays with the agent client. The STH token is the one
   secret in it. The file is read again when it changes. An unknown or missing token gets 401.
-- `dataspace.py`: `list_participants`, `get_catalog`, `semantic_search` and `publish_asset`
+- `dataspace.py`: `list_participants`, `get_catalog`, `get_own_catalog`, `semantic_search` and
+  `publish_asset`
   from `tools/`, unchanged in behaviour, run as the token's participant. Their descriptions and schemas are
   built for the caller on every `tools/list`, since they depend on its dataspace.
   - The enums in `semantic_search`, and the fields in `publish_asset`, change with the

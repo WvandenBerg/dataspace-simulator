@@ -239,7 +239,7 @@ Outside Docker it reaches `sim-backend` at `http://localhost:4001`; set `BACKEND
 
 An agent client such as OpenCode connects to `sim-gateway` at `http://localhost:4060/mcp`
 with one participant's token, and gets that participant's view: `list_participants`,
-`get_catalog`, `semantic_search`, `publish_asset`, and, if the participant has a Semantic Treehouse account,
+`get_catalog`, `get_own_catalog`, `semantic_search`, `publish_asset`, and, if the participant has a Semantic Treehouse account,
 an allow-list of STH's tools as `sth_*`. Every call is logged.
 
 ```bash
