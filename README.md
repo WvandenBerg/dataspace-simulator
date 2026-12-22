@@ -257,6 +257,24 @@ not. Inline `content` still works too: a JSON value, stored with two-space inden
 the backend reads scenarios when it starts and the image contains them, rebuild `sim-backend`
 after editing a content file, then reset the dataspace to its scenario to see the change.
 
+A scenario for agents run from outside, such as in OpenCode, lists them in `agents`: per agent its
+`participantId` and its `mission`. `sthSeed` lists the files Semantic Treehouse should start from.
+A participant can also have:
+- `declaredModel`: the message model and code lists it would put in STH when asked, which may be
+  incomplete on purpose;
+- `expertKnowledge`: what its domain expert knows, for the person playing that expert;
+- `expectedOutcome`: what a good run produces, for checking it.
+
+Files are relative to `backend/scenarios/`, in `sth-seed/`, `declared/`, `experts/` and `expected/`,
+each with a folder per scenario. The backend checks they exist but serves none of them, so an agent
+cannot read them. `reference/` holds the source schemas the expected outcomes are based on.
+
+FPSL is based on the Future-Proof Small Logistics project: five container hauliers and a shared
+container planner. The companies and their data are fictional; the formats and their faults follow
+the project. `fpsl` gives each haulier an agent that maps its own format; `fpsl-planner` gives one
+agent to the planner, which gets the hauliers' orders into its model with their help. See
+`docs/fpsl-scenario.md`.
+
 FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
 3.0.0 profile's `vocabulary-subset.ttl` holds the code-list concepts its entries use. It is
 generated, so regenerate it after changing the entries:
@@ -401,3 +419,5 @@ interaction-centered evaluation.
 - `TEST-LOG.md` for the exploratory test record and known defects
 - `USER-STORIES.md` for the stories those tests imply, including the Vocabulary Hub
   alignment extension
+- `docs/fpsl-scenario.md` for the FPSL use case, realistic faults without traceable data, and a
+  planner-driven scenario
