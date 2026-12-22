@@ -1,0 +1,316 @@
+{
+  "id": "fpsl-planner",
+  "name": "FPSL: shared container planning (planner-driven)",
+  "description": "The Shared Container Planner needs the transport orders of five container hauliers to assess how many empty kilometres they could save together. Each haulier offers its orders in its own format. Based on the Future-Proof Small Logistics (FPSL) project; all companies and data are fictional.",
+  "metadataLanguage": "en",
+  "catalogProfiles": [
+    {
+      "profileId": "urn:vocabhub:profile:simulator-default",
+      "title": "Simulator default",
+      "version": "1",
+      "description": "The catalog entry fields the simulator offered before profiles could be loaded. Claims no standard.",
+      "files": [
+        "catalog-profiles/simulator-default/simulator-default_shacl.ttl"
+      ],
+      "dataStandardPath": [
+        "http://www.w3.org/ns/dcat#distribution",
+        "https://w3id.org/mobilitydcat-ap#mobilityDataStandard",
+        "https://w3id.org/mobilitydcat-ap#schema"
+      ]
+    }
+  ],
+  "sthSeed": [
+    "sth-seed/fpsl/universal-order.schema.json",
+    "sth-seed/fpsl/universal-order.description.md",
+    "sth-seed/fpsl/container-types.json",
+    "sth-seed/fpsl/carriers.json",
+    "sth-seed/fpsl/locations.json"
+  ],
+  "agents": [
+    {
+      "participantId": "container-planner",
+      "mission": "You act for the Shared Container Planner. Your matching application calculates how many empty kilometres container hauliers could save by reusing each other's containers: an import container unloaded at a customer goes straight to a nearby exporter instead of back to the terminal empty. It needs the hauliers' transport orders in your universal order model, described in Semantic Treehouse together with your code lists.\n\nFive hauliers in this dataspace offer their orders as data products, each in its own format. Your mission: get as many of their orders as possible into a form your matching application can use, and report the potential savings.\n\nAsk each haulier to describe its order format in Semantic Treehouse (message model and code lists). Map each one to your universal model, and ask the haulier to check the mapping; record open questions as issues in Semantic Treehouse. Test the mapping on the haulier's orders, run your matching application, and resolve what fails together with the haulier concerned: a mapping that needs changing, a code list that is incomplete, or data the haulier must correct. Orders that are out of scope for matching are not errors."
+    }
+  ],
+  "participants": [
+    {
+      "id": "altrava",
+      "name": "Altrava Transport",
+      "bpn": "did:web:altrava.sim.local",
+      "location": "Venlo, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "declaredModel": [
+        "declared/fpsl/altrava/message-model.schema.json",
+        "declared/fpsl/altrava/codelists/places.json",
+        "declared/fpsl/altrava/codelists/carriers.json",
+        "declared/fpsl/altrava/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/altrava.md",
+      "expectedOutcome": "expected/fpsl/altrava.md"
+    },
+    {
+      "id": "brevando",
+      "name": "Brevando Containers",
+      "bpn": "did:web:brevando.sim.local",
+      "location": "Tilburg, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "declaredModel": [
+        "declared/fpsl/brevando/message-model.schema.json",
+        "declared/fpsl/brevando/codelists/places.json",
+        "declared/fpsl/brevando/codelists/carriers.json",
+        "declared/fpsl/brevando/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/brevando.md",
+      "expectedOutcome": "expected/fpsl/brevando.md"
+    },
+    {
+      "id": "corvalis",
+      "name": "Corvalis Logistiek",
+      "bpn": "did:web:corvalis.sim.local",
+      "location": "Gouda, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "XML"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "declaredModel": [
+        "declared/fpsl/corvalis/message-model.schema.json",
+        "declared/fpsl/corvalis/codelists/places.json",
+        "declared/fpsl/corvalis/codelists/carriers.json",
+        "declared/fpsl/corvalis/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/corvalis.md",
+      "expectedOutcome": "expected/fpsl/corvalis.md"
+    },
+    {
+      "id": "eskaro",
+      "name": "Eskaro Transport",
+      "bpn": "did:web:eskaro.sim.local",
+      "location": "Amersfoort, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "declaredModel": [
+        "declared/fpsl/eskaro/message-model.schema.json",
+        "declared/fpsl/eskaro/codelists/places.json",
+        "declared/fpsl/eskaro/codelists/carriers.json",
+        "declared/fpsl/eskaro/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/eskaro.md",
+      "expectedOutcome": "expected/fpsl/eskaro.md"
+    },
+    {
+      "id": "fyndra",
+      "name": "Fyndra Logistics",
+      "bpn": "did:web:fyndra.sim.local",
+      "location": "Rotterdam, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": true,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "haulier"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "declaredModel": [
+        "declared/fpsl/fyndra/message-model.schema.json",
+        "declared/fpsl/fyndra/codelists/places.json",
+        "declared/fpsl/fyndra/codelists/carriers.json",
+        "declared/fpsl/fyndra/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/fyndra.md",
+      "expectedOutcome": "expected/fpsl/fyndra.md"
+    },
+    {
+      "id": "container-planner",
+      "name": "Shared Container Planner",
+      "bpn": "did:web:container-planner.sim.local",
+      "location": "Rotterdam, Nederland",
+      "domain": "Logistics",
+      "roles": {
+        "provider": false,
+        "consumer": true
+      },
+      "credentials": {
+        "industry": "logistics",
+        "orgRole": "platform"
+      },
+      "ontologies": [],
+      "dataCategories": [
+        "Transport orders"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "tags": [
+        "containers",
+        "hinterland transport"
+      ],
+      "expectedOutcome": "expected/fpsl/planner.md"
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "altrava-orders",
+      "ownerId": "altrava",
+      "name": "Altrava Transport container transport orders",
+      "description": "Container transport orders of Altrava Transport for the coming days.",
+      "fileName": "altrava-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Altrava Transport container transport orders",
+        "description": "Container transport orders of Altrava Transport for the coming days.",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/altrava-orders.json"
+    },
+    {
+      "assetId": "brevando-orders",
+      "ownerId": "brevando",
+      "name": "Brevando Containers container transport orders",
+      "description": "Container transport orders of Brevando Containers for the coming days.",
+      "fileName": "brevando-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Brevando Containers container transport orders",
+        "description": "Container transport orders of Brevando Containers for the coming days.",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/brevando-orders.json"
+    },
+    {
+      "assetId": "corvalis-orders",
+      "ownerId": "corvalis",
+      "name": "Corvalis Logistiek container transport orders",
+      "description": "Container transport orders of Corvalis Logistiek for the coming days.",
+      "fileName": "corvalis-orders.xml",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Corvalis Logistiek container transport orders",
+        "description": "Container transport orders of Corvalis Logistiek for the coming days.",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/corvalis-orders.xml"
+    },
+    {
+      "assetId": "eskaro-orders",
+      "ownerId": "eskaro",
+      "name": "Eskaro Transport container transport orders",
+      "description": "Container transport orders of Eskaro Transport for the coming days.",
+      "fileName": "eskaro-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Eskaro Transport container transport orders",
+        "description": "Container transport orders of Eskaro Transport for the coming days.",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/eskaro-orders.json"
+    },
+    {
+      "assetId": "fyndra-orders",
+      "ownerId": "fyndra",
+      "name": "Fyndra Logistics container transport orders",
+      "description": "Container transport orders of Fyndra Logistics for the coming days.",
+      "fileName": "fyndra-orders.json",
+      "policyId": "sys-open",
+      "dcatFields": {
+        "title": "Fyndra Logistics container transport orders",
+        "description": "Container transport orders of Fyndra Logistics for the coming days.",
+        "spatial": [
+          "Netherlands"
+        ]
+      },
+      "contentFile": "content/fpsl/fyndra-orders.json"
+    }
+  ]
+}
