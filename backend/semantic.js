@@ -12,6 +12,7 @@
  *   Session scoping via dct:isPartOf
  */
 
+const crypto = require('crypto');
 const axios = require('axios');
 const { RDF_TYPE, P } = require('./record');
 
@@ -219,6 +220,20 @@ function datasetTriples(dataset) {
         triples.push(`<${dsIri}> <http://purl.org/dc/terms/isPartOf> "${escapeLiteral(dataset.sessionCode)}" .`);
     }
     return triples;
+}
+
+// A dataset that is not stored yet, written as it would be but under a session
+// of its own, so catalog, search and validation of its dataspace never see it.
+// `read` gets that session code; the graph is gone again when it returns.
+async function withScratchDataset(dataset, read) {
+    const session = `validation:${crypto.randomUUID()}`;
+    const graph = `urn:graph:${session}`;
+    await replaceGraph(graph, datasetTriples({ ...dataset, sessionCode: session }).join('\n'));
+    try {
+        return await read(session);
+    } finally {
+        await dropGraph(graph).catch((err) => console.error(`[Semantic] Cannot drop ${graph}:`, err.message));
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -429,6 +444,7 @@ module.exports = {
     semanticSearch,
     readRecords,
     entryTriples,
+    withScratchDataset,
     graphsAsTurtle,
     executeSelect,
     executeUpdate,
