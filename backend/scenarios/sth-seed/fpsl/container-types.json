@@ -1,0 +1,164 @@
+[
+  {
+    "code": "container_22g0",
+    "iso": "22G0",
+    "category": "20G",
+    "highCube": false
+  },
+  {
+    "code": "container_22g1",
+    "iso": "22G1",
+    "category": "20G",
+    "highCube": false
+  },
+  {
+    "code": "container_22g2",
+    "iso": "22G2",
+    "category": "20G",
+    "highCube": false
+  },
+  {
+    "code": "container_22r1",
+    "iso": "22R1",
+    "category": "20R",
+    "highCube": false
+  },
+  {
+    "code": "container_25g1",
+    "iso": "25G1",
+    "category": "20G",
+    "highCube": true
+  },
+  {
+    "code": "container_42g0",
+    "iso": "42G0",
+    "category": "40G",
+    "highCube": false
+  },
+  {
+    "code": "container_42g1",
+    "iso": "42G1",
+    "category": "40G",
+    "highCube": false
+  },
+  {
+    "code": "container_42u1",
+    "iso": "42U1",
+    "category": "40U",
+    "highCube": false
+  },
+  {
+    "code": "container_45g0",
+    "iso": "45G0",
+    "category": "40G",
+    "highCube": true
+  },
+  {
+    "code": "container_45g1",
+    "iso": "45G1",
+    "category": "40G",
+    "highCube": true
+  },
+  {
+    "code": "container_45p3",
+    "iso": "45P3",
+    "category": "40P",
+    "highCube": true
+  },
+  {
+    "code": "container_45r1",
+    "iso": "45R1",
+    "category": "40R",
+    "highCube": true
+  },
+  {
+    "code": "container_45r5",
+    "iso": "45R5",
+    "category": "40R",
+    "highCube": true
+  },
+  {
+    "code": "container_45u1",
+    "iso": "45U1",
+    "category": "40U",
+    "highCube": true
+  },
+  {
+    "code": "container_4eg1",
+    "iso": "4EG1",
+    "category": "40G",
+    "highCube": false
+  },
+  {
+    "code": "container_l5g1",
+    "iso": "L5G1",
+    "category": "L5G",
+    "highCube": true
+  },
+  {
+    "code": "container_l5r1",
+    "iso": "L5R1",
+    "category": "L5R",
+    "highCube": true
+  },
+  {
+    "code": "container_leg1",
+    "iso": "LEG1",
+    "category": "L5G",
+    "highCube": false
+  },
+  {
+    "code": "container_22t6",
+    "iso": "22T6",
+    "category": "20T",
+    "highCube": false
+  },
+  {
+    "code": "container_42p3",
+    "iso": "42P3",
+    "category": "40P",
+    "highCube": false
+  },
+  {
+    "code": "container_45r4",
+    "iso": "45R4",
+    "category": "40R",
+    "highCube": true
+  },
+  {
+    "code": "container_4500",
+    "iso": "4500",
+    "category": "40G",
+    "highCube": true
+  },
+  {
+    "code": "container_4510",
+    "iso": "4510",
+    "category": "40G",
+    "highCube": true
+  },
+  {
+    "code": "container_lnr1",
+    "iso": "LNR1",
+    "category": "40R",
+    "highCube": false
+  },
+  {
+    "code": "container_bak",
+    "iso": null,
+    "category": "BAK",
+    "highCube": false
+  },
+  {
+    "code": "container_trailer",
+    "iso": null,
+    "category": "TRAILER",
+    "highCube": false
+  },
+  {
+    "code": "container_other",
+    "iso": null,
+    "category": "OTHER",
+    "highCube": false
+  }
+]
