@@ -1,0 +1,10 @@
+{
+  "title": "Fyndra container types",
+  "description": "Values of equipment.isoEquipmentCode (ISO 6346)",
+  "entries": [
+    {
+      "code": "45G1",
+      "description": "40 ft high cube dry"
+    }
+  ]
+}

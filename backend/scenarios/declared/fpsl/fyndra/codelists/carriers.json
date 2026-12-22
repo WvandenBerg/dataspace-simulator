@@ -1,0 +1,18 @@
+{
+  "title": "Fyndra carriers",
+  "description": "Values of equipment.carrierSmdgCode (SMDG)",
+  "entries": [
+    {
+      "code": "CMA",
+      "description": "CMA CGM"
+    },
+    {
+      "code": "MSC",
+      "description": "MSC"
+    },
+    {
+      "code": "MSK",
+      "description": "Maersk"
+    }
+  ]
+}
