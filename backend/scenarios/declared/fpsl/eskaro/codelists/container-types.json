@@ -1,0 +1,18 @@
+{
+  "title": "Eskaro container types",
+  "description": "Values of isoContainerCode (ISO 6346)",
+  "entries": [
+    {
+      "code": "22G1",
+      "description": "20 ft dry"
+    },
+    {
+      "code": "45G1",
+      "description": "40 ft high cube dry"
+    },
+    {
+      "code": "45R1",
+      "description": "40 ft high cube reefer"
+    }
+  ]
+}

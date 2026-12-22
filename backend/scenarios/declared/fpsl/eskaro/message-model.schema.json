@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EskaroSourceMessages",
+  "description": "Raw source payloads for participant eskaro. File format is always an array of source messages.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "shipmentSeq",
+      "carrier",
+      "importExport",
+      "fullEmpty",
+      "vesselName",
+      "isoContainerCode",
+      "teu",
+      "collect address",
+      "cargopoint city",
+      "cargopoint zip",
+      "cargopoint date",
+      "cargopoint time",
+      "dropoff address",
+      "goods"
+    ],
+    "properties": {
+      "shipmentSeq": {
+        "type": "integer",
+        "description": "Shipment sequence number from eskaro planning feed"
+      },
+      "carrier": {
+        "type": "string"
+      },
+      "importExport": {
+        "type": "string",
+        "enum": [
+          "I",
+          "E"
+        ],
+        "description": "I = import, E = export"
+      },
+      "fullEmpty": {
+        "type": "string",
+        "enum": [
+          "F",
+          "E"
+        ],
+        "description": "F = full, E = empty"
+      },
+      "vesselName": {
+        "type": "string"
+      },
+      "resourceNo": {
+        "type": "string"
+      },
+      "isoContainerCode": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{4}$"
+      },
+      "containerTare": {
+        "type": "number"
+      },
+      "teu": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "collect address": {
+        "type": "string"
+      },
+      "cargopoint city": {
+        "type": "string"
+      },
+      "cargopoint zip": {
+        "type": "string"
+      },
+      "cargopoint date": {
+        "type": "string",
+        "format": "date"
+      },
+      "cargopoint time": {
+        "type": "string",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      "dropoff address": {
+        "type": "string"
+      },
+      "goods": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "description",
+          "limitedQuantities",
+          "wasteYn"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "packageCode": {
+            "type": "string"
+          },
+          "estimateWeight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "limitedQuantities": {
+            "type": "string",
+            "enum": [
+              "Y",
+              "N"
+            ]
+          },
+          "wasteYn": {
+            "type": "string",
+            "enum": [
+              "Y",
+              "N"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
