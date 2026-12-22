@@ -9,10 +9,16 @@ from ..config import DEFAULT_BACKEND_URL
 # Semantic Treehouse's tools that agents may call, without the `sth_` prefix, chosen for what the
 # missions need: who am I, finding and reading specifications, mappings, issues, ontologies and
 # code lists; and, on an STH build that has them, creating message models (from LinkML), code
-# lists and mappings, and opening and commenting on issues. STH_TOOLS replaces this list.
+# lists and mappings, and opening and commenting on issues. A write tool needs the read tools that
+# supply its ids: a mapping needs the source and target version ids from the specification tools.
+# STH_TOOLS replaces this list.
 DEFAULT_STH_TOOLS = (
     "get_my_account",
     "list_projects",
+    "list_specifications",
+    "search_specifications",
+    "get_specification",
+    "get_spec_version",
     "search_elements",
     "get_element",
     "get_message_model_tree",

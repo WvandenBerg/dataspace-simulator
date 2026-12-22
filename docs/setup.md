@@ -1,0 +1,154 @@
+# Setup: from a clean machine to a running demo
+
+This guide takes you in order from a clean machine to a running simulator with an agent run.
+`README.md` stays the reference; this guide only says what to do, in which order, and who does it.
+
+Each step is marked:
+
+- **Agent**: you can give it to a coding agent, with the prompt shown. Never give an agent
+  `secrets/` or `~/.secrets`; it must not read them.
+- **Manual**: a person does it, because it involves an account, a token, a secret, an install
+  with admin rights, or model access.
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Prerequisites | Manual |
+| 2 | Get and configure | Agent (clone, `.env`), Manual (STH URL) |
+| 3 | Start and check | Agent |
+| 4 | Participant for an agent client | Manual |
+| 5 | Connect the agent client | Manual |
+| 6 | Run a scenario | Manual (an agent can read the log) |
+| 7 | Reset and troubleshoot | Agent |
+
+## 1. Prerequisites (Manual)
+
+You install these yourself: they need admin rights or accounts.
+
+- Docker with Compose (Docker Desktop, or Docker Engine plus the Compose plugin).
+- git.
+- Python 3 and [`uv`](https://docs.astral.sh/uv/). Needed for `scripts/gateway-participant.py`
+  (standard library only) and for the agent's lint (`uv run ruff`).
+- Node, only for the frontend lint and build.
+- OpenCode v2, the agent client, logged in with a Copilot licence. See
+  `docs/dev-setup-opencode-sth-mcp.md`, steps 3 to 5.
+- A Semantic Treehouse (STH) with MCP enabled: a local dev stack with `STH_MCP_ENABLED=1`, or
+  another STH instance you can reach. See that guide's step 1 and the STH documentation.
+  For the write tools (`create_specification`, `import_linkml_message_model`,
+  `add_codelist_entries`, `save_mapping`) it must be the STH build for the simulator
+  (`dataspace-simulator-demo` branch) and have a project the participant can maintain.
+- STH's LinkML web service, for `import_linkml_message_model`: STH reaches it through
+  `STH_LINKML_SERVICE_ENDPOINT` in STH's own configuration. Without it that tool fails; see the
+  STH documentation for starting the service.
+
+## 2. Get and configure
+
+**Agent** (clone and `.env`). Prompt:
+
+> Clone `WvandenBerg/dataspace-simulator` and copy `.env.example` to `.env`.
+
+```bash
+git clone git@github.com:WvandenBerg/dataspace-simulator.git
+cd dataspace-simulator
+cp .env.example .env
+```
+
+**Manual** (STH). Set `STH_MCP_URL` in `.env` to STH's MCP endpoint as the container sees it:
+`http://host.docker.internal:8014/mcp` for a local STH, or the URL of another instance. The
+agents need it for their `sth_*` tools.
+
+## 3. Start and check (Agent)
+
+Prompt:
+
+> In the repo, run `docker compose up -d --build`, then check the health endpoints and
+> report their output. Wait for them; do not change any files.
+
+```bash
+docker compose up -d --build
+curl -s localhost:4001/api/health   # backend
+curl -s localhost:4060/health       # gateway: participants, backend, sth
+```
+
+Ports: 4000 UI, 4001 backend, 4030 Fuseki, 4040 validator, 4050 agent, 4060 gateway. Open
+`http://localhost:4000` for the UI.
+
+Startup work (reindexing the semantic store, refreshing the scenario hubs) keeps running for
+minutes after every restart. Until it ends, creating or resetting a dataspace from a scenario is
+slow. This is normal; wait.
+
+## 4. Participant for an agent client (Manual)
+
+This creates a token for one participant, which the agent client uses at the gateway. A person
+runs it because it writes secrets:
+
+```bash
+python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth \
+  --sth-maintainer-of <project slug>
+```
+
+- The token ends up in `~/.secrets/participant-<id>-token`. The participant is recorded in
+  `secrets/gateway-participants.json`, with only the token's SHA-256.
+- `--sth` also creates an STH account and token for the participant in a local STH dev stack.
+  (For another STH instance, create the account and token there and put the token in the
+  participant's entry in `secrets/gateway-participants.json` by hand.)
+- `--sth-maintainer-of <project slug>` makes the account a maintainer of that STH project (it
+  fails if the project does not exist). Without it the participant can read and open and
+  comment on issues, but not create specifications, code list entries or mappings. Use a
+  project that exists in your STH, e.g. `demo-playground`.
+- `secrets/` is mounted by `sim-gateway` alone. Anything that can read it can act as any
+  participant in STH, so never mount it elsewhere, serve it, or hand it to an agent.
+- No restart is needed: the gateway reads the file again when it changes. If you changed
+  `STH_MCP_URL`, run `docker compose up -d --build sim-gateway`.
+
+## 5. Connect the agent client (Manual)
+
+Make an empty folder for the agent, a git repository, with an `opencode.jsonc` that adds the
+gateway as a remote MCP server, denies every built-in tool, and allows only the gateway's tools:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "gateway": {
+        "type": "remote",
+        "url": "http://localhost:4060/mcp",
+        "headers": { "Authorization": "Bearer {file:~/.secrets/participant-<id>-token}" }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "gateway_*", "resource": "*", "effect": "allow" }
+  ]
+}
+```
+
+Start `opencode` in that folder, choose a Copilot model, and ask which tools it has: only
+`gateway_*` tools and `gateway_sth_*`. The checks and
+pitfalls are in `docs/dev-setup-opencode-sth-mcp.md`.
+
+## 6. Run a scenario
+
+**Manual**: you drive the agent. Start `opencode` in the agent folder from step 5
+and give it its mission. Follow what it did through the gateway (an **Agent** can read this log):
+
+```bash
+docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool call
+```
+
+## 7. Reset and troubleshoot (Agent)
+
+- Reset one dataspace to its scenario: its menu in the sidebar, or
+  `curl -s -X POST localhost:4001/api/dataspaces/<id>/reset`.
+- Back to a clean first run: `docker compose down -v && docker compose up -d --build`. This
+  deletes all data, but not `secrets/` or `~/.secrets`.
+
+| Symptom | Cause and fix |
+|---|---|
+| `:4060/health` is 503 | `sim-backend` does not answer yet; wait for startup. |
+| 401 from the gateway | Missing or unknown token. Run step 4 again (it replaces the token) and check the `{file:...}` path in `opencode.jsonc`. Restart OpenCode after changing its config. |
+| STH write tools are refused or missing | The participant is not a maintainer of the project (run step 4 again with `--sth-maintainer-of`), or STH is not the simulator build. |
+| `import_linkml_message_model` fails | STH's LinkML web service is not running or `STH_LINKML_SERVICE_ENDPOINT` is not set in STH. |
+| No `sth_*` tools | `STH_MCP_URL` is empty or wrong, the participant was made without `--sth`, or STH has MCP off (`curl -i http://localhost:8014/mcp` must answer 401, not 404). Fix, then rebuild `sim-gateway`. |
+| Creating or resetting a dataspace is very slow | Startup reindexing is still running; wait a few minutes. |

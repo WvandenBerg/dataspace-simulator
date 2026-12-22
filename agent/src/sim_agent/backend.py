@@ -11,9 +11,10 @@ from .config import CHECK_TIMEOUT_S
 class BackendError(Exception):
     """sim-backend could not be reached or answered with an error."""
 
-    def __init__(self, message: str, status: int | None = None) -> None:
+    def __init__(self, message: str, status: int | None = None, body: Any = None) -> None:
         super().__init__(message)
         self.status = status
+        self.body = body
 
 
 class BackendClient:
@@ -33,13 +34,12 @@ class BackendClient:
         return await self._request("GET", "/api/nodes")
 
     async def catalog(
-        self, dataspace_id: str, consumer_id: str, provider_id: str
+        self, dataspace_id: str, consumer_id: str | None, provider_id: str
     ) -> list[dict[str, Any]]:
-        params = {
-            "dataspaceId": dataspace_id,
-            "consumerNodeId": consumer_id,
-            "providerNodeId": provider_id,
-        }
+        """A provider's entries. Without a consumer, every entry, as its owner sees them."""
+        params = {"dataspaceId": dataspace_id, "providerNodeId": provider_id}
+        if consumer_id:
+            params["consumerNodeId"] = consumer_id
         return await self._request("GET", "/api/catalog", params=params)
 
     async def catalog_model(self, dataspace_id: str) -> dict[str, Any]:
@@ -61,6 +61,10 @@ class BackendClient:
     async def semantic_search(self, body: dict[str, Any]) -> dict[str, Any]:
         return await self._request("POST", "/api/semantic/search", json=body)
 
+    async def publish_asset(self, body: dict[str, Any]) -> dict[str, Any]:
+        """Publish an asset. With `requireValid`, a 422 carries the validation in its body."""
+        return await self._request("POST", "/api/assets", json=body)
+
     async def close(self) -> None:
         await self._client.aclose()
 
@@ -70,18 +74,25 @@ class BackendClient:
         except httpx.HTTPError as err:
             raise BackendError(f"sim-backend is unreachable: {err or type(err).__name__}") from err
         if response.is_error:
+            body = _json_or_none(response)
             raise BackendError(
                 f"sim-backend answered {response.status_code} to {method} {path}: "
-                f"{_error_text(response)}",
+                f"{_error_text(response, body)}",
                 status=response.status_code,
+                body=body,
             )
         return response.json()
 
 
-def _error_text(response: httpx.Response) -> str:
+def _json_or_none(response: httpx.Response) -> Any:
     try:
-        body = response.json()
+        return response.json()
     except ValueError:
+        return None
+
+
+def _error_text(response: httpx.Response, body: Any) -> str:
+    if body is None:
         return response.text[:200]
     if isinstance(body, dict):
         return str(body.get("details") or body.get("error") or body)[:200]

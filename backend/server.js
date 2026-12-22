@@ -318,6 +318,33 @@ app.get('/api/assets/:id', (req, res) => {
     res.json(assetToResponse(a));
 });
 
+// The access policies an asset can have one of its own: a kind and the values a consumer's claim must match.
+const ASSET_POLICY_KINDS = {
+    did_group: { key: 'cx-policy:consumerDid', label: 'DID group' },
+    industry: { key: 'cx-policy:industry', label: 'Industry' },
+    role: { key: 'cx-policy:orgRole', label: 'Role' },
+};
+
+// A policy made for this asset alone, so setting it never changes another asset's access.
+// Returns undefined for no policy spec, null for open access.
+function assetPolicy(assetId, spec) {
+    if (spec === undefined || spec === null) return undefined;
+    const type = String(spec.type || '').trim();
+    if (type === 'open') return null;
+    const kind = ASSET_POLICY_KINDS[type];
+    if (!kind) throw new Error(`policy.type must be one of open, ${Object.keys(ASSET_POLICY_KINDS).join(', ')}`);
+    const values = [].concat(spec.values ?? []).map(String).map((v) => v.trim()).filter(Boolean);
+    if (values.length === 0) throw new Error(`a ${type} policy needs at least one value in policy.values`);
+    // Stored as one comma-separated value, as the publish form does.
+    if (values.some((v) => v.includes(','))) throw new Error('a policy value cannot contain a comma');
+    return {
+        policy_id: db.assetPolicyId(assetId),
+        name: `${kind.label}: ${values.join(', ')}`,
+        constraint_operand: 'Or',
+        constraints: [{ key: kind.key, operator: 'In', value: values.join(', ') }],
+    };
+}
+
 app.post('/api/assets', async (req, res) => {
     const { nodeId, asset } = req.body;
     const dataspaceId = resolveDataspaceId(req.body?.dataspaceId);
@@ -329,6 +356,16 @@ app.post('/api/assets', async (req, res) => {
     const assetId = asset.id || uuidv4();
     const now = new Date().toISOString();
 
+    if (asset.policy != null && asset.policyId) {
+        return res.status(400).json({ error: 'Give asset.policy or asset.policyId, not both' });
+    }
+    let policy;
+    try {
+        policy = assetPolicy(assetId, asset.policy);
+    } catch (err) {
+        return res.status(400).json({ error: err.message });
+    }
+
     const row = {
         asset_id: assetId,
         dataspace_id: dataspaceId,
@@ -337,12 +374,31 @@ app.post('/api/assets', async (req, res) => {
         description: String(asset.description || asset?.dcatFields?.description || '').trim(),
         asset_content: typeof asset.content === 'string' ? asset.content : JSON.stringify(asset.content || ''),
         file_name: String(asset.fileName || '').trim(),
-        policy_id: asset.policyId || null,
+        policy_id: policy === undefined ? (asset.policyId || null) : (policy?.policy_id ?? null),
         dcat_fields: asset.dcatFields || {},
         published_at: now,
     };
 
+    // With requireValid, an entry with violations is refused and nothing is stored.
+    let validation = null;
+    if (req.body?.requireValid === true && validatorEnabled(dataspaceId)) {
+        try {
+            const dataset = { ...datasetFor(row), ...(policy ? { policyName: policy.name } : {}) };
+            validation = await validator.validateDataset(dataspaceId, true, dataset);
+        } catch (err) {
+            const detail = err.response?.data?.detail || err.message;
+            return res.status(502).json({ error: `Validator unavailable, nothing was published: ${detail}` });
+        }
+        if (validation.status === 'violations') {
+            return res.status(422).json({
+                error: 'The entry does not conform to the catalog profile; nothing was published',
+                validation,
+            });
+        }
+    }
+
     db.insertAsset(row);
+    if (policy) db.upsertPolicy(policy);
 
     try {
         await indexAsset(row);
@@ -350,7 +406,7 @@ app.post('/api/assets', async (req, res) => {
         console.error('[Semantic] Indexing failed:', err.message);
     }
 
-    res.json({ success: true, assetId });
+    res.json({ success: true, assetId, policyId: row.policy_id, validation });
 });
 
 app.delete('/api/assets/:id', async (req, res) => {
@@ -769,6 +825,11 @@ const NO_HUB = 'This dataspace runs no vocabulary service';
 // Only the switch is checked: whether the hub sits on the ring is canvas geometry the backend never sees.
 function hubEnabled(dataspaceId) {
     return db.getDataspaceSettings(dataspaceId).vocabHub?.enabled === true;
+}
+
+// The validator is a service of the hub, so it runs only while the hub does.
+function validatorEnabled(dataspaceId) {
+    return hubEnabled(dataspaceId) && db.getDataspaceSettings(dataspaceId).validator?.enabled === true;
 }
 
 function hubRoute(handler) {

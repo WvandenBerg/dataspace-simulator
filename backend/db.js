@@ -194,6 +194,13 @@ const _upsertPolicy = db.prepare(`
 const _getPolicy = db.prepare(`SELECT * FROM policies WHERE policy_id = ?`);
 const _getAllPolicies = db.prepare(`SELECT * FROM policies ORDER BY name`);
 const _deletePolicy = db.prepare(`DELETE FROM policies WHERE policy_id = ?`);
+// A policy made for one asset is named after it, and goes when the asset does.
+const ASSET_POLICY_PREFIX = 'asset:';
+const _deleteOrphanAssetPolicies = db.prepare(`
+  DELETE FROM policies
+  WHERE policy_id LIKE '${ASSET_POLICY_PREFIX}%'
+    AND substr(policy_id, ${ASSET_POLICY_PREFIX.length + 1}) NOT IN (SELECT asset_id FROM assets)
+`);
 
 // ---------------------------------------------------------------------------
 // Negotiations
@@ -277,6 +284,7 @@ const _clearByDataspace = [
 const clearDataspace = db.transaction((dataspaceId, nodeIds, { removeEntry = false } = {}) => {
   for (const id of nodeIds) for (const stmt of _clearByNode) stmt.run({ id });
   for (const stmt of _clearByDataspace) stmt.run({ id: dataspaceId });
+  _deleteOrphanAssetPolicies.run();
   if (removeEntry) _deleteDataspace.run(dataspaceId);
 });
 
@@ -400,14 +408,21 @@ module.exports = {
   getAssetsByNode: (nodeId) => _getAssetsByNode.all(nodeId).map(enrichAsset),
   getAllAssets: () => _getAllAssets.all().map(enrichAsset),
   updateAsset: (a) => _updateAsset.run({ ...a, dcat_fields: JSON.stringify(a.dcat_fields || {}) }),
-  deleteAsset: (id) => _deleteAsset.run(id),
-  deleteAssetsByNode: (nodeId) => _deleteAssetsByNode.run(nodeId),
+  deleteAsset: db.transaction((id) => {
+    _deleteAsset.run(id);
+    _deleteOrphanAssetPolicies.run();
+  }),
+  deleteAssetsByNode: db.transaction((nodeId) => {
+    _deleteAssetsByNode.run(nodeId);
+    _deleteOrphanAssetPolicies.run();
+  }),
 
   // Policies
   upsertPolicy: (p) => _upsertPolicy.run({ ...p, constraints: JSON.stringify(p.constraints || []) }),
   getPolicy: (id) => enrichPolicy(_getPolicy.get(id)),
   getAllPolicies: () => _getAllPolicies.all().map(enrichPolicy),
   deletePolicy: (id) => _deletePolicy.run(id),
+  assetPolicyId: (assetId) => `${ASSET_POLICY_PREFIX}${assetId}`,
 
   // Negotiations
   insertNegotiation: (n) => _insertNeg.run(n),

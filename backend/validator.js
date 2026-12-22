@@ -10,7 +10,7 @@
 const axios = require('axios');
 const catalogProfiles = require('./catalogprofiles');
 const vocabhub = require('./vocabhub');
-const { entryTriples, executeSelect, graphsAsTurtle } = require('./semantic');
+const { entryTriples, executeSelect, graphsAsTurtle, withScratchDataset } = require('./semantic');
 const { P, RDF_TYPE } = require('./record');
 
 const VALIDATOR_URL = process.env.VALIDATOR_URL || 'http://sim-validator:8000';
@@ -87,11 +87,25 @@ function parseReport(report) {
 }
 
 async function validateCatalog(dataspaceId, hubOn) {
+    return validateRows(dataspaceId, hubOn, entryTriples(dataspaceId));
+}
+
+// One dataset that is not stored yet, checked as the catalog check would see it once stored.
+async function validateDataset(dataspaceId, hubOn, dataset) {
+    const rows = await withScratchDataset(dataset, (session) => entryTriples(session));
+    const report = await validateRows(dataspaceId, hubOn, rows);
+    const entry = report.entries.find((e) => e.datasetId === dataset.datasetId)
+        || { datasetId: dataset.datasetId, status: 'conforms', findings: [] };
+    return { profileId: report.profileId, ...entry };
+}
+
+// The profile, its vocabularies and the hub are the dataspace's; the entries are the rows given.
+async function validateRows(dataspaceId, hubOn, rowsPromise) {
     const shapes = await catalogProfiles.catalogShapes(dataspaceId, hubOn);
     const [shapesTurtle, vocabularyTurtle, rows] = await Promise.all([
         graphsAsTurtle(shapes.graphs),
         shapes.vocabularies.length > 0 ? graphsAsTurtle(shapes.vocabularies) : '',
-        entryTriples(dataspaceId),
+        rowsPromise,
     ]);
 
     const titles = new Map();
@@ -155,4 +169,4 @@ async function validateCatalog(dataspaceId, hubOn) {
     };
 }
 
-module.exports = { validateCatalog };
+module.exports = { validateCatalog, validateDataset };
