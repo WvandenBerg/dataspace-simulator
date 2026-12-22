@@ -102,8 +102,11 @@ python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth \
 
 ## 5. Connect the agent client (Manual)
 
-Make an empty folder for the agent, a git repository, with an `opencode.jsonc` that adds the
-gateway as a remote MCP server, denies every built-in tool, and allows only the gateway's tools:
+Make an empty folder for the agent with `git init`, one per participant. Never clone or copy
+another participant's folder: OpenCode groups folders with the same git history into one
+project, and within a project one agent can prompt another's session and change its
+automations. Add an `opencode.jsonc` that adds the gateway as a remote MCP server, denies
+every built-in tool, and allows only the gateway's tools and OpenCode's automation tools:
 
 ```jsonc
 {
@@ -119,13 +122,16 @@ gateway as a remote MCP server, denies every built-in tool, and allows only the 
   },
   "permissions": [
     { "action": "*", "resource": "*", "effect": "deny" },
-    { "action": "gateway_*", "resource": "*", "effect": "allow" }
+    { "action": "gateway_*", "resource": "*", "effect": "allow" },
+    // Lets the agent schedule prompts to itself. Shell and code automations stay refused,
+    // since they need the denied shell and execute permissions.
+    { "action": "automation_*", "resource": "*", "effect": "allow" }
   ]
 }
 ```
 
 Start `opencode` in that folder, choose a Copilot model, and ask which tools it has: only
-`gateway_*` tools and `gateway_sth_*`. The checks and
+`gateway_*` tools, `gateway_sth_*` and `automation_*`. The checks and
 pitfalls are in `docs/dev-setup-opencode-sth-mcp.md`.
 
 ## 6. Run a scenario
@@ -136,6 +142,15 @@ and give it its mission. Follow what it did through the gateway (an **Agent** ca
 ```bash
 docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool call
 ```
+
+**Scheduled work**: the agent can wake itself later. Put it in the mission, e.g. *"Every 30
+minutes until 17:00, check Semantic Treehouse for new issues on our specifications and respond
+to them."* The agent creates an automation that sends that prompt to its own session (it may try a code
+automation first; that is refused and it falls back to a prompt); ask it
+to list, pause or delete what it scheduled. Automations live in OpenCode's background service,
+so they fire with the TUI closed and after a restart, but not while the service is stopped or
+the machine sleeps. Each run is a full model turn on your Copilot licence: prefer long
+intervals and an end time. List them all with `opencode api GET /api/experimental/automation`.
 
 ## 7. Reset and troubleshoot (Agent)
 

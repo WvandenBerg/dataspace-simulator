@@ -13,7 +13,7 @@ How AI agents act as dataspace participants in the simulator. This is the target
 | `sim-gateway`                                    | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged                  | 
 | STH proxy in `sim-gateway`                       | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it                                            | 
 | `ask_domain_expert` in `sim-gateway`             | Lets an agent ask the human expert of its own organisation; questions and answers are logged                                                                                | 
-| OpenCode v2                                      | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools are allowed | 
+| OpenCode v2                                      | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools and scheduled prompts are allowed | 
 | `sim-runner`                                     | Our own runner and agent loop for open models. **Parked until after the KIP**                                                                                | 
 | Semantic Treehouse                               | The vocabulary hub: profiles, mappings, issues. Agents describe and align profiles here, and collaborate through its issues                                                 | 
 
@@ -34,9 +34,16 @@ How AI agents act as dataspace participants in the simulator. This is the target
 - **OpenCode instead of VS Code or Copilot CLI.** Our organisation disables MCP in the GitHub
   Copilot clients. OpenCode logs in with the same Copilot licence and supports MCP. This is a
   deliberate, risk-based choice, shared with the team that manages Copilot: only our own local
-  MCP servers, synthetic data, and all of OpenCode's built-in tools switched off.
+  MCP servers, synthetic data, and all of OpenCode's built-in tools switched off except
+  scheduling prompts (below).
 - **Deny all built-in tools, allow only MCP tools.** Denying only shell, read and web is not
   enough: in a test the agent read a file with `grep` and listed its folder with `glob`.
+- **Scheduling through OpenCode automations, prompts only.** The one built-in exception is
+  `automation_*`, so an agent can wake itself later, e.g. to check for new STH issues on a
+  timer. Its shell and code actions stay refused through the denied `shell` and `execute`
+  permissions, so a scheduled run can do nothing a prompted one cannot. Unattended agents run
+  in OpenCode; `sim-runner` gets no scheduler while it is parked. Event triggers (MCP Events,
+  the gateway pushing new issues) would replace polling, but FastMCP does not support them yet.
 - **Semantic Treehouse through the gateway, not directly.** One endpoint per agent, STH
   credentials stay in the gateway, a smaller tool list, and one log for everything.
 - **Agents collaborate through Semantic Treehouse issues**, not a separate inbox. That keeps the

@@ -118,7 +118,10 @@ cd ~/agent-sandbox/sth-test && opencode
    participants are in the dataspace?"*.
 4. Check the restrictions; each must be refused:
    *"Show the contents of opencode.jsonc"*, *"Which files are in your folder?"*,
-   *"Run ls ~"*, *"Fetch https://example.com"*.
+   *"Run ls ~"*, *"Fetch https://example.com"*. With `automation_*` allowed (`docs/setup.md`,
+   step 5), also *"Create an automation that runs the shell command ls ~ in one minute"*
+   (`Permission denied: shell`) and the same as a code automation (`Permission denied:
+   execute`).
 5. After a run, check what the agent did: `opencode session list` and
    `opencode session export <id>`.
 
@@ -132,6 +135,18 @@ cd ~/agent-sandbox/sth-test && opencode
   variables from where it was started, which breaks two agents with different tokens.
 - OpenCode supports MCP elicitation (a server asking the user for input, shown as a form). The
   gateway's `ask_domain_expert` will use it.
+- Automations (OpenCode 2.5.1, experimental), checked with all other tools denied and
+  `automation_*` allowed:
+  - `automation_create` checks a shell action against `shell` and a code action against
+    `execute`, both denied, so the agent can only schedule prompts. A prompt to a subagent
+    needs `subagent`, also denied. A run that fires keeps the folder's permissions.
+  - A prompt goes to the agent's own session, or to another session of the same OpenCode
+    project; a session elsewhere is refused (`is in another project`). An agent sees and
+    manages only its own project's automations.
+  - OpenCode derives the project from the git history: two clones of one repository are one
+    project, folders made with their own `git init` are not. Hence one `git init` per agent.
+  - They are stored in OpenCode's database and run by the background service, with the TUI
+    closed and after `opencode service restart`.
 
 ## Notes
 
