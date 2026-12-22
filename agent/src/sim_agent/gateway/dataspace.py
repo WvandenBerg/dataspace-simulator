@@ -16,7 +16,7 @@ from pydantic import PrivateAttr
 from ..backend import BackendClient, BackendError
 from ..tools import ToolContext
 from ..tools import ToolError as AgentToolError
-from ..tools.browse import GetCatalog, ListParticipants, SemanticSearch
+from ..tools.browse import GetCatalog, GetOwnCatalog, ListParticipants, SemanticSearch
 from ..tools.publish import PublishAsset
 from ..tools.registry import Tool as AgentTool
 from .participants import Participant, Participants, current_participant
@@ -64,7 +64,13 @@ class DataspaceTool(Tool):
 def dataspace_tools(backend: BackendClient) -> list[DataspaceTool]:
     return [
         DataspaceTool.wrap(tool, backend)
-        for tool in (ListParticipants(), GetCatalog(), SemanticSearch(), PublishAsset())
+        for tool in (
+            ListParticipants(),
+            GetCatalog(),
+            GetOwnCatalog(),
+            SemanticSearch(),
+            PublishAsset(),
+        )
     ]
 
 

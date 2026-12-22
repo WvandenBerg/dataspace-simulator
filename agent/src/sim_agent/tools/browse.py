@@ -43,16 +43,28 @@ async def _others(ctx: ToolContext) -> list[dict[str, Any]]:
     ]
 
 
+def _is(node: dict[str, Any], ref: str) -> bool:
+    """Whether `ref` names the node: its id, its id without the dataspace prefix, or its name."""
+    wanted = ref.strip().casefold()
+    node_id = str(node.get("node_id", ""))
+    return wanted in (
+        node_id.casefold(),
+        node_id.split("::")[-1].casefold(),
+        str(node.get("name", "")).casefold(),
+    )
+
+
+async def _self(ctx: ToolContext) -> dict[str, Any]:
+    for node in await ctx.backend.nodes():
+        if node.get("node_id") == ctx.participant_id:
+            return node
+    raise ToolError(f"Your participant {ctx.participant_id!r} no longer exists.")
+
+
 def _resolve(others: list[dict[str, Any]], ref: str) -> dict[str, Any]:
     """A participant by id, by the id without its dataspace prefix, or by name."""
-    wanted = ref.strip().casefold()
     for node in others:
-        node_id = str(node.get("node_id", ""))
-        if wanted in (
-            node_id.casefold(),
-            node_id.split("::")[-1].casefold(),
-            str(node.get("name", "")).casefold(),
-        ):
+        if _is(node, ref):
             return node
     known = ", ".join(f"{n['node_id']} ({n.get('name', '')})" for n in others) or "none"
     raise ToolError(f"No reachable participant {ref!r}. Reachable participants: {known}.")
@@ -113,7 +125,8 @@ class GetCatalog(Tool):
             "description": (
                 "Get one provider's catalog: the datasets it offers you, each with its access "
                 "policy and its metadata record. Keys in the record are CURIEs such as "
-                "dcat:theme; values that are IRIs come from code lists."
+                "dcat:theme; values that are IRIs come from code lists. For your own "
+                "entries, use get_own_catalog."
             ),
             "parameters": {
                 "type": "object",
@@ -131,6 +144,8 @@ class GetCatalog(Tool):
         ref = _string(args, "participant_id")
         if not ref:
             raise ToolError("Give the 'participant_id' of a provider from list_participants.")
+        if _is(await _self(ctx), ref):
+            raise ToolError("That is you. Use get_own_catalog for your own entries.")
         provider = _resolve(await _others(ctx), ref)
         if not _is_provider(provider):
             raise ToolError(f"{provider['name']} is not a provider, so it has no catalog.")
@@ -146,6 +161,44 @@ class GetCatalog(Tool):
         if len(entries) > MAX_CATALOG_ENTRIES:
             out["note"] = f"Showing the first {MAX_CATALOG_ENTRIES} of {len(entries)} entries."
         return out
+
+
+class GetOwnCatalog(Tool):
+    name = "get_own_catalog"
+
+    async def definition(self, ctx: ToolContext) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "description": (
+                "Get your own catalog: every dataset you have published, whatever its access "
+                "policy, each with its id, policy and metadata record as stored. Check it "
+                "before publishing, so you do not offer the same dataset twice."
+            ),
+            "parameters": {"type": "object", "properties": {}},
+        }
+
+    async def run(self, ctx: ToolContext, args: dict[str, Any]) -> dict[str, Any]:
+        me = await _self(ctx)
+        # No consumer: the owner sees all its entries, not what its own policies would allow.
+        entries = await ctx.backend.catalog(ctx.dataspace_id, None, ctx.participant_id)
+        out: dict[str, Any] = {
+            "provider": {"id": me["node_id"], "name": me.get("name")},
+            "count": len(entries),
+            "entries": [_own_entry(e) for e in entries[:MAX_CATALOG_ENTRIES]],
+        }
+        if len(entries) > MAX_CATALOG_ENTRIES:
+            out["note"] = f"Showing the first {MAX_CATALOG_ENTRIES} of {len(entries)} entries."
+        elif not entries and not _is_provider(me):
+            out["note"] = "You are not a provider, so you have published nothing."
+        return out
+
+
+def _own_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    out = _catalog_entry(entry)
+    if not out["policy"]:
+        # The backend lets every consumer see an entry without a policy.
+        out["policy"] = "none: open to every participant"
+    return out
 
 
 def _catalog_entry(entry: dict[str, Any]) -> dict[str, Any]:

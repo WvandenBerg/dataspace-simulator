@@ -34,13 +34,12 @@ class BackendClient:
         return await self._request("GET", "/api/nodes")
 
     async def catalog(
-        self, dataspace_id: str, consumer_id: str, provider_id: str
+        self, dataspace_id: str, consumer_id: str | None, provider_id: str
     ) -> list[dict[str, Any]]:
-        params = {
-            "dataspaceId": dataspace_id,
-            "consumerNodeId": consumer_id,
-            "providerNodeId": provider_id,
-        }
+        """A provider's entries. Without a consumer, every entry, as its owner sees them."""
+        params = {"dataspaceId": dataspace_id, "providerNodeId": provider_id}
+        if consumer_id:
+            params["consumerNodeId"] = consumer_id
         return await self._request("GET", "/api/catalog", params=params)
 
     async def catalog_model(self, dataspace_id: str) -> dict[str, Any]:
