@@ -1,0 +1,770 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FyndraSourceMessages",
+  "description": "Raw source payloads from the track-and-trace platform's Order API. File format is always an array of source messages from GET /organization/{{organisationIdentifierName}}/order endpoint.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "summary",
+      "events",
+      "equipmentDetails",
+      "orderType",
+      "status",
+      "tenantCustomerReference",
+      "tenantOrderId",
+      "customerTransportReference",
+      "transporterIdentifierName",
+      "contactReference",
+      "purchaseOrderReference",
+      "created",
+      "requiredActions"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique order identifier (UUID)"
+      },
+      "summary": {
+        "type": "object",
+        "description": "Order summary with current event and key information",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "orderType",
+          "status",
+          "vesselName",
+          "customerTransportReference",
+          "tenantCustomerReference",
+          "tenantOrderId",
+          "equipment",
+          "currentEvent",
+          "loadUnloadEvent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "vesselName": {
+            "type": "string"
+          },
+          "vesselIMONumber": {
+            "type": "string"
+          },
+          "customerTransportReference": {
+            "type": "string"
+          },
+          "orderType": {
+            "type": "string",
+            "enum": [
+              "IMPORT",
+              "EXPORT"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "requiredActions": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tenantCustomerReference": {
+            "type": "string"
+          },
+          "tenantOrderId": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "transporterIdentifierName": {
+            "type": "string"
+          },
+          "contactReference": {
+            "type": "string"
+          },
+          "purchaseOrderReference": {
+            "type": "string"
+          },
+          "pickupReportedStart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "customerPlannedStart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "customerReportedStart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "equipment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "equipmentReference": {
+                "type": "string"
+              },
+              "tareWeight": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "tareWeightUnit": {
+                "type": "string"
+              },
+              "isoEquipmentCode": {
+                "type": "string"
+              },
+              "isoEquipmentName": {
+                "type": "string"
+              },
+              "carrierSmdgCode": {
+                "type": "string"
+              },
+              "isShipperOwned": {
+                "type": "boolean"
+              }
+            }
+          },
+          "currentEvent": {
+            "type": "object",
+            "description": "Current event with location and timing details",
+            "additionalProperties": false,
+            "properties": {
+              "eventType": {
+                "type": "string"
+              },
+              "transportOrderId": {
+                "type": "string"
+              },
+              "publicId": {
+                "type": "string"
+              },
+              "sequenceNumber": {
+                "type": "integer"
+              },
+              "activityReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "addressLocation": {
+                "$ref": "#/$defs/addressLocation"
+              },
+              "requestedStartDatetime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "requestedEndDatetime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "reportedStartTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "reportedEndTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "plannedStartTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "plannedEndTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "realizedDurationToNextPoint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impedimentFree": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "loadUnloadEvent": {
+            "type": "object",
+            "description": "Load or unload event details",
+            "additionalProperties": false,
+            "properties": {
+              "eventType": {
+                "type": "string"
+              },
+              "transportOrderId": {
+                "type": "string"
+              },
+              "publicId": {
+                "type": "string"
+              },
+              "sequenceNumber": {
+                "type": "integer"
+              },
+              "activityReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "addressLocation": {
+                "$ref": "#/$defs/addressLocation"
+              },
+              "requestedStartDatetime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "requestedEndDatetime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "reportedStartTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "reportedEndTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "plannedStartTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "plannedEndTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "realizedDurationToNextPoint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impedimentFree": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "estimatedTotalDuration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "terminalOpen": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "terminalClose": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dropOffReportedStart": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "events": {
+        "type": "array",
+        "description": "Array of transport events (LOADING, DISCHARGE, PICK_UP, DROP_OFF, STRIPPING, etc.)",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "eventType": {
+              "type": "string"
+            },
+            "transportOrderId": {
+              "type": "string"
+            },
+            "publicId": {
+              "type": "string"
+            },
+            "sequenceNumber": {
+              "type": "integer"
+            },
+            "activityReference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "addressLocation": {
+              "$ref": "#/$defs/addressLocation"
+            },
+            "requestedStartDatetime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "requestedEndDatetime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "reportedStartTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "reportedEndTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "plannedStartTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "plannedEndTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "realizedDurationToNextPoint": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "impedimentFree": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "equipmentDetails": {
+        "type": "object",
+        "description": "Detailed equipment information including cargo and seals",
+        "additionalProperties": false,
+        "properties": {
+          "equipment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "equipmentReference": {
+                "type": "string"
+              },
+              "tareWeight": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "tareWeightUnit": {
+                "type": "string"
+              },
+              "isoEquipmentCode": {
+                "type": "string"
+              },
+              "isoEquipmentName": {
+                "type": "string"
+              },
+              "carrierSmdgCode": {
+                "type": "string"
+              },
+              "isShipperOwned": {
+                "type": "boolean"
+              }
+            }
+          },
+          "grossCargoWeight": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "grossCargoWeightUnit": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "seals": {
+            "type": "array"
+          }
+        }
+      },
+      "orderType": {
+        "type": "string",
+        "enum": [
+          "IMPORT",
+          "EXPORT"
+        ]
+      },
+      "status": {
+        "type": "string"
+      },
+      "requiredActions": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "tenantCustomerReference": {
+        "type": "string"
+      },
+      "tenantOrderId": {
+        "type": "string"
+      },
+      "customerTransportReference": {
+        "type": "string"
+      },
+      "transporterIdentifierName": {
+        "type": "string"
+      },
+      "contactReference": {
+        "type": "string"
+      },
+      "purchaseOrderReference": {
+        "type": "string"
+      },
+      "created": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "vesselName": {
+        "type": "string"
+      },
+      "vesselIMONumber": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pickUpLocation": {
+        "$ref": "#/$defs/latLonLocation",
+        "description": "Pickup location coordinates extracted from first PICK_UP event (added by a pre-processing step before mapping)"
+      },
+      "dropOffLocation": {
+        "$ref": "#/$defs/latLonLocation",
+        "description": "Drop-off location coordinates extracted from last DROP_OFF event (added by a pre-processing step before mapping)"
+      },
+      "pickUpInformation": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Stop location code and time window (added by a pre-processing step before mapping)",
+        "properties": {
+          "startTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "dropOffInformation": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Stop location code and time window (added by a pre-processing step before mapping)",
+        "properties": {
+          "startTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "estimatedTotalDuration": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "terminalOpen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "terminalClose": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "latLonLocation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "addressLocation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "locationName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "street": {
+              "type": "string"
+            },
+            "number": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "district": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "city": {
+              "type": "string"
+            },
+            "stateRegion": {
+              "type": "string"
+            },
+            "postCode": {
+              "type": "string"
+            },
+            "countryIso": {
+              "type": "string"
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "GeometryCollection"
+              ]
+            },
+            "geometries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "Polygon",
+                      "Point"
+                    ]
+                  },
+                  "coordinates": {
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unLocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "locationCode": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

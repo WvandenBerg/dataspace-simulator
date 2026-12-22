@@ -1,0 +1,89 @@
+{
+  "_note": "Answer key for fyndra: every source value in content/fpsl/ mapped to the planner's codes (sth-seed/fpsl/) as 'target', or a 'signal' (filter, pending, error, unused, rule). 'layer' as in expected/fpsl/; 'source' FPSL = FPSL's lookup tables map it the same way. Per-order outcomes: expected/fpsl/.",
+  "trade": [
+    {
+      "value": "IMPORT",
+      "target": "IMPORT"
+    },
+    {
+      "value": "EXPORT",
+      "target": "EXPORT"
+    }
+  ],
+  "containerType": [
+    {
+      "value": "45G1",
+      "target": "container_45g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "22T6",
+      "target": "container_22t6",
+      "source": "scenario"
+    }
+  ],
+  "carrier": [
+    {
+      "value": "CMA",
+      "target": "cma",
+      "source": "FPSL"
+    },
+    {
+      "value": "MSC",
+      "target": "msc",
+      "source": "FPSL"
+    },
+    {
+      "value": "MSK",
+      "target": "msk",
+      "source": "FPSL"
+    },
+    {
+      "value": null,
+      "target": "unknown",
+      "layer": "T",
+      "note": "no SMDG code: shipper-owned box"
+    }
+  ],
+  "place": [
+    {
+      "value": "UCTROTT",
+      "target": "uct",
+      "source": "FPSL"
+    },
+    {
+      "value": "EUROMAX",
+      "target": "euromax",
+      "source": "FPSL"
+    },
+    {
+      "value": "RWG",
+      "target": "rwg",
+      "source": "scenario"
+    },
+    {
+      "value": "PKBOTT1",
+      "target": "polderkoel-botlek",
+      "source": "scenario"
+    },
+    {
+      "value": "VNLDC01",
+      "target": "venlo-dc",
+      "source": "scenario"
+    },
+    {
+      "value": "BEKRTDC",
+      "target": "kortrijk-dc",
+      "layer": "P",
+      "note": "the planner adds this place",
+      "source": "scenario"
+    },
+    {
+      "value": "UNKNOWN",
+      "signal": "rule",
+      "layer": "T",
+      "note": "use the customer stop's event (STUFFING/STRIPPING) location",
+      "source": "scenario"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Eskaro places",
+  "description": "Values of collect address, dropoff address and cargopoint city",
+  "entries": [
+    {
+      "code": "ECT Delta Terminal",
+      "description": ""
+    },
+    {
+      "code": "ECT Euromax Terminal",
+      "description": ""
+    },
+    {
+      "code": "UCT",
+      "description": ""
+    },
+    {
+      "code": "APM 2 Terminal",
+      "description": ""
+    },
+    {
+      "code": "Ridderkerk Container Depot",
+      "description": ""
+    },
+    {
+      "code": "OOSTERHOUT",
+      "description": ""
+    },
+    {
+      "code": "HOEVELAKEN",
+      "description": ""
+    },
+    {
+      "code": "NIJMEGEN",
+      "description": ""
+    },
+    {
+      "code": "Hattem",
+      "description": ""
+    },
+    {
+      "code": "VENLO",
+      "description": ""
+    },
+    {
+      "code": "Woudenberg",
+      "description": ""
+    }
+  ]
+}

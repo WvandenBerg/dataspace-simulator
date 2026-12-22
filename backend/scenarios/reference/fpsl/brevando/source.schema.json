@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrevandoSourceMessages",
+  "description": "Raw source payloads for participant brevando. Each message represents a single order/container operation. File format is always an array of source messages.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "owner",
+      "order id",
+      "direction",
+      "container type",
+      "carrier",
+      "start port/terminal",
+      "load/unload city",
+      "postcode",
+      "country code",
+      "booked date",
+      "booked time",
+      "tip time",
+      "end port/terminal",
+      "commodity",
+      "gross weight",
+      "net weight",
+      "hazardous",
+      "temp controlled",
+      "job comment"
+    ],
+    "properties": {
+      "booked date": {
+        "type": "string",
+        "description": "Date when order was booked (ISO 8601 format)"
+      },
+      "booked time": {
+        "type": ["string", "null"],
+        "description": "Time when order was booked in HH:MM format (optional)"
+      },
+      "carrier": {
+        "type": "string",
+        "description": "Carrier code (e.g., YML, COS, MSC)"
+      },
+      "commodity": {
+        "type": "string",
+        "description": "Type of commodity being transported"
+      },
+      "container type": {
+        "type": "string",
+        "description": "Container type code (e.g., 4510, 45G1)"
+      },
+      "country code": {
+        "type": "string",
+        "description": "ISO country code (e.g., NL)"
+      },
+      "direction": {
+        "type": "string",
+        "enum": ["Import", "Export"],
+        "description": "Operation direction: Import (unload) or Export (load)"
+      },
+      "end port/terminal": {
+        "type": "string",
+        "description": "End port or terminal location"
+      },
+      "gross weight": {
+        "type": ["string", "null"],
+        "description": "Gross weight (optional)"
+      },
+      "hazardous": {
+        "type": "string",
+        "enum": ["J", "N"],
+        "description": "Is hazardous cargo: J (yes) or N (no)"
+      },
+      "job comment": {
+        "type": ["string", "null"],
+        "description": "Optional job comment"
+      },
+      "load/unload city": {
+        "type": "string",
+        "description": "City where load/unload operation happens"
+      },
+      "net weight": {
+        "type": ["number", "null"],
+        "description": "Net weight in kg (optional)"
+      },
+      "order id": {
+        "type": "string",
+        "description": "Unique order identifier. Note: same order ID can appear multiple times in one trip (pre-transform may filter)"
+      },
+      "owner": {
+        "type": "string",
+        "description": "Owner/company name"
+      },
+      "postcode": {
+        "type": "string",
+        "description": "Postal code of load/unload location"
+      },
+      "start port/terminal": {
+        "type": "string",
+        "description": "Start port or terminal location"
+      },
+      "temp controlled": {
+        "type": "string",
+        "enum": ["J", "N"],
+        "description": "Temperature controlled: J (yes) or N (no)"
+      },
+      "tip time": {
+        "type": ["string", "null"],
+        "description": "Tip time (optional)"
+      }
+    }
+  }
+}

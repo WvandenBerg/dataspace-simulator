@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltravaSourceMessages",
+  "description": "Raw source payloads for participant altrava. File format is always an array of source messages.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "TransportDatum",
+      "MaandTransport",
+      "OpdrachtType",
+      "Type",
+      "Rederij Code",
+      "Rederij",
+      "Ophaal Naam",
+      "Los Plaats",
+      "Inlever Naam",
+      "Lading",
+      "Netto gewicht",
+      "Un Nummer",
+      "#"
+    ],
+    "properties": {
+      "#": {
+        "type": "string"
+      },
+      "Inlever Naam": {
+        "type": "string"
+      },
+      "Lading": {
+        "type": "number"
+      },
+      "Los Plaats": {
+        "type": "string"
+      },
+      "MaandTransport": {
+        "type": "string"
+      },
+      "Netto gewicht": {
+        "type": "number"
+      },
+      "OpdrachtType": {
+        "type": "string",
+        "enum": [
+          "IMPORT",
+          "EXPORT"
+        ],
+        "description": "Import or export"
+      },
+      "Ophaal Naam": {
+        "type": "string"
+      },
+      "Rederij": {
+        "type": "string"
+      },
+      "Rederij Code": {
+        "type": "string"
+      },
+      "TransportDatum": {
+        "type": "string"
+      },
+      "Type": {
+        "type": "string"
+      },
+      "Un Nummer": {
+        "type": "null"
+      }
+    }
+  }
+}

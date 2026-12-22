@@ -1,0 +1,22 @@
+{
+  "title": "Corvalis container types",
+  "description": "Values of Type",
+  "entries": [
+    {
+      "code": "20 FT",
+      "description": "20 ft"
+    },
+    {
+      "code": "40 FT HC",
+      "description": "40 ft high cube"
+    },
+    {
+      "code": "45 FT HC",
+      "description": "45 ft high cube"
+    },
+    {
+      "code": "40 FT HC R",
+      "description": "40 ft high cube reefer"
+    }
+  ]
+}

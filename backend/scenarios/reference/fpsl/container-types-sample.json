@@ -1,0 +1,71 @@
+{
+  "title": "Container types, sample",
+  "description": "Container types that occur in the sample orders, by ISO 6346 size-type code, with the other spellings hauliers use for each. 22G0 and 45G0 are included because spellings in the orders, 2210 and 4510, can stand for them. iso6346 says whether the code has the form of an ISO 6346 size-type code. One spelling can stand for more than one code. Taken from the FPSL project's lookup tables, for the values in the original sample orders: a baseline of what the project had, not the answer key (see <haulier>/value-mappings.json).",
+  "codes": [
+    {
+      "code": "22G0",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "2200",
+        "2210"
+      ]
+    },
+    {
+      "code": "22G1",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "20 ft",
+        "20ft",
+        "20G1",
+        "2210",
+        "22ge",
+        "22GP"
+      ]
+    },
+    {
+      "code": "42G1",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "40 ft",
+        "4200",
+        "4310"
+      ]
+    },
+    {
+      "code": "45G0",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "4500",
+        "4510"
+      ]
+    },
+    {
+      "code": "45G1",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "40 ft hc",
+        "40hq",
+        "4510",
+        "451g",
+        "45gp"
+      ]
+    },
+    {
+      "code": "45R1",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "40 ft hc r",
+        "4532",
+        "hr40"
+      ]
+    },
+    {
+      "code": "L5G1",
+      "iso6346": true,
+      "alternativeSpellings": [
+        "45 ft hc",
+        "9510"
+      ]
+    }
+  ]
+}

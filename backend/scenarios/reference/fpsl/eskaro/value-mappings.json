@@ -1,0 +1,159 @@
+{
+  "_note": "Answer key for eskaro: every source value in content/fpsl/ mapped to the planner's codes (sth-seed/fpsl/) as 'target', or a 'signal' (filter, pending, error, unused, rule). 'layer' as in expected/fpsl/; 'source' FPSL = FPSL's lookup tables map it the same way. Per-order outcomes: expected/fpsl/.",
+  "trade": [
+    {
+      "value": "I",
+      "target": "IMPORT"
+    },
+    {
+      "value": "E",
+      "target": "EXPORT"
+    }
+  ],
+  "containerType": [
+    {
+      "value": "22G1",
+      "target": "container_22g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "45G1",
+      "target": "container_45g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "45R1",
+      "target": "container_45r1",
+      "source": "FPSL"
+    },
+    {
+      "value": "22T6",
+      "target": "container_22t6",
+      "source": "scenario"
+    }
+  ],
+  "carrier": [
+    {
+      "value": "OOCL",
+      "target": "cos",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "HAPAG",
+      "target": "hlc",
+      "source": "scenario"
+    },
+    {
+      "value": "DOLE",
+      "target": "dol",
+      "layer": "P",
+      "note": "not in the planner's carrier list: the matching app rejects the order (FPSL's lookup has the same gap)",
+      "source": "scenario"
+    },
+    {
+      "value": "BOXLEASE",
+      "target": "lease",
+      "layer": "D",
+      "source": "scenario"
+    },
+    {
+      "value": null,
+      "target": "unknown",
+      "layer": "T",
+      "note": "shipping line not known yet"
+    }
+  ],
+  "place": [
+    {
+      "value": "ECT Delta Terminal",
+      "target": "ect-delta",
+      "source": "FPSL"
+    },
+    {
+      "value": "ECT Euromax Terminal",
+      "target": "euromax",
+      "source": "FPSL"
+    },
+    {
+      "value": "UCT",
+      "target": "uct",
+      "source": "FPSL"
+    },
+    {
+      "value": "APM 2 Terminal",
+      "target": "apm2",
+      "source": "FPSL"
+    },
+    {
+      "value": "Ridderkerk Container Depot",
+      "target": "ridderkerk-depot",
+      "source": "scenario"
+    },
+    {
+      "value": "OOSTERHOUT",
+      "target": "oosterhout",
+      "source": "FPSL"
+    },
+    {
+      "value": "HOEVELAKEN",
+      "target": "hoevelaken",
+      "note": "trailing space in the data",
+      "source": "FPSL"
+    },
+    {
+      "value": "NIJMEGEN",
+      "target": "nijmegen",
+      "source": "FPSL"
+    },
+    {
+      "value": "Hattem",
+      "target": "hattem",
+      "source": "scenario"
+    },
+    {
+      "value": "VENLO",
+      "target": "venlo",
+      "source": "FPSL"
+    },
+    {
+      "value": "Woudenberg",
+      "target": "woudenberg",
+      "source": "FPSL"
+    },
+    {
+      "value": "OUDERKERK AAN DE",
+      "target": "ouderkerk-aan-den-ijssel",
+      "layer": "T",
+      "note": "name cut at 16 characters; the planner adds this place",
+      "source": "scenario"
+    },
+    {
+      "value": "POLDERKOEL BOTLEK",
+      "target": "polderkoel-botlek",
+      "layer": "T",
+      "note": "customer's name instead of a place",
+      "source": "scenario"
+    },
+    {
+      "value": "VOLGT",
+      "signal": "pending",
+      "layer": "T",
+      "note": "address follows",
+      "source": "scenario"
+    },
+    {
+      "value": "UNKNOWN",
+      "signal": "unused",
+      "layer": "T",
+      "note": "empty depot not assigned yet; only on the empty leg of an export",
+      "source": "scenario"
+    },
+    {
+      "value": "",
+      "signal": "error",
+      "layer": "D",
+      "note": "customer town empty"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AllContainers>
+  <Containers>
+    <OpdrachtID>918401</OpdrachtID>
+    <ActiviteitID>2310441 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>CMDU</Scaccode>
+    <ScacOmschrijving>CMA-CGM</ScacOmschrijving>
+    <Container>CMAU-1042330</Container>
+    <LosDatum>22-03-2027</LosDatum>
+    <LosTijd>06:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>21-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam Maasvlakte  </OpzetPlaats>
+    <AfzetDatum>22-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918402</OpdrachtID>
+    <ActiviteitID>2310447 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MSDU-5528710</Container>
+    <LosDatum>23-03-2027</LosDatum>
+    <LosTijd></LosTijd>
+    <LosWoonplaats>Waddinxveen (Coenecoop)</LosWoonplaats>
+    <OpzetDatum>22-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>23-03-2027</AfzetDatum>
+    <AfzetTijd>23:59</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>45 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918410</OpdrachtID>
+    <ActiviteitID>2310462 </ActiviteitID>
+    <LaLo>Laad</LaLo>
+    <Opdrachtsoort>Brengen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MEDU-3188403</Container>
+    <LaadDatum>24-03-2027</LaadDatum>
+    <LaadTijd>09:00:00</LaadTijd>
+    <LaadWoonplaats>Schoonhoven</LaadWoonplaats>
+    <OpzetDatum>24-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum></AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Moerdijk| Havenweg 12</AfzetPlaats>
+    <Type>20 FT</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918415</OpdrachtID>
+    <ActiviteitID>2310470 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>YMLU</Scaccode>
+    <ScacOmschrijving>YANG MING TRANSPORT CORP.</ScacOmschrijving>
+    <Container>YMLU-7702152</Container>
+    <LosDatum>25-03-2027</LosDatum>
+    <LosTijd>08:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>24-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam Maasvlakte  </OpzetPlaats>
+    <AfzetDatum>25-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC R</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918421</OpdrachtID>
+    <ActiviteitID>2310478 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>CMDU</Scaccode>
+    <ScacOmschrijving>CMA-CGM</ScacOmschrijving>
+    <Container>CMAU-1049801</Container>
+    <LosDatum>25-03-2027</LosDatum>
+    <LosTijd>10:00:00</LosTijd>
+    <LosWoonplaats>Geen Stad</LosWoonplaats>
+    <OpzetDatum>24-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>25-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918430</OpdrachtID>
+    <ActiviteitID>2310485 </ActiviteitID>
+    <LaLo>Laad</LaLo>
+    <Opdrachtsoort>Brengen vol</Opdrachtsoort>
+    <Scaccode></Scaccode>
+    <ScacOmschrijving></ScacOmschrijving>
+    <Container>OTPU-6401172</Container>
+    <LaadDatum>26-03-2027</LaadDatum>
+    <LaadTijd></LaadTijd>
+    <LaadWoonplaats>Schoonhoven</LaadWoonplaats>
+    <OpzetDatum>26-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>26-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918433</OpdrachtID>
+    <ActiviteitID>2310490 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MSDU-5529907</Container>
+    <LosDatum>23-03-2027</LosDatum>
+    <LosTijd>10:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>22-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>23-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT OPEN TOP</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918436</OpdrachtID>
+    <ActiviteitID>2310493 </ActiviteitID>
+    <LaLo>Laad</LaLo>
+    <Opdrachtsoort>Brengen vol</Opdrachtsoort>
+    <Scaccode>CMDU</Scaccode>
+    <ScacOmschrijving>CMA-CGM</ScacOmschrijving>
+    <Container>CMAU-1051141</Container>
+    <LaadDatum>23-03-2027</LaadDatum>
+    <LaadTijd>08:00:00</LaadTijd>
+    <LaadWoonplaats>Schoonhoven</LaadWoonplaats>
+    <OpzetDatum>23-03-2027</OpzetDatum>
+    <OpzetTijd>06:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>23-03-2027</AfzetDatum>
+    <AfzetTijd>16:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>20 FT TANK</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918440</OpdrachtID>
+    <ActiviteitID>2310497 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MSDU-5530111</Container>
+    <LosDatum>31-02-2027</LosDatum>
+    <LosTijd>09:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>30-02-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>31-02-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918442</OpdrachtID>
+    <ActiviteitID>2310501 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>YMLU</Scaccode>
+    <ScacOmschrijving>YANG MING TRANSPORT CORP.</ScacOmschrijving>
+    <Container>YMLU-7703884</Container>
+    <LosDatum>24-03-2027</LosDatum>
+    <LosTijd>09:00:00</LosTijd>
+    <LosWoonplaats></LosWoonplaats>
+    <OpzetDatum>23-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>24-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918445</OpdrachtID>
+    <ActiviteitID>2310504 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>CMDU</Scaccode>
+    <ScacOmschrijving>CMA-CGM</ScacOmschrijving>
+    <Container>CMAU-1052301</Container>
+    <LosDatum>24-03-2027</LosDatum>
+    <LosTijd>11:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>23-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>24-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type></Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918448</OpdrachtID>
+    <ActiviteitID>2310508 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>CAIU</Scaccode>
+    <ScacOmschrijving>CAI INTERNATIONAL</ScacOmschrijving>
+    <Container>CAIU-2208715</Container>
+    <LosDatum>25-03-2027</LosDatum>
+    <LosTijd>08:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>24-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>25-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918451</OpdrachtID>
+    <ActiviteitID>2310512 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MSDU-5531400</Container>
+    <LosDatum>25-03-2027</LosDatum>
+    <LosTijd>08:00:00</LosTijd>
+    <LosWoonplaats>GOUDA</LosWoonplaats>
+    <OpzetDatum>25-03-2027</OpzetDatum>
+    <OpzetTijd>14:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam Maasvlakte  </OpzetPlaats>
+    <AfzetDatum>25-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918455</OpdrachtID>
+    <ActiviteitID>2310516 </ActiviteitID>
+    <LaLo>Los</LaLo>
+    <Opdrachtsoort>Halen vol</Opdrachtsoort>
+    <Scaccode>CMDU</Scaccode>
+    <ScacOmschrijving>CMA-CGM</ScacOmschrijving>
+    <Container>CMAU-1053777</Container>
+    <LosDatum>26-03-2027</LosDatum>
+    <LosTijd>10:00:00</LosTijd>
+    <LosWoonplaats>LEKKERKERK</LosWoonplaats>
+    <OpzetDatum>25-03-2027</OpzetDatum>
+    <OpzetTijd>12:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>26-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918458</OpdrachtID>
+    <ActiviteitID>2310519 </ActiviteitID>
+    <LaLo>Laad</LaLo>
+    <Opdrachtsoort>Brengen vol</Opdrachtsoort>
+    <Scaccode>ONEY</Scaccode>
+    <ScacOmschrijving>OCEAN NETWORK EXPRESS</ScacOmschrijving>
+    <Container>ONEU-3305165</Container>
+    <LaadDatum>26-03-2027</LaadDatum>
+    <LaadTijd>10:00:00</LaadTijd>
+    <LaadWoonplaats>Schoonhoven</LaadWoonplaats>
+    <OpzetDatum>26-03-2027</OpzetDatum>
+    <OpzetTijd>07:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>26-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+  <Containers>
+    <OpdrachtID>918461</OpdrachtID>
+    <ActiviteitID>2310523 </ActiviteitID>
+    <LaLo>Laad</LaLo>
+    <Opdrachtsoort>Brengen vol</Opdrachtsoort>
+    <Scaccode>MSCU</Scaccode>
+    <ScacOmschrijving>MSC, S.A.</ScacOmschrijving>
+    <Container>MEDU-3190020</Container>
+    <LaadDatum>29-03-2027</LaadDatum>
+    <LaadTijd></LaadTijd>
+    <LaadWoonplaats>Boskoop</LaadWoonplaats>
+    <OpzetDatum>29-03-2027</OpzetDatum>
+    <OpzetTijd>06:00</OpzetTijd>
+    <OpzetPlaats>Rotterdam</OpzetPlaats>
+    <AfzetDatum>29-03-2027</AfzetDatum>
+    <AfzetTijd>20:00</AfzetTijd>
+    <AfzetPlaats>Rotterdam Maasvlakte  </AfzetPlaats>
+    <Type>40 FT HC</Type>
+  </Containers>
+</AllContainers>

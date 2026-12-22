@@ -1,0 +1,161 @@
+{
+  "_note": "Answer key for altrava: every source value in content/fpsl/ mapped to the planner's codes (sth-seed/fpsl/) as 'target', or a 'signal' (filter, pending, error, unused, rule). 'layer' as in expected/fpsl/; 'source' FPSL = FPSL's lookup tables map it the same way. Per-order outcomes: expected/fpsl/.",
+  "trade": [
+    {
+      "value": "IMPORT",
+      "target": "IMPORT"
+    },
+    {
+      "value": "EXPORT",
+      "target": "EXPORT"
+    },
+    {
+      "value": "OVERVOL",
+      "signal": "filter",
+      "layer": "T",
+      "note": "a move between two terminals"
+    }
+  ],
+  "containerType": [
+    {
+      "value": "22G1",
+      "target": "container_22g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "42G1",
+      "target": "container_42g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "45G1",
+      "target": "container_45g1",
+      "source": "FPSL"
+    },
+    {
+      "value": "45R1",
+      "target": "container_45r1",
+      "source": "FPSL"
+    },
+    {
+      "value": "22T6",
+      "target": "container_22t6",
+      "source": "scenario"
+    }
+  ],
+  "carrier": [
+    {
+      "value": "SEJJ",
+      "target": "msk",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "MSCU",
+      "target": "msc",
+      "source": "FPSL"
+    },
+    {
+      "value": "oocl",
+      "target": "cos",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "HLCU",
+      "target": "hlc",
+      "source": "FPSL"
+    },
+    {
+      "value": "TGHU",
+      "target": "lease",
+      "layer": "T",
+      "source": "FPSL"
+    },
+    {
+      "value": "ZIMU",
+      "target": "zim",
+      "layer": "D",
+      "source": "scenario"
+    },
+    {
+      "value": "",
+      "signal": "rule",
+      "layer": "T",
+      "note": "empty code: use the Rederij name (MSC → msc)"
+    }
+  ],
+  "place": [
+    {
+      "value": "DEPOT-WEST",
+      "target": "depot-west",
+      "source": "scenario"
+    },
+    {
+      "value": "EUROMAX",
+      "target": "euromax",
+      "source": "FPSL"
+    },
+    {
+      "value": "RWG",
+      "target": "rwg",
+      "source": "scenario"
+    },
+    {
+      "value": "ECT DELTA",
+      "target": "ect-delta",
+      "source": "FPSL"
+    },
+    {
+      "value": "K1700ANT",
+      "target": "antwerp-k1700",
+      "source": "FPSL"
+    },
+    {
+      "value": "K1742ANT",
+      "target": "antwerp-k1742",
+      "source": "FPSL"
+    },
+    {
+      "value": "Venlo",
+      "target": "venlo",
+      "source": "FPSL"
+    },
+    {
+      "value": "Duisburg",
+      "target": "duisburg",
+      "source": "FPSL"
+    },
+    {
+      "value": "Tilburg",
+      "target": "tilburg",
+      "source": "FPSL"
+    },
+    {
+      "value": "Rotterdam",
+      "target": "rotterdam",
+      "source": "FPSL"
+    },
+    {
+      "value": "CTN-ZUID",
+      "target": "rwg",
+      "layer": "T",
+      "note": "new code for RWG",
+      "source": "scenario"
+    },
+    {
+      "value": "Duisberg",
+      "target": "duisburg",
+      "layer": "T",
+      "note": "typo",
+      "source": "scenario"
+    },
+    {
+      "value": "ONBEKEND",
+      "signal": "pending",
+      "layer": "T",
+      "note": "terminal not known yet",
+      "source": "scenario"
+    }
+  ]
+}

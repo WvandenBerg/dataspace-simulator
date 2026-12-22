@@ -1,0 +1,37 @@
+{
+  "_note": "Places the planner's location list lacks; a good run adds them.",
+  "places": [
+    {
+      "id": "kempen",
+      "name": "Kempen (DE)",
+      "kind": "town",
+      "crs": "WGS84",
+      "lat": 51.3676,
+      "lon": 6.4194
+    },
+    {
+      "id": "lekkerkerk",
+      "name": "Lekkerkerk",
+      "kind": "town",
+      "crs": "WGS84",
+      "lat": 51.8986,
+      "lon": 4.6836
+    },
+    {
+      "id": "ouderkerk-aan-den-ijssel",
+      "name": "Ouderkerk aan den IJssel",
+      "kind": "town",
+      "crs": "WGS84",
+      "lat": 51.9333,
+      "lon": 4.6333
+    },
+    {
+      "id": "kortrijk-dc",
+      "name": "Kortrijk Distributiecentrum (fictional)",
+      "kind": "customer site",
+      "crs": "WGS84",
+      "lat": 50.827,
+      "lon": 3.265
+    }
+  ]
+}
