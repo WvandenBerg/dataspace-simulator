@@ -97,6 +97,26 @@ function validationProblems(scenario) {
         }
     }
 
+    // What a participant's people know, for the person playing its expert and for checking a run;
+    // like the agents' files, nothing serves these to an agent.
+    for (const participant of scenario.participants) {
+        for (const key of ['expertKnowledge', 'expectedOutcome']) {
+            if (participant[key] !== undefined && !fs.existsSync(scenarioFile(participant[key]) || '')) {
+                problems.push(`participant "${participant.id}" ${key} does not resolve to a file inside ${SCENARIO_DIR}`);
+            }
+        }
+        if (participant.declaredModel !== undefined) {
+            const files = participant.declaredModel;
+            if (!Array.isArray(files) || files.length === 0) {
+                problems.push(`participant "${participant.id}" declaredModel must be a non-empty list of files`);
+            } else {
+                for (const rel of files.filter((f) => !fs.existsSync(scenarioFile(f) || ''))) {
+                    problems.push(`participant "${participant.id}" declaredModel file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
+                }
+            }
+        }
+    }
+
     if (scenario.catalogExport !== undefined) {
         const file = catalogExportFile(scenario);
         if (!file || !fs.existsSync(file)) {
