@@ -1,0 +1,26 @@
+{
+  "title": "Altrava container types",
+  "description": "Values of Type (ISO 6346)",
+  "entries": [
+    {
+      "code": "22G1",
+      "description": "20 ft dry"
+    },
+    {
+      "code": "42G1",
+      "description": "40 ft dry"
+    },
+    {
+      "code": "45G1",
+      "description": "40 ft high cube"
+    },
+    {
+      "code": "45R1",
+      "description": "40 ft high cube reefer"
+    },
+    {
+      "code": "22T6",
+      "description": "20 ft tank"
+    }
+  ]
+}

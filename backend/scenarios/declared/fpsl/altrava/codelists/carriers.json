@@ -1,0 +1,26 @@
+{
+  "title": "Altrava shipping-line codes",
+  "description": "Values of Rederij Code",
+  "entries": [
+    {
+      "code": "SEJJ",
+      "description": "Maersk"
+    },
+    {
+      "code": "MSCU",
+      "description": "MSC"
+    },
+    {
+      "code": "HLCU",
+      "description": "Hapag-Lloyd"
+    },
+    {
+      "code": "oocl",
+      "description": "OOCL"
+    },
+    {
+      "code": "TGHU",
+      "description": "Textainer"
+    }
+  ]
+}
