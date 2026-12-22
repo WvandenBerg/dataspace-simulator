@@ -193,7 +193,10 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     change at their next `tools/list`. Either way, a call is checked against the current options.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
-    STH's resources and prompts are not offered. The default has read tools, and the write
+    STH's resources and prompts are not offered. The default has read tools, including
+    `list_specifications`, `search_specifications`, `get_specification` and
+    `get_spec_version`, which give the specification and version ids the write tools take
+    (a mapping needs its source and target version ids). It also has the write
     tools of the STH build for the simulator (`dataspace-simulator-demo` branch):
     `create_specification` (message model, code list or mapping), `create_spec_version`,
     `import_linkml_message_model`, `add_codelist_entries`, `save_mapping`, `create_issue` and
