@@ -21,9 +21,10 @@
   ],
   "sthSeed": [
     "sth-seed/fpsl/universal-order.schema.json",
-    "sth-seed/fpsl/container-types-sample.json",
-    "sth-seed/fpsl/carriers-sample.json",
-    "sth-seed/fpsl/locations-sample.json"
+    "sth-seed/fpsl/universal-order.description.md",
+    "sth-seed/fpsl/container-types.json",
+    "sth-seed/fpsl/carriers.json",
+    "sth-seed/fpsl/locations.json"
   ],
   "agents": [
     {
@@ -72,7 +73,15 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "declaredModel": [
+        "declared/fpsl/altrava/message-model.schema.json",
+        "declared/fpsl/altrava/codelists/places.json",
+        "declared/fpsl/altrava/codelists/carriers.json",
+        "declared/fpsl/altrava/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/altrava.md",
+      "expectedOutcome": "expected/fpsl/altrava.md"
     },
     {
       "id": "brevando",
@@ -98,7 +107,15 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "declaredModel": [
+        "declared/fpsl/brevando/message-model.schema.json",
+        "declared/fpsl/brevando/codelists/places.json",
+        "declared/fpsl/brevando/codelists/carriers.json",
+        "declared/fpsl/brevando/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/brevando.md",
+      "expectedOutcome": "expected/fpsl/brevando.md"
     },
     {
       "id": "corvalis",
@@ -124,7 +141,15 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "declaredModel": [
+        "declared/fpsl/corvalis/message-model.schema.json",
+        "declared/fpsl/corvalis/codelists/places.json",
+        "declared/fpsl/corvalis/codelists/carriers.json",
+        "declared/fpsl/corvalis/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/corvalis.md",
+      "expectedOutcome": "expected/fpsl/corvalis.md"
     },
     {
       "id": "eskaro",
@@ -150,7 +175,15 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "declaredModel": [
+        "declared/fpsl/eskaro/message-model.schema.json",
+        "declared/fpsl/eskaro/codelists/places.json",
+        "declared/fpsl/eskaro/codelists/carriers.json",
+        "declared/fpsl/eskaro/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/eskaro.md",
+      "expectedOutcome": "expected/fpsl/eskaro.md"
     },
     {
       "id": "fyndra",
@@ -176,7 +209,15 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "declaredModel": [
+        "declared/fpsl/fyndra/message-model.schema.json",
+        "declared/fpsl/fyndra/codelists/places.json",
+        "declared/fpsl/fyndra/codelists/carriers.json",
+        "declared/fpsl/fyndra/codelists/container-types.json"
+      ],
+      "expertKnowledge": "experts/fpsl/fyndra.md",
+      "expectedOutcome": "expected/fpsl/fyndra.md"
     },
     {
       "id": "container-planner",
@@ -202,7 +243,8 @@
       "tags": [
         "containers",
         "hinterland transport"
-      ]
+      ],
+      "expectedOutcome": "expected/fpsl/planner.md"
     }
   ],
   "assets": [
