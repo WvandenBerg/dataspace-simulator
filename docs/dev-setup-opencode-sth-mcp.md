@@ -4,6 +4,11 @@ How to set up an AI agent that talks to our own MCP servers: the participant and
 (`sim-gateway`). Tested on 11-12-2026 under WSL
 (Ubuntu) against a local STH.
 
+Setting up the whole simulator with an agent? Follow `docs/setup.md`; it uses this guide for
+OpenCode (steps 3 to 5). Steps 1 and 2 here (an admin STH token, STH wired straight into
+OpenCode) are for testing STH directly. With the gateway, `scripts/gateway-participant.py --sth`
+makes a per-participant STH account and token instead.
+
 You only need STH (steps 1 and 2) to work on the STH side. For the gateway, skip to step 3.
 
 ## Why OpenCode
@@ -92,7 +97,7 @@ token, and allow `gateway_*`:
 ```jsonc
 "gateway": {
   "type": "remote",
-  "url": "http://localhost:<gateway-port>/mcp",
+  "url": "http://localhost:4060/mcp",
   "headers": { "Authorization": "Bearer {file:~/.secrets/participant-<id>-token}" }
 }
 ```
