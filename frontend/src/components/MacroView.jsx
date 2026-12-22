@@ -23,6 +23,7 @@ const CONNECTOR_OFFSET = 60;
 // Schwellwerte für Zoom-basierte Interaktion
 const ZOOM_THRESHOLD_FOCUS = 0.7;  // Ab diesem Scale gilt ein Node als "fokussiert"
 const ZOOM_THRESHOLD_UNFOCUS = 0.5; // Below this scale, focus is released
+const ASSET_POLL_MS = 4000;
 
 const MacroView = forwardRef(({
     dataspaceId,
@@ -46,6 +47,7 @@ const MacroView = forwardRef(({
     onRequestContract,
     runContractAnimation,
     onContentChange,
+    onAssetsArrived,
     minimalView = false
 }, ref) => {
     const containerRef = useRef(null);
@@ -126,11 +128,35 @@ const MacroView = forwardRef(({
     // Asset management state — loaded from backend SQLite, not localStorage
     const [nodeAssets, setNodeAssets] = useState({});
 
+    // Assets also change outside this view, when an agent publishes through the gateway,
+    // and the backend pushes nothing, so the list is polled. A change made here is shown
+    // at once; the poll then only adopts it, without validating or logging it again.
+    const assetPoll = useRef({ known: null, json: null, localChanges: 0, adoptNext: false });
+    const assetCallbacks = useRef({});
+    assetCallbacks.current = { runValidator: validator.run, onContentChange, onAssetsArrived };
+    const assetsChangedHere = (assetId, present) => {
+        const poll = assetPoll.current;
+        poll.localChanges += 1;
+        poll.adoptNext = true;
+        if (poll.known && assetId) {
+            if (present) poll.known.add(assetId);
+            else poll.known.delete(assetId);
+        }
+    };
+
     useEffect(() => {
+        let cancelled = false;
+        assetPoll.current = { known: null, json: null, localChanges: 0, adoptNext: false };
         async function loadAssets() {
+            const poll = assetPoll.current;
+            const startedAt = poll.localChanges;
             try {
                 const res = await fetch(`/api/assets?dataspaceId=${encodeURIComponent(dataspaceId)}`);
                 const assets = await res.json();
+                // A change made here while this was on its way is newer than what it brings.
+                if (cancelled || startedAt !== poll.localChanges || !Array.isArray(assets)) return;
+                const json = JSON.stringify(assets);
+                if (json === poll.json) return;
                 const allowedNodeIds = new Set(Object.keys(nodes));
                 const grouped = {};
                 for (const a of assets) {
@@ -151,19 +177,41 @@ const MacroView = forwardRef(({
                         publishedAt: a.publishedAt,
                     });
                 }
+                const shown = Object.values(grouped).flat();
+                const before = poll.known;
+                const adopting = poll.adoptNext;
+                poll.known = new Set(shown.map((a) => a.id));
+                poll.json = json;
+                poll.adoptNext = false;
                 setNodeAssets(grouped);
+                if (before === null) return;
+                // Ids changed here are already known, so only assets from elsewhere count as added.
+                const added = shown.filter((a) => !before.has(a.id));
+                if (adopting && added.length === 0) return;
+                const { runValidator, onContentChange: contentChanged, onAssetsArrived: arrived } = assetCallbacks.current;
+                runValidator();
+                contentChanged?.();
+                if (added.length > 0) arrived?.(added);
             } catch (err) {
                 console.error('[MacroView] Failed to load assets:', err);
             }
         }
         loadAssets();
+        const timer = setInterval(() => {
+            if (!document.hidden) loadAssets();
+        }, ASSET_POLL_MS);
+        return () => {
+            cancelled = true;
+            clearInterval(timer);
+        };
     }, [dataspaceId, Object.keys(nodes).join('|')]);
 
     // Add asset — state is already updated by SimulatorPage after API call
     const handleAddAsset = (nodeId, asset) => {
+        assetsChangedHere(asset?.id, true);
         setNodeAssets(prev => ({
             ...prev,
-            [nodeId]: [...(prev[nodeId] || []), { ...asset, ownerNodeId: nodeId }]
+            [nodeId]: [...(prev[nodeId] || []).filter(a => a.id !== asset?.id), { ...asset, ownerNodeId: nodeId }]
         }));
         validator.run();
         onContentChange?.();
@@ -176,6 +224,7 @@ const MacroView = forwardRef(({
         } catch (err) {
             console.error('[MacroView] Delete asset failed:', err);
         }
+        assetsChangedHere(assetId, false);
         setNodeAssets(prev => ({
             ...prev,
             [nodeId]: (prev[nodeId] || []).filter(a => a.id !== assetId && a['@id'] !== assetId)
@@ -196,6 +245,7 @@ const MacroView = forwardRef(({
 
             const updated = data?.asset;
             if (!updated) return;
+            assetsChangedHere(assetId, true);
 
             setNodeAssets(prev => ({
                 ...prev,
