@@ -106,6 +106,12 @@ new profiles, and a dataspace that never chose one gets the first, so old entrie
 checked against a new profile. Reset the dataspace to its scenario, from its menu in the
 sidebar, to see a scenario as it now is.
 
+**Agent-published assets have their own policy.** `POST /api/assets` with `policy` creates
+`asset:<id>` for that asset alone, deleted with it. The UI's Publish dialog still writes
+the shared `sys-*` policies (TEST-LOG T-09). With `requireValid`, the candidate is validated
+in a scratch graph `urn:graph:validation:<uuid>` that is dropped afterwards; catalog and
+search never read those graphs.
+
 **The agent's run lives only in `sim-agent`'s memory.** Restarting or rebuilding `sim-agent`
 ends it, and nothing resumes it. The backend stops it, through `stopAgentRun`, before a reset
 or delete clears its dataspace. A new path that clears a dataspace must do the same, or the

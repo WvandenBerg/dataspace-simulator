@@ -30,6 +30,7 @@ follows as a note on the observation, not as the headline.
 | T-06 | Cold start indexes every seeded asset | **Fail** |
 | T-07 | Access labels are consistent and human-readable | Cosmetic |
 | T-08 | Editing an asset keeps metadata the form does not show | **Fail** |
+| T-09 | Publishing with a restricted policy leaves other assets' access alone | **Fail** |
 
 Headline result: **the policy engine is correct, but one discovery path bypasses it.**
 Access control is enforced in semantic search and at contract negotiation, and is not
@@ -244,6 +245,26 @@ PUT /api/assets/:id   body = what PublishAssetDialog sends in edit mode
 Cause: the edit form has no inputs for distributions or temporal coverage, so its payload
 omits them, and the route replaced `dcat_fields` wholesale with that payload. The route
 now merges the payload over the stored fields.
+
+### T-09 — Publishing with a restricted policy changes every asset on that policy
+
+**Result: Fail** (2026-12-21, found while building `publish_asset`, not fixed)
+
+Setup: two assets on the Industry policy, in any dataspaces.
+
+Steps: publish a third asset from the UI with Industry and a different sector.
+
+Expected: only the new asset is restricted to that sector.
+
+Observed: all three are. The two earlier assets now admit the new sector and no longer the
+one they were published with.
+
+Cause: the Publish dialog writes the chosen values into the shared policy itself
+(`PublishAssetDialog.jsx:331-343`, `POST /api/policies` with `policyId: 'sys-industry'`, and
+likewise `sys-role` and `sys-did-group`), and the route upserts it. The `sys-*` policies are
+shared by every asset in every dataspace, so whoever published last decides who may see
+them all. Assets an agent publishes have a policy of their own (`asset:<id>`), but saving
+one in the UI's edit dialog moves it back onto the shared policy.
 
 ## 5) Notes on method
 

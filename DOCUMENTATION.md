@@ -139,6 +139,22 @@ the dataspace only through `sim-backend`'s API.
       standards come from the hub's profiles, only while the hub runs and the profile names a
       data-standard field. Its definition is rebuilt for every request.
     - Free text matches as one phrase.
+  - `publish.py`: `publish_asset`, which publishes a data product as the agent's own
+    participant, if it is a provider. Only the gateway offers it.
+    - `metadata` is keyed by CURIEs, as `get_catalog` shows them, and nested as in the
+      catalog profile: one object per `dcat:distribution`, for example. The schema spells out
+      the profile's mandatory and recommended fields, lists the optional ones by name, and
+      names the data-standard field with the hub's profile IRIs. Title, description and
+      publisher have their own place and are refused in `metadata`. Keys outside the profile
+      are kept and reported back as `outside_profile`.
+    - Values become a record the way the publish form builds one: an IRI for an IRI field, a
+      node for an object, a literal with the field's datatype or the dataspace's language.
+    - `policy` is `{ type: open | did_group | industry | role, values }`; the asset gets a
+      policy of its own (see `POST /assets`). `payload` is the data itself, at most 32 kB.
+    - The entry is checked before it is stored. With violations nothing is published and
+      the result is `{ published: false, findings, hint }`, each finding with its field as a
+      CURIE path; warnings come back with a published entry. Without the hub or the
+      validator the entry is published unchecked, with `validated: false`.
   - `finish.py`: `finish` with the agent's `answer`, which ends its run.
   - `compact.py`: keeps output small for the model. Record keys become CURIEs, text is cut to
     300 characters, and IRIs stay whole so a filter can match them. A catalog shows at most
@@ -163,10 +179,11 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
   participantId, tokenSha256, sth?: { account, token } }`. It holds only the SHA-256 of a
   gateway token; the token itself stays with the agent client. The STH token is the one
   secret in it. The file is read again when it changes. An unknown or missing token gets 401.
-- `dataspace.py`: `list_participants`, `get_catalog` and `semantic_search` from `tools/`,
-  unchanged in behaviour, run as the token's participant. Their descriptions and schemas are
+- `dataspace.py`: `list_participants`, `get_catalog`, `semantic_search` and `publish_asset`
+  from `tools/`, unchanged in behaviour, run as the token's participant. Their descriptions and schemas are
   built for the caller on every `tools/list`, since they depend on its dataspace.
-  - The enums in `semantic_search` change with the dataspace: a new catalog profile, the hub
+  - The enums in `semantic_search`, and the fields in `publish_asset`, change with the
+    dataspace: a new catalog profile, the hub
     going on or off, or an entry that fills a field for the first time. Every
     `GATEWAY_TOOLS_POLL_S` seconds (default 10, 0 turns it off) the gateway builds each
     participant's definitions again and, if any changed, sends
@@ -228,6 +245,9 @@ Root visualization surface:
 - nodes/connector positioning
 - beams and pulses for control/data plane
 - node assets loading and local updates
+- polls the dataspace's assets every 4 seconds while the tab is visible, so an asset an
+  agent publishes, or one published in another tab, appears without a reload, runs the
+  Metadata Validator again and gets an activity log line
 
 ### `frontend/src/components/BalloonGroup/*`
 
@@ -274,8 +294,20 @@ Base URL: `http://localhost:3001/api`
 - name/description
 - file metadata
 - payload content (`content`)
-- policy reference
+- policy reference (`policyId`), or a policy of the asset's own (`policy`)
 - DCAT fields
+
+`policy: { type, values }`, with `type` one of `open`, `did_group`, `industry` or `role`,
+creates the policy `asset:<assetId>` for this asset alone, instead of pointing at a shared
+`sys-*` policy; `open` stores none. It is deleted with its asset. Giving both `policy` and
+`policyId` is a 400.
+
+`requireValid: true` checks the entry against the catalog profile before storing it, while
+the dataspace runs the hub and the Metadata Validator. The candidate is written to a scratch
+named graph (`urn:graph:validation:<uuid>`) that catalog and search never read, validated, and
+dropped again. Violations answer 422 `{ error, validation }` and store nothing; an
+unreachable validator answers 502 and stores nothing. Otherwise the response carries
+`validation: { status, findings }`, or `null` when nothing was checked.
 
 ### Policies
 - `GET /policies`
