@@ -176,6 +176,17 @@ Each round is measured: the share of raw orders translated, the share of univers
 be matched, the number of open issues, and the empty km saved. The demonstrator shows these
 numbers rise round by round.
 
+### What runs in the scenario
+
+![FPSL scenario: what runs, and how the agents interact](fpsl-scenario.drawio.svg)
+
+Six OpenCode agents, one per participant, reach the dataspace and Semantic Treehouse only through
+`sim-gateway`, each with its own token and STH account. They never talk to each other directly:
+the planner opens an issue in the STH project `fpsl`, the gateway pushes it as an event to the
+haulier it concerns, and that haulier answers with a message model, code lists and a new issue.
+The planner maps the model to UniversalOrder and asks the haulier to check it. `sim-agent`,
+message-translator and matching-service are not part of this run.
+
 ### Building blocks and gaps
 
 | Needed | Exists | Gap |
