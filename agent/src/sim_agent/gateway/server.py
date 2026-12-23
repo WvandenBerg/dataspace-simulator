@@ -16,8 +16,9 @@ from ..config import CHECK_TIMEOUT_S, display_url
 from .calllog import CallLog
 from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
+from .events import EVENTS, issue_events
 from .participants import Participants, ParticipantTokenVerifier
-from .sth import NAMESPACE, SthProvider
+from .sth import NAMESPACE, CommentLimit, SthProvider
 
 log = logging.getLogger(__name__)
 
@@ -67,6 +68,21 @@ def build(settings: GatewaySettings) -> FastMCP:
             len(settings.sth_tools),
             display_url(settings.sth_mcp_url),
         )
+        if settings.max_issue_comments > 0:
+            mcp.add_middleware(CommentLimit(settings.sth_mcp_url, settings.max_issue_comments))
+            log.info(
+                "Agents may not comment on an STH issue with %d or more comments.",
+                settings.max_issue_comments,
+            )
+        if settings.events_poll_s > 0:
+            mcp.add_extension(issue_events(settings.sth_mcp_url, settings.events_poll_s))
+            log.info(
+                "Offering events %s, read from STH every %g s.",
+                ", ".join(EVENTS),
+                settings.events_poll_s,
+            )
+        else:
+            log.info("GATEWAY_EVENTS_POLL_S is 0: no events.")
     else:
         log.info("STH_MCP_URL is empty: no Semantic Treehouse tools.")
 

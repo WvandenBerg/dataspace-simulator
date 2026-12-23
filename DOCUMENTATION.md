@@ -195,6 +195,24 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     default, receive it on their `subscriptions/listen` stream and list their tools again.
     Clients on the handshake-era protocol (`"protocol": "legacy"`) are not told; they see the
     change at their next `tools/list`. Either way, a call is checked against the current options.
+- `events.py`: the MCP Events extension (SEP-3415, `fastmcp[events]`), only with
+  `STH_MCP_URL`. Two events, both about issues the participant's STH account can see:
+  `sth_issue_created`, an issue another account opened, and `sth_issue_commented`, a comment
+  another account added.
+  - STH pushes nothing. Each subscriber's stream (`events/stream`) or poll (`events/poll`)
+    reads STH's `list_issues` as that participant every `GATEWAY_EVENTS_POLL_S` seconds
+    (default 30, 0 turns events off), up to five pages: newest first by `createdAt` for
+    issues, by `lastComment` for comments.
+  - `sth_issue_created` carries `{ issue_id, number }`, with the issue's id as the event id;
+    `sth_issue_commented` carries `{ issue_id, number, comment_id }`, with the comment's id as
+    the event id. The agent reads the rest with `sth_get_issue`. Edited comments do not count.
+  - `list_issues` names no comment's author, so for each issue with a new comment the reader
+    calls `get_issue` once to skip the participant's own comments.
+  - The cursor is the newest creation time seen, of an issue or a comment, with the ids
+    created at that moment, built from STH alone: a client that resumes after a gateway restart
+    misses and repeats nothing. A new subscription starts from now.
+  - Deliveries are logged (`sth_issue_commented: 1 new for <participant>`), not written to the
+    call log. A participant without an STH account is refused.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
     STH's resources and prompts are not offered. The default has read tools, including
@@ -212,6 +230,13 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
   - A participant without an STH account, or a gateway without `STH_MCP_URL`, has no
     `sth_*` tools. While STH is unreachable its tools drop out of the list and the dataspace
     tools keep working.
+  - `sth_add_issue_comment` is refused on an issue that already has
+    `GATEWAY_MAX_ISSUE_COMMENTS` comments (default 25, 0 turns the limit off), so agents that
+    wake on each other's comments (`sth_issue_commented`) cannot fill an issue without end.
+    Every comment counts, by agents and people alike; people commenting in STH itself are
+    never stopped. The gateway reads the issue with `get_issue` as the participant before
+    each comment; two agents commenting at the same moment can both pass one under the
+    limit. A refusal is a tool error in the call log.
 - `calllog.py`: one JSON line per tool call in `GATEWAY_CALL_LOG` (`/data/gateway-calls.jsonl`
   in the `gateway-data` volume): `time`, `dataspaceId`, `participantId`, `tool`, `arguments`,
   `session` (the client's `Mcp-Session-Id`, if it sends one; clients on the 2026-07-28
@@ -460,7 +485,8 @@ Relevant environment variables:
   reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
 - `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`,
-  `GATEWAY_TOOLS_POLL_S` (`sim-gateway`): see its section above.
+  `GATEWAY_TOOLS_POLL_S`, `GATEWAY_EVENTS_POLL_S`, `GATEWAY_MAX_ISSUE_COMMENTS`
+  (`sim-gateway`): see its section above.
 - `STH_MCP_URL` (`sim-gateway`): STH's MCP endpoint, e.g.
   `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
 - `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,

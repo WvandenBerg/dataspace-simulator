@@ -102,8 +102,12 @@ python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth \
 
 ## 5. Connect the agent client (Manual)
 
-Make an empty folder for the agent, a git repository, with an `opencode.jsonc` that adds the
-gateway as a remote MCP server, denies every built-in tool, and allows only the gateway's tools:
+Make an empty folder for the agent with `git init`, one per participant. Never clone or copy
+another participant's folder: OpenCode groups folders with the same git history into one
+project, and within a project one agent can prompt another's session and change its
+automations. Add an `opencode.jsonc` that adds the gateway as a remote MCP server, denies
+every built-in tool, and allows only the gateway's tools, OpenCode's automation tools, and
+watching the gateway's events:
 
 ```jsonc
 {
@@ -119,13 +123,20 @@ gateway as a remote MCP server, denies every built-in tool, and allows only the 
   },
   "permissions": [
     { "action": "*", "resource": "*", "effect": "deny" },
-    { "action": "gateway_*", "resource": "*", "effect": "allow" }
+    { "action": "gateway_*", "resource": "*", "effect": "allow" },
+    // Lets the agent schedule prompts to itself. Shell and code automations stay refused,
+    // since they need the denied shell and execute permissions.
+    { "action": "automation_*", "resource": "*", "effect": "allow" },
+    // Lets the agent list and watch the gateway's events (sth_issue_created,
+    // sth_issue_commented), and nothing from another MCP server.
+    { "action": "opencode_list_mcp_events", "resource": "gateway", "effect": "allow" },
+    { "action": "opencode_watch_mcp_event", "resource": "gateway", "effect": "allow" }
   ]
 }
 ```
 
 Start `opencode` in that folder, choose a Copilot model, and ask which tools it has: only
-`gateway_*` tools and `gateway_sth_*`. The checks and
+`gateway_*` tools, `gateway_sth_*` and `automation_*`. The checks and
 pitfalls are in `docs/dev-setup-opencode-sth-mcp.md`.
 
 ## 6. Run a scenario
@@ -136,6 +147,35 @@ and give it its mission. Follow what it did through the gateway (an **Agent** ca
 ```bash
 docker compose exec sim-gateway tail -f /data/gateway-calls.jsonl   # every tool call
 ```
+
+**Scheduled work**: the agent can wake itself later. Put it in the mission, e.g. *"Every 30
+minutes until 17:00, check Semantic Treehouse for new issues on our specifications and respond
+to them."* The agent creates an automation that sends that prompt to its own session (it may try a code
+automation first; that is refused and it falls back to a prompt); ask it
+to list, pause or delete what it scheduled. Automations live in OpenCode's background service,
+so they fire with the TUI closed and after a restart, but not while the service is stopped or
+the machine sleeps. Each run is a full model turn on your Copilot licence: prefer long
+intervals and an end time. List them all with `opencode api GET /api/experimental/automation`.
+
+**Reacting to new issues**: instead of checking on a timer, the agent can be woken when an
+issue is opened in STH. Tell it, once: *"Create an automation named new-sth-issues, triggered
+by the gateway event sth_issue_created, that prompts this session: A new issue was created in
+Semantic Treehouse. Handle it as AGENTS.md says."* Put in the folder's `AGENTS.md` what
+handling means, e.g. read the issue with `gateway_sth_get_issue`, decide whether this
+participant has something to add, and if so comment once with `gateway_sth_add_issue_comment`.
+The event names only the issue (`issue_id`, `number`), never its text, and only issues another
+account opened and the participant's STH account can see. It arrives within
+`GATEWAY_EVENTS_POLL_S` (30 s). Each issue costs every watching agent one model turn.
+
+**Reacting to replies**: to carry on a conversation, add a second automation, *"named
+sth-issue-comments, triggered by the gateway event sth_issue_commented, that prompts this
+session: Someone commented on an issue in Semantic Treehouse. Handle it as AGENTS.md says."*
+The event adds the comment's id (`comment_id`); the agent reads the issue and its comments
+with `gateway_sth_get_issue`. Its own comments do not wake it, but another agent's reply does,
+so two watching agents can answer each other. The gateway refuses an agent's comment once an
+issue has 25 comments (`GATEWAY_MAX_ISSUE_COMMENTS`); well before that, say in `AGENTS.md`
+when to stop, e.g. reply only with something new, never only to thank or agree, and at most a
+few times per issue without a person's comment in between.
 
 The mission is in the scenario file, under `agents` (e.g. `backend/scenarios/fpsl.json`): copy it
 into OpenCode as your first message, so every run starts from the same text. Nothing reads that
