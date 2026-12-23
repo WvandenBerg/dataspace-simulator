@@ -16,7 +16,7 @@ from ..config import CHECK_TIMEOUT_S, display_url
 from .calllog import CallLog
 from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
-from .events import ISSUE_CREATED, issue_events
+from .events import EVENTS, issue_events
 from .participants import Participants, ParticipantTokenVerifier
 from .sth import NAMESPACE, SthProvider
 
@@ -71,8 +71,8 @@ def build(settings: GatewaySettings) -> FastMCP:
         if settings.events_poll_s > 0:
             mcp.add_extension(issue_events(settings.sth_mcp_url, settings.events_poll_s))
             log.info(
-                "Offering event %s, read from STH every %g s.",
-                ISSUE_CREATED,
+                "Offering events %s, read from STH every %g s.",
+                ", ".join(EVENTS),
                 settings.events_poll_s,
             )
         else:
