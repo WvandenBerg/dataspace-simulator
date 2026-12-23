@@ -61,6 +61,8 @@ class GatewaySettings:
     tools_poll_s: float
     # How often a subscriber's event stream reads STH for new issues and comments. 0: no events.
     events_poll_s: float
+    # Agents may not comment on an STH issue that already has this many comments. 0: no limit.
+    max_issue_comments: int
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -80,4 +82,5 @@ class GatewaySettings:
             port=int(env("GATEWAY_PORT", "8000")),
             tools_poll_s=float(env("GATEWAY_TOOLS_POLL_S", "10")),
             events_poll_s=float(env("GATEWAY_EVENTS_POLL_S", "30")),
+            max_issue_comments=int(env("GATEWAY_MAX_ISSUE_COMMENTS", "25")),
         )

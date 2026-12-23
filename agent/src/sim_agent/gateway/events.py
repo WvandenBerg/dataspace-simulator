@@ -17,20 +17,19 @@ An event carries only where to look, never the text: the agent reads the issue w
 
 import json
 import logging
-from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
 from fastmcp import Client
-from fastmcp.client.transports import StreamableHttpTransport
 from fastmcp.exceptions import ToolError
 from fastmcp_events import Event, EventBatch, EventPoll, EventsExtension
 from mcp.shared.exceptions import MCPError
 from pydantic import BaseModel
 
 from .participants import Participant, current_participant
+from .sth import sth_call, sth_session
 
 log = logging.getLogger(__name__)
 
@@ -110,7 +109,7 @@ def issue_events(sth_url: str, poll_s: float) -> EventsExtension:
     async def read_issues(poll: EventPoll) -> EventBatch:
         participant = _subscriber()
         cursor = _Cursor.parse(poll.cursor) if poll.cursor else None
-        async with _sth(sth_url, participant) as sth:
+        async with sth_session(sth_url, participant) as sth:
             issues = await _newest_issues(sth, "createdAt", _created, cursor)
         stamped = [(_created(issue), issue) for issue in issues]
         if cursor is None:
@@ -140,7 +139,7 @@ def issue_events(sth_url: str, poll_s: float) -> EventsExtension:
     async def read_comments(poll: EventPoll) -> EventBatch:
         participant = _subscriber()
         cursor = _Cursor.parse(poll.cursor) if poll.cursor else None
-        async with _sth(sth_url, participant) as sth:
+        async with sth_session(sth_url, participant) as sth:
             issues = await _newest_issues(sth, "lastComment", _last_comment, cursor)
             comments = [
                 (_created(comment), comment, issue)
@@ -159,7 +158,7 @@ def issue_events(sth_url: str, poll_s: float) -> EventsExtension:
             # The listed comments name no author; the issue itself does.
             authors: dict[str, str | None] = {}
             for issue_id in {issue["id"] for _, _, issue in new}:
-                full = await _call(sth, "get_issue", {"id": issue_id})
+                full = await sth_call(sth, "get_issue", {"id": issue_id})
                 for comment in full["data"].get("commentPosts") or []:
                     authors[comment["id"]] = (comment.get("submitter") or {}).get("id")
         # Its own comments advance the cursor but wake nobody.
@@ -215,23 +214,6 @@ def _by(item: dict[str, Any], participant: Participant) -> bool:
     return (item.get("submitter") or {}).get("id") == participant.sth_account
 
 
-@asynccontextmanager
-async def _sth(sth_url: str, participant: Participant) -> AsyncIterator[Client]:
-    transport = StreamableHttpTransport(
-        sth_url, headers={"Authorization": f"Bearer {participant.sth_token}"}
-    )
-    async with Client(transport, mode="legacy") as sth:
-        yield sth
-
-
-async def _call(sth: Client, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
-    result = await sth.call_tool(tool, arguments, raise_on_error=False)
-    text = " ".join(getattr(block, "text", "") or "" for block in result.content)
-    if result.is_error:
-        raise RuntimeError(f"STH {tool} failed: {text[:300]}")
-    return json.loads(text)
-
-
 async def _newest_issues(
     sth: Client,
     order_by: str,
@@ -242,7 +224,7 @@ async def _newest_issues(
     time. `time_of` gives an issue's time in that order; issues without one sort last."""
     out: list[dict[str, Any]] = []
     for page in range(MAX_PAGES):
-        body = await _call(
+        body = await sth_call(
             sth,
             "list_issues",
             {"filter": "all", "orderBy": order_by, "orderDir": "DESC", "page": page},
