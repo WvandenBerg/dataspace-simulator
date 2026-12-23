@@ -1,0 +1,124 @@
+# universal-order.schema.json as LinkML, the form Semantic Treehouse imports a message model in.
+# Keep the two in step: the JSON Schema is what the planner's application checks orders against.
+id: https://w3id.org/dataspace-simulator/fpsl/universal-order
+name: universal_order
+title: UniversalOrder
+description: Universeel berichtformaat dat geproduceerd wordt door de pre-transformatie
+prefixes:
+  linkml: https://w3id.org/linkml/
+imports:
+  - linkml:types
+default_range: string
+
+classes:
+  UniversalOrder:
+    tree_root: true
+    description: Universeel berichtformaat dat geproduceerd wordt door de pre-transformatie
+    attributes:
+      id:
+        required: true
+        description: Intern referentienummer, uniek over alle ontvangen orders
+      company_reference:
+        required: true
+        description: Referentienummer dat de inzender van de order intern gebruikt
+      transport_company:
+        required: true
+        description: Naam van de inzender
+      trade:
+        required: true
+        range: Trade
+        description: Of het een import- of exportorder betreft
+      stops_locations:
+        required: true
+        range: StopsLocations
+      container_type:
+        required: true
+        description: Type van de container volgens ISO 6346
+      container_owner:
+        required: true
+        description: Eigenaar van de container volgens ISO 6346
+      stops_time_window:
+        required: true
+        range: StopsTimeWindow
+
+  StopsLocations:
+    attributes:
+      origin:
+        required: true
+        range: OriginLocation
+      destination:
+        required: true
+        range: DestinationLocation
+
+  OriginLocation:
+    attributes:
+      crs:
+        required: true
+        description: Coordinate Reference System van de coördinaten (bijv. WGS84)
+      lat:
+        required: true
+        range: float
+        minimum_value: -90
+        maximum_value: 90
+        description: Breedtegraad van het vertrekcoördinaat
+      lon:
+        required: true
+        range: float
+        minimum_value: -180
+        maximum_value: 180
+        description: Lengtegraad van het vertrekcoördinaat
+
+  DestinationLocation:
+    attributes:
+      crs:
+        required: true
+        description: Coordinate Reference System van de coördinaten (bijv. WGS84)
+      lat:
+        required: true
+        range: float
+        minimum_value: -90
+        maximum_value: 90
+        description: Breedtegraad van het bestemmingscoördinaat
+      lon:
+        required: true
+        range: float
+        minimum_value: -180
+        maximum_value: 180
+        description: Lengtegraad van het bestemmingscoördinaat
+
+  StopsTimeWindow:
+    attributes:
+      origin:
+        required: true
+        range: PickupWindow
+      destination:
+        required: true
+        range: DeliveryWindow
+
+  PickupWindow:
+    attributes:
+      start:
+        required: true
+        range: datetime
+        description: Starttijd van het tijdvenster waarbinnen de container opgehaald kan worden (ISO 8601)
+      end:
+        required: true
+        range: datetime
+        description: Eindtijd van het tijdvenster waarbinnen de container opgehaald kan worden (ISO 8601)
+
+  DeliveryWindow:
+    attributes:
+      start:
+        required: true
+        range: datetime
+        description: Starttijd van het tijdvenster waarbinnen de container bezorgd kan worden (ISO 8601)
+      end:
+        required: true
+        range: datetime
+        description: Eindtijd van het tijdvenster waarbinnen de container bezorgd kan worden (ISO 8601)
+
+enums:
+  Trade:
+    permissible_values:
+      IMPORT:
+      EXPORT:

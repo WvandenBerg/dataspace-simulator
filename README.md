@@ -270,6 +270,9 @@ after editing a content file, then reset the dataspace to its scenario to see th
 
 A scenario for agents run from outside, such as in OpenCode, lists them in `agents`: per agent its
 `participantId` and its `mission`. `sthSeed` lists the files Semantic Treehouse should start from.
+Its `seed.json` says what `scripts/sth-project.py seed` puts in an STH project: code lists with
+their entries, message models from LinkML, and which elements link to which code list. Slugs
+are unique across STH, so each seeded slug gets the project's slug as prefix.
 A participant can also have:
 - `declaredModel`: the message model and code lists it would put in STH when asked, which may be
   incomplete on purpose;
@@ -285,6 +288,12 @@ container planner. The companies and their data are fictional; the formats and t
 the project. `fpsl` gives each haulier an agent that maps its own format; `fpsl-planner` gives one
 agent to the planner, which gets the hauliers' orders into its model with their help. See
 `docs/fpsl-scenario.md`.
+
+To run a scenario with OpenCode agents, ask a coding agent to use the skill
+`.github/skills/scenario-run/`: it talks you through the STH project (fresh or cleaned, then
+seeded), the participants' tokens and agent folders, starting each agent with its prompt,
+what to watch, and stopping, exporting and resetting the run. Its scripts are
+`scripts/sth-project.py` and `scripts/agent-run.py`; `fpsl.md` there covers FPSL.
 
 FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
 3.0.0 profile's `vocabulary-subset.ttl` holds the code-list concepts its entries use. It is
@@ -400,7 +409,8 @@ simulator/
       components/        visualization and interaction components
       pages/             application pages
   demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
-  scripts/               A profile's vocabulary file; gateway and STH access for a participant
+  scripts/               A profile's vocabulary file; gateway and STH access for a participant;
+                         an STH project for a run (sth-project.py); a run's agents (agent-run.py)
   secrets/               Gateway participants and tokens, gitignored, mounted into sim-gateway
   docker-compose.yml
   README.md

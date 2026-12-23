@@ -26,6 +26,9 @@ Start with `docker compose up -d --build`. See `README.md` and `DOCUMENTATION.md
   extension (US-6) that the project is building toward.
 - `docs/architecture.md` — how AI agents act as participants (MCP gateway, agent clients,
   Semantic Treehouse) and why. Read it before working on `agent/` or agent issues.
+- `.github/skills/scenario-run/` — the skill for running a scenario with OpenCode agents and
+  STH: setting it up, watching it, exporting and resetting it. Use it when a user asks for a
+  run.
 
 ## 3) Project provenance — this matters
 

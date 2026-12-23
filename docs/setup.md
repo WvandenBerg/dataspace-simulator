@@ -141,6 +141,13 @@ pitfalls are in `docs/dev-setup-opencode-sth-mcp.md`.
 
 ## 6. Run a scenario
 
+**With the skill**: for a whole run with several agents, ask your coding agent to use the skill
+in `.github/skills/scenario-run/`. It walks you through steps 4 to 7 for every participant:
+an STH project, fresh or cleaned and seeded (`scripts/sth-project.py`), the agent folders
+(`scripts/agent-run.py setup`), the starting prompts, what to watch, and stopping the
+automations and exporting the sessions (`agent-run.py stop` and `export`). The rest of this
+section is what it does, by hand.
+
 **Manual**: you drive the agent. Start `opencode` in the agent folder from step 5
 and give it its mission. Follow what it did through the gateway (an **Agent** can read this log):
 
@@ -188,6 +195,11 @@ answer as that participant's expert, from its file.
 
 - Reset one dataspace to its scenario: its menu in the sidebar, or
   `curl -s -X POST localhost:4001/api/dataspaces/<id>/reset`.
+- Empty an STH project after a run, keeping the project: `python3 scripts/sth-project.py clean
+  <slug>` lists what it would delete; add `--yes` to delete it. Then `seed <slug> --scenario
+  <id>` puts the scenario's STH seed back. It works only against a local dev STH.
+- Stop a run's automations: `python3 scripts/agent-run.py stop <run>` (pauses them;
+  `--delete` deletes them), or `opencode api GET /api/experimental/automation` to see them all.
 - Back to a clean first run: `docker compose down -v && docker compose up -d --build`. This
   deletes all data, but not `secrets/` or `~/.secrets`.
 
