@@ -172,9 +172,10 @@ sth-issue-comments, triggered by the gateway event sth_issue_commented, that pro
 session: Someone commented on an issue in Semantic Treehouse. Handle it as AGENTS.md says."*
 The event adds the comment's id (`comment_id`); the agent reads the issue and its comments
 with `gateway_sth_get_issue`. Its own comments do not wake it, but another agent's reply does,
-so two watching agents can answer each other without end. Say in `AGENTS.md` when to stop,
-e.g. reply only with something new, never only to thank or agree, and at most a few times per
-issue without a person's comment in between.
+so two watching agents can answer each other. The gateway refuses an agent's comment once an
+issue has 25 comments (`GATEWAY_MAX_ISSUE_COMMENTS`); well before that, say in `AGENTS.md`
+when to stop, e.g. reply only with something new, never only to thank or agree, and at most a
+few times per issue without a person's comment in between.
 
 The mission is in the scenario file, under `agents` (e.g. `backend/scenarios/fpsl.json`): copy it
 into OpenCode as your first message, so every run starts from the same text. Nothing reads that

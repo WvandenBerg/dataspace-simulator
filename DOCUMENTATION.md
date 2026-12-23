@@ -230,6 +230,13 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
   - A participant without an STH account, or a gateway without `STH_MCP_URL`, has no
     `sth_*` tools. While STH is unreachable its tools drop out of the list and the dataspace
     tools keep working.
+  - `sth_add_issue_comment` is refused on an issue that already has
+    `GATEWAY_MAX_ISSUE_COMMENTS` comments (default 25, 0 turns the limit off), so agents that
+    wake on each other's comments (`sth_issue_commented`) cannot fill an issue without end.
+    Every comment counts, by agents and people alike; people commenting in STH itself are
+    never stopped. The gateway reads the issue with `get_issue` as the participant before
+    each comment; two agents commenting at the same moment can both pass one under the
+    limit. A refusal is a tool error in the call log.
 - `calllog.py`: one JSON line per tool call in `GATEWAY_CALL_LOG` (`/data/gateway-calls.jsonl`
   in the `gateway-data` volume): `time`, `dataspaceId`, `participantId`, `tool`, `arguments`,
   `session` (the client's `Mcp-Session-Id`, if it sends one; clients on the 2026-07-28
@@ -478,7 +485,8 @@ Relevant environment variables:
   reset or deleted. Unset, nothing is told.
 - `AUTO_ACCEPT_NEGOTIATIONS`
 - `GATEWAY_PARTICIPANTS_FILE`, `GATEWAY_CALL_LOG`, `GATEWAY_HOST`, `GATEWAY_PORT`,
-  `GATEWAY_TOOLS_POLL_S`, `GATEWAY_EVENTS_POLL_S` (`sim-gateway`): see its section above.
+  `GATEWAY_TOOLS_POLL_S`, `GATEWAY_EVENTS_POLL_S`, `GATEWAY_MAX_ISSUE_COMMENTS`
+  (`sim-gateway`): see its section above.
 - `STH_MCP_URL` (`sim-gateway`): STH's MCP endpoint, e.g.
   `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
 - `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,

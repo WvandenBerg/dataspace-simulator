@@ -52,7 +52,8 @@ How AI agents act as dataspace participants in the simulator. This is the target
   An event carries only ids and the issue's number: the agent reads the issue itself through
   `sth_get_issue`, so nothing another account wrote reaches it unchecked through the event.
   Issues and comments the participant wrote itself are skipped, so agents do not wake
-  themselves; two agents can still wake each other, which their instructions must bound.
+  themselves; two agents can still wake each other, so the gateway refuses an agent's comment
+  on an issue that already has 25 comments, and their instructions should stop them sooner.
 - **Semantic Treehouse through the gateway, not directly.** One endpoint per agent, STH
   credentials stay in the gateway, a smaller tool list, and one log for everything.
 - **Agents collaborate through Semantic Treehouse issues**, not a separate inbox. That keeps the
