@@ -196,18 +196,23 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     Clients on the handshake-era protocol (`"protocol": "legacy"`) are not told; they see the
     change at their next `tools/list`. Either way, a call is checked against the current options.
 - `events.py`: the MCP Events extension (SEP-3415, `fastmcp[events]`), only with
-  `STH_MCP_URL`. One event, `sth_issue_created`: an issue another account opened in STH that
-  the participant's STH account can see.
+  `STH_MCP_URL`. Two events, both about issues the participant's STH account can see:
+  `sth_issue_created`, an issue another account opened, and `sth_issue_commented`, a comment
+  another account added.
   - STH pushes nothing. Each subscriber's stream (`events/stream`) or poll (`events/poll`)
     reads STH's `list_issues` as that participant every `GATEWAY_EVENTS_POLL_S` seconds
-    (default 30, 0 turns events off), newest first, up to five pages.
-  - The data is `{ issue_id, number }`, with the issue's id as the event id; the agent reads
-    the rest with `sth_get_issue`.
-  - The cursor is the newest creation time seen with the ids created at that moment, built
-    from STH alone: a client that resumes after a gateway restart misses and repeats nothing.
-    A new subscription starts from now.
-  - Deliveries are logged (`sth_issue_created: 1 new STH issue(s) for <participant>`), not
-    written to the call log. A participant without an STH account is refused.
+    (default 30, 0 turns events off), up to five pages: newest first by `createdAt` for
+    issues, by `lastComment` for comments.
+  - `sth_issue_created` carries `{ issue_id, number }`, with the issue's id as the event id;
+    `sth_issue_commented` carries `{ issue_id, number, comment_id }`, with the comment's id as
+    the event id. The agent reads the rest with `sth_get_issue`. Edited comments do not count.
+  - `list_issues` names no comment's author, so for each issue with a new comment the reader
+    calls `get_issue` once to skip the participant's own comments.
+  - The cursor is the newest creation time seen, of an issue or a comment, with the ids
+    created at that moment, built from STH alone: a client that resumes after a gateway restart
+    misses and repeats nothing. A new subscription starts from now.
+  - Deliveries are logged (`sth_issue_commented: 1 new for <participant>`), not written to the
+    call log. A participant without an STH account is refused.
 - `sth.py`: STH's MCP tools (`STH_MCP_URL`), offered as `sth_*`.
   - Only the allow-listed tools exist (`DEFAULT_STH_TOOLS` in `config.py`, or `STH_TOOLS`);
     STH's resources and prompts are not offered. The default has read tools, including

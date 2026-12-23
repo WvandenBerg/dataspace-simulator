@@ -127,8 +127,8 @@ watching the gateway's events:
     // Lets the agent schedule prompts to itself. Shell and code automations stay refused,
     // since they need the denied shell and execute permissions.
     { "action": "automation_*", "resource": "*", "effect": "allow" },
-    // Lets the agent list and watch the gateway's events (sth_issue_created), and nothing
-    // from another MCP server.
+    // Lets the agent list and watch the gateway's events (sth_issue_created,
+    // sth_issue_commented), and nothing from another MCP server.
     { "action": "opencode_list_mcp_events", "resource": "gateway", "effect": "allow" },
     { "action": "opencode_watch_mcp_event", "resource": "gateway", "effect": "allow" }
   ]
@@ -166,6 +166,15 @@ participant has something to add, and if so comment once with `gateway_sth_add_i
 The event names only the issue (`issue_id`, `number`), never its text, and only issues another
 account opened and the participant's STH account can see. It arrives within
 `GATEWAY_EVENTS_POLL_S` (30 s). Each issue costs every watching agent one model turn.
+
+**Reacting to replies**: to carry on a conversation, add a second automation, *"named
+sth-issue-comments, triggered by the gateway event sth_issue_commented, that prompts this
+session: Someone commented on an issue in Semantic Treehouse. Handle it as AGENTS.md says."*
+The event adds the comment's id (`comment_id`); the agent reads the issue and its comments
+with `gateway_sth_get_issue`. Its own comments do not wake it, but another agent's reply does,
+so two watching agents can answer each other without end. Say in `AGENTS.md` when to stop,
+e.g. reply only with something new, never only to thank or agree, and at most a few times per
+issue without a person's comment in between.
 
 The mission is in the scenario file, under `agents` (e.g. `backend/scenarios/fpsl.json`): copy it
 into OpenCode as your first message, so every run starts from the same text. Nothing reads that
