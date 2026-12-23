@@ -10,12 +10,17 @@ How AI agents act as dataspace participants in the simulator. This is the target
 | Component                                        | Responsibility                                                                                                                                                              | 
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | 
 | `sim-frontend`, `sim-backend`, Fuseki, validator | The simulated dataspace: participants, catalogs, policies, semantic search, the vocabulary hub                                                                              | 
-| `sim-gateway`                                    | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged                  | 
-| STH proxy in `sim-gateway`                       | Offers a subset of Semantic Treehouse's MCP tools as `sth_*`, with an STH account per participant, so edits are attributed to it                                            | 
-| `ask_domain_expert` in `sim-gateway`             | Lets an agent ask the human expert of its own organisation; questions and answers are logged                                                                                | 
-| OpenCode v2                                      | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools and scheduled prompts are allowed | 
-| `sim-runner`                                     | Our own runner and agent loop for open models. **Parked until after the KIP**                                                                                | 
-| Semantic Treehouse                               | The vocabulary hub: profiles, mappings, issues. Agents describe and align profiles here, and collaborate through its issues                                                 | 
+| `sim-gateway`                                    | The only way agents get into the dataspace. An MCP endpoint `/mcp`; a token per participant pins every call to that participant; every tool call is logged to `gateway-calls.jsonl`. Dataspace tools: `list_participants`, `get_catalog`, `get_own_catalog`, `semantic_search`, `publish_asset` |
+| STH proxy in `sim-gateway`                       | Offers an allow-list of Semantic Treehouse's MCP tools as `sth_*` (read, and writes such as `create_specification`, `save_mapping`, `create_issue`, `add_issue_comment`), with an STH account per participant, so edits are attributed to it |
+| Events in `sim-gateway`                          | Reads STH every 30 s as each participant and pushes `sth_issue_created` and `sth_issue_commented` to its agent client, skipping its own posts; at most 25 comments per issue |
+| `ask_domain_expert` in `sim-gateway`             | Planned: lets an agent ask the human expert of its own organisation; questions and answers are logged |
+| OpenCode v2                                      | The agent client for December: you type the mission, OpenCode runs the agent loop on a GitHub Copilot model. A folder per participant; only the gateway's tools, automations and events are allowed |
+| `sim-agent` (runner)                             | Our own runner and agent loop for open models. **Parked until after the KIP** |
+| Semantic Treehouse                               | The vocabulary hub: profiles, mappings, issues. Agents describe and align profiles here, and collaborate through its issues |
+| LinkML web service                               | Runs next to STH; turns a LinkML schema into a message model for `import_linkml_message_model` |
+
+Both diagrams in `docs/` are draw.io files: open the `.drawio.svg` in draw.io to edit them. For the
+components of one concrete run, see [the FPSL scenario diagram](fpsl-scenario.md#what-runs-in-the-scenario).
 
 ## Terms
 
