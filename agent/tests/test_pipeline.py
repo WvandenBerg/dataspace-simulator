@@ -11,7 +11,7 @@ from fastmcp.exceptions import ToolError
 
 from sim_agent.backend import BackendClient, BackendError
 from sim_agent.gateway.participants import Participant
-from sim_agent.gateway.pipeline import Pipeline, PipelineState
+from sim_agent.gateway.pipeline import MappingGenerator, Pipeline, PipelineState
 
 DS = "ds"
 PLANNER = Participant(DS, f"{DS}::planner", pipeline=True)
@@ -81,23 +81,52 @@ class FakeTranslator:
         return httpx.Response(200, json=out)
 
 
+class FakeSssomToJsonata:
+    """Like sssom-to-jsonata: a session with one question round and one candidate."""
+
+    def __init__(self) -> None:
+        self.created: list[dict[str, Any]] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if request.method == "POST" and path == "/translate-configuration-request":
+            self.created.append(json.loads(request.content))
+            return httpx.Response(201, json={"sessionID": "s-1"})
+        if path.endswith("/status"):
+            return httpx.Response(200, json={"branches": [{"branchID": "b", "status": "x"}]})
+        if path.endswith("/trace"):
+            question = {"questionID": "q1", "question": "Is 'ONBEKEND' a place?"}
+            event = {"eventID": "e1", "status": "unanswered", "questions": [question]}
+            return httpx.Response(200, json={"events": [event]})
+        if path.endswith("/results"):
+            return httpx.Response(200, json={"mappingResults": [{"resultID": "r1"}]})
+        if path.endswith("/r1"):
+            result = {"result": json.dumps(MAPPING), "mappingNotes": ["no table for places"]}
+            return httpx.Response(200, json={"mappingResult": result})
+        return httpx.Response(200, json={})
+
+
 def make(
     tmp_path: Path, content: str, issues: frozenset[int] = frozenset()
-) -> tuple[Pipeline, FakeTranslator]:
+) -> tuple[Pipeline, FakeTranslator, FakeSssomToJsonata]:
     async def issue_exists(participant: Participant, number: int) -> bool:
         return number in issues
 
-    translator = FakeTranslator()
+    translator, sssom = FakeTranslator(), FakeSssomToJsonata()
+
+    def route(request: httpx.Request) -> httpx.Response:
+        return (sssom if request.url.host == "sssom" else translator)(request)
+
     pipeline = Pipeline(
         FakeBackend(content),
         PipelineState(tmp_path),
-        httpx.AsyncClient(transport=httpx.MockTransport(translator)),
+        httpx.AsyncClient(transport=httpx.MockTransport(route)),
         "http://translator",
         "",
         "http://matching",
         issue_exists,
     )
-    return pipeline, translator
+    return pipeline, translator, sssom
 
 
 def run(coro: Any) -> Any:
@@ -105,7 +134,7 @@ def run(coro: Any) -> Any:
 
 
 def test_unreleased_orders_are_refused_and_released_ones_never_returned(tmp_path: Path) -> None:
-    pipeline, _ = make(tmp_path, json.dumps(ORDERS), frozenset({7}))
+    pipeline, _, _ = make(tmp_path, json.dumps(ORDERS), frozenset({7}))
     run(pipeline.update_mapping(PLANNER, ASSET, MAPPING, 7, "first mapping"))
     with pytest.raises(ToolError, match="has not released"):
         run(pipeline.translate(PLANNER, ASSET))
@@ -132,14 +161,14 @@ def test_unreleased_orders_are_refused_and_released_ones_never_returned(tmp_path
 
 
 def test_only_the_owner_releases(tmp_path: Path) -> None:
-    pipeline, _ = make(tmp_path, json.dumps(ORDERS))
+    pipeline, _, _ = make(tmp_path, json.dumps(ORDERS))
     for participant in (OTHER, PLANNER):
         with pytest.raises(ToolError, match="your own"):
             run(pipeline.release(participant, ASSET, True, ""))
 
 
 def test_a_mapping_change_needs_an_existing_sth_issue(tmp_path: Path) -> None:
-    pipeline, _ = make(tmp_path, json.dumps(ORDERS), frozenset({7}))
+    pipeline, _, _ = make(tmp_path, json.dumps(ORDERS), frozenset({7}))
     with pytest.raises(ToolError, match="no issue #8"):
         run(pipeline.update_mapping(PLANNER, ASSET, MAPPING, 8, "fix"))
     assert run(pipeline.update_mapping(PLANNER, ASSET, MAPPING, 7, "fix"))["version"] == 1
@@ -147,7 +176,7 @@ def test_a_mapping_change_needs_an_existing_sth_issue(tmp_path: Path) -> None:
 
 
 def test_xml_orders_are_split_and_a_failure_stays_with_its_order(tmp_path: Path) -> None:
-    pipeline, translator = make(tmp_path, XML, frozenset({1}))
+    pipeline, translator, _ = make(tmp_path, XML, frozenset({1}))
     run(pipeline.release(HAULIER, ASSET, True, ""))
     run(pipeline.update_mapping(PLANNER, ASSET, MAPPING, 1, "abort by default"))
     run(pipeline.translate(PLANNER, ASSET))
@@ -158,3 +187,33 @@ def test_xml_orders_are_split_and_a_failure_stays_with_its_order(tmp_path: Path)
     assert summary["orders"] == 2
     assert translator.mappings[0]["onError"] == {"action": "skip"}
     assert translator.mappings[1]["onError"] == fallback
+
+
+def test_generation_sends_example_orders_only_once_released(tmp_path: Path) -> None:
+    pipeline, _, sssom = make(tmp_path, json.dumps(ORDERS))
+
+    async def read_sth(participant: Participant, ids: list[str]) -> tuple[str, None, None]:
+        return f"# sssom of {', '.join(ids)}", None, None
+
+    generator = MappingGenerator(pipeline, "http://sssom", read_sth)
+    run(generator.generate(PLANNER, ASSET, ["mv-1"]))
+    assert sssom.created[0]["referenceDocuments"] == []
+
+    run(pipeline.release(HAULIER, ASSET, True, ""))
+    started = run(generator.generate(PLANNER, ASSET, ["mv-1", "mv-2"]))
+    sent = sssom.created[1]
+    assert sent["sssom"] == "# sssom of mv-1, mv-2"
+    assert SECRET in json.dumps(sent["referenceDocuments"])
+
+    session = run(generator.session(PLANNER, started["session_id"]))
+    selected = run(generator.select(PLANNER, started["session_id"], "r1"))
+    for seen in (started, session, selected):
+        assert SECRET not in json.dumps(seen)
+    assert session["open_questions"][0]["event_id"] == "e1"
+    history = pipeline.get_mapping(PLANNER, ASSET)["history"]
+    assert history[-1]["source"] == "sssom-to-jsonata"
+    assert history[-1]["mapping_versions"] == ["mv-1", "mv-2"]
+
+    elsewhere = Participant("other-ds", "other-ds::planner", pipeline=True)
+    with pytest.raises(ToolError, match="no mapping session"):
+        run(generator.session(elsewhere, started["session_id"]))
