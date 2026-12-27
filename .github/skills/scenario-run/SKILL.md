@@ -41,6 +41,7 @@ templates: write them with the user first, after the FPSL ones.
 | Inventory of STH | `python3 scripts/sth-project.py list` and `show <project>` |
 | New STH project | `python3 scripts/sth-project.py create <slug> --name "<name>"` |
 | Seed it | `python3 scripts/sth-project.py seed <slug> --scenario <scenario id>` |
+| Save its content | `python3 scripts/sth-project.py export <slug> <folder>` (`agent-run.py export` does it for the run) |
 | Empty it | `python3 scripts/sth-project.py clean <slug>`, then with `--yes` |
 | Agent folders | `python3 scripts/agent-run.py setup <run> ...` |
 | Automations, sessions | `python3 scripts/agent-run.py status <run>` |
@@ -173,8 +174,9 @@ When the user says the run is done:
    so no new issue wakes them. Check that `status` shows them all paused.
 2. The user closes the OpenCode terminals.
 3. `python3 scripts/agent-run.py export <run>`: saves every session as JSON and a readable
-   transcript, the folders' `AGENTS.md` and `opencode.jsonc`, and the gateway's calls in the
-   dataspace, in `.local/runs/<run>/`. Show the user its `README.md`. `.local/` is not
+   transcript, the folders' `AGENTS.md` and `opencode.jsonc`, the gateway's calls in the
+   dataspace, and the STH project's specifications and issues (in `sth/`), in
+   `.local/runs/<run>/`. Export before cleaning the STH project. Show the user its `README.md`. `.local/` is not
    committed; zip it to share.
 
 ## Phase 7: reset
