@@ -287,7 +287,9 @@ FPSL is based on the Future-Proof Small Logistics project: five container haulie
 container planner. The companies and their data are fictional; the formats and their faults follow
 the project. `fpsl` gives the planner and each haulier an agent: the planner maps the hauliers'
 order formats to its universal order model with their help, until each mapping is sufficient.
-See `docs/fpsl-scenario.md`.
+`fpsl-pipeline` goes on: the planner generates a translation from its mappings, translates the
+hauliers' orders and matches them through the gateway's pipeline tools, without ever reading
+the orders, and resolves what fails with the haulier. See `docs/fpsl-scenario.md`.
 
 To run a scenario with OpenCode agents, ask a coding agent to use the skill
 `.github/skills/scenario-run/`: it talks you through the STH project (fresh or cleaned, then
