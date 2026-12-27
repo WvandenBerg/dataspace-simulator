@@ -26,6 +26,8 @@ class Participant:
     sth_account: str | None = None
     # Never put this in a response or a log line.
     sth_token: str | None = None
+    # May use the planner's pipeline tools (`pipeline.py`).
+    pipeline: bool = False
 
     @property
     def has_sth(self) -> bool:
@@ -87,6 +89,7 @@ def _parse(data: dict) -> dict[str, Participant]:
             participant_id=str(entry["participantId"]),
             sth_account=sth.get("account") or None,
             sth_token=sth.get("token") or None,
+            pipeline=entry.get("pipeline") is True,
         )
     return out
 

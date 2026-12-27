@@ -106,10 +106,15 @@ services:
       GATEWAY_CALL_LOG: /data/gateway-calls.jsonl
       STH_MCP_URL: ${STH_MCP_URL:-}
       STH_TOOLS: ${STH_TOOLS:-}
+      MESSAGE_TRANSLATOR_URL: ${MESSAGE_TRANSLATOR_URL:-}
+      MESSAGE_TRANSLATOR_API_KEY: ${MESSAGE_TRANSLATOR_API_KEY:-}
+      MATCHING_SERVICE_URL: ${MATCHING_SERVICE_URL:-}
+      GATEWAY_PIPELINE_DIR: /data/pipeline
     volumes:
       - ./secrets:/secrets:ro
       - gateway-data:/data
-    # Lets host.docker.internal reach a local Semantic Treehouse on Linux too.
+    # Lets host.docker.internal reach a local Semantic Treehouse and the pipeline's services
+    # on Linux too.
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

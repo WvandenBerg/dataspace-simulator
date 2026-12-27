@@ -179,7 +179,7 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
 
 - `participants.py`: who may connect. The participants file (`GATEWAY_PARTICIPANTS_FILE`,
   `secrets/gateway-participants.json`) lists each participant as `{ dataspaceId,
-  participantId, tokenSha256, sth?: { account, token } }`. It holds only the SHA-256 of a
+  participantId, tokenSha256, sth?: { account, token }, pipeline? }`. It holds only the SHA-256 of a
   gateway token; the token itself stays with the agent client. The STH token is the one
   secret in it. The file is read again when it changes. An unknown or missing token gets 401.
 - `dataspace.py`: `list_participants`, `get_catalog`, `get_own_catalog`, `semantic_search` and
@@ -237,6 +237,34 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     never stopped. The gateway reads the issue with `get_issue` as the participant before
     each comment; two agents commenting at the same moment can both pass one under the
     limit. A refusal is a tool error in the call log.
+- `pipeline.py`: the planner's pipeline, only with `MESSAGE_TRANSLATOR_URL` and
+  `MATCHING_SERVICE_URL`. It translates a haulier's orders with a mapping (message-translator)
+  and matches them (matching-service), by reference: the planner never reads the orders.
+  - `release_orders_to_pipeline(asset_id, released, note)`, for every participant, on its own
+    data products only. No pipeline tool touches an asset's orders until its owner releases
+    them; it can withdraw.
+  - The other tools only for participants with `pipeline: true`:
+    `get_pipeline_status`; `get_translation_mapping` and `update_translation_mapping` (a
+    message-translator mapping per asset, in versions; each change must name an STH issue
+    that the participant can see, checked with `list_issues` as its STH account);
+    `translate_orders`; `get_translation_run`; `run_matching`.
+  - `translate_orders` fetches the asset's content from `sim-backend` and splits it into
+    orders: a JSON array, or a document whose root holds one element per order (an XML
+    document is parsed by message-translator itself, so its typing is the translator's). It
+    sends them in one `POST /translate`, with `onError` `skip` unless the mapping sets
+    `fallback`, so a failing field fails only its order, as FPSL's one-order-per-call ingress
+    did. It returns counts, failures grouped by code and field, and filters grouped by
+    reason, each with three examples: the order's position (from 1) and the error's message.
+    Never a raw order; the stored run holds none either.
+  - `get_translation_run` pages through a run's failures, filtered orders or translated
+    universal orders (at most 20 at a time).
+  - `run_matching` sends the universal orders of the chosen runs (default: the latest run of
+    each released asset) to `POST /matching` and returns the counts, the corrupted orders
+    grouped by reason, matchable orders per category, the matches and the empty km of the
+    matched pairs before and after. Runs of withdrawn assets are left out.
+  - Releases, mapping versions, runs and matchings are kept per dataspace in
+    `GATEWAY_PIPELINE_DIR` (`/data/pipeline` in the `gateway-data` volume). Resetting a
+    dataspace does not clear them; a new dataspace starts empty.
 - `calllog.py`: one JSON line per tool call in `GATEWAY_CALL_LOG` (`/data/gateway-calls.jsonl`
   in the `gateway-data` volume): `time`, `dataspaceId`, `participantId`, `tool`, `arguments`,
   `session` (the client's `Mcp-Session-Id`, if it sends one; clients on the 2026-07-28
@@ -268,6 +296,8 @@ python3 scripts/gateway-participant.py --participant fuse4ccam-mwxb5q95::tno --s
 - With `--sth-maintainer-of <project slug>`, the STH account also becomes a maintainer of that
   STH project, so the write tools work in it: creating specifications, code list entries and
   mappings. It fails if STH has no such project.
+- With `--pipeline`, the participant gets the planner's pipeline tools (`pipeline.py`). Give
+  it only to the planner. Running the script again without it keeps it.
 
 ## 3) Frontend modules
 
@@ -491,6 +521,11 @@ Relevant environment variables:
   `http://host.docker.internal:8014/mcp` for a local STH. Empty: no `sth_*` tools.
 - `STH_TOOLS` (`sim-gateway`): a comma-separated list of STH tool names, without `sth_`,
   that replaces the default allow-list.
+- `MESSAGE_TRANSLATOR_URL`, `MATCHING_SERVICE_URL` (`sim-gateway`): the pipeline's services,
+  e.g. `http://host.docker.internal:3000` and `http://host.docker.internal:8001` when they run
+  on the host from their own repositories. Either empty: no pipeline tools.
+  `MESSAGE_TRANSLATOR_API_KEY`: only if message-translator has `API_KEYS` set.
+  `GATEWAY_PIPELINE_DIR`: where the pipeline's state is kept.
 
 ## 11) Known limitations
 

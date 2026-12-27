@@ -63,6 +63,15 @@ class GatewaySettings:
     events_poll_s: float
     # Agents may not comment on an STH issue that already has this many comments. 0: no limit.
     max_issue_comments: int
+    # The planner's pipeline. Off unless both service URLs are set.
+    message_translator_url: str
+    message_translator_api_key: str
+    matching_service_url: str
+    pipeline_state_dir: Path
+
+    @property
+    def pipeline_enabled(self) -> bool:
+        return bool(self.message_translator_url and self.matching_service_url)
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -83,4 +92,8 @@ class GatewaySettings:
             tools_poll_s=float(env("GATEWAY_TOOLS_POLL_S", "10")),
             events_poll_s=float(env("GATEWAY_EVENTS_POLL_S", "30")),
             max_issue_comments=int(env("GATEWAY_MAX_ISSUE_COMMENTS", "25")),
+            message_translator_url=env("MESSAGE_TRANSLATOR_URL").rstrip("/"),
+            message_translator_api_key=env("MESSAGE_TRANSLATOR_API_KEY"),
+            matching_service_url=env("MATCHING_SERVICE_URL").rstrip("/"),
+            pipeline_state_dir=Path(env("GATEWAY_PIPELINE_DIR", "pipeline")),
         )

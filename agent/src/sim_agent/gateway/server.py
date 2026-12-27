@@ -18,6 +18,7 @@ from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
 from .events import EVENTS, issue_events
 from .participants import Participants, ParticipantTokenVerifier
+from .pipeline import build_pipeline, pipeline_tools
 from .sth import NAMESPACE, CommentLimit, SthProvider
 
 log = logging.getLogger(__name__)
@@ -85,6 +86,25 @@ def build(settings: GatewaySettings) -> FastMCP:
             log.info("GATEWAY_EVENTS_POLL_S is 0: no events.")
     else:
         log.info("STH_MCP_URL is empty: no Semantic Treehouse tools.")
+
+    if settings.pipeline_enabled:
+        pipeline = build_pipeline(
+            backend,
+            settings.pipeline_state_dir,
+            settings.message_translator_url,
+            settings.message_translator_api_key,
+            settings.matching_service_url,
+            settings.sth_mcp_url,
+        )
+        for tool in pipeline_tools(pipeline):
+            mcp.add_tool(tool)
+        log.info(
+            "Pipeline on: message-translator at %s, matching at %s.",
+            display_url(settings.message_translator_url),
+            display_url(settings.matching_service_url),
+        )
+    else:
+        log.info("MESSAGE_TRANSLATOR_URL or MATCHING_SERVICE_URL is empty: no pipeline tools.")
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(request: Request) -> JSONResponse:
