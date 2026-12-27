@@ -1,0 +1,46 @@
+{
+  "specifications": [
+    {
+      "type": "codelist",
+      "slug": "container-types",
+      "name": "Container types",
+      "description": "Geldige waarden voor container_type.",
+      "version": "1.0.0",
+      "entries": "container-types.json",
+      "code": "code",
+      "entryDescription": "ISO 6346 {iso}, categorie {category}, high cube {highCube}"
+    },
+    {
+      "type": "codelist",
+      "slug": "carriers",
+      "name": "Carriers",
+      "description": "Geldige waarden voor container_owner: de rederij die eigenaar is van de container.",
+      "version": "1.0.0",
+      "entries": "carriers.json",
+      "code": "code",
+      "entryDescription": "{name}"
+    },
+    {
+      "type": "codelist",
+      "slug": "locations",
+      "name": "Locations",
+      "description": "Plaatsen die de planner kent, met WGS84-coördinaten voor stops_locations.",
+      "version": "1.0.0",
+      "entries": "locations.json",
+      "code": "id",
+      "entryDescription": "{name} ({kind}), {crs} lat {lat}, lon {lon}"
+    },
+    {
+      "type": "message-model",
+      "slug": "universal-order",
+      "name": "UniversalOrder",
+      "descriptionFile": "universal-order.description.md",
+      "version": "1.0.0",
+      "linkml": "universal-order.linkml.yaml",
+      "codelists": {
+        "container_type": "container-types",
+        "container_owner": "carriers"
+      }
+    }
+  ]
+}

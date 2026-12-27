@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      // The participant gateway of the dataspace simulator, as participant {{name}}. It offers
+      // the dataspace tools, an allow-listed subset of Semantic Treehouse's tools as sth_*, and
+      // the events sth_issue_created and sth_issue_commented.
+      "gateway": {
+        "type": "remote",
+        "url": "{{gateway}}",
+        "oauth": false,
+        "headers": { "Authorization": "Bearer {file:{{token_file}}}" }
+      },
+      // Replaces a global "sth" server (direct STH access as admin), if you have one: agents
+      // reach STH only through the gateway.
+      "sth": {
+        "type": "remote",
+        "url": "http://localhost:8014/mcp",
+        "disabled": true
+      }
+    }
+  },
+  // Deny everything, then allow the MCP tools of server "gateway", scheduling prompts and
+  // watching the gateway's events. The last matching rule wins.
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "gateway_*", "resource": "*", "effect": "allow" },
+    // Shell and code automations stay refused: they need the denied shell and execute.
+    { "action": "automation_*", "resource": "*", "effect": "allow" },
+    { "action": "opencode_list_mcp_events", "resource": "gateway", "effect": "allow" },
+    { "action": "opencode_watch_mcp_event", "resource": "gateway", "effect": "allow" }{{read_rule}}
+  ]
+}
