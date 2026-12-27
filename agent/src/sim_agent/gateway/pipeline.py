@@ -14,6 +14,7 @@ Releases, mapping versions and runs are kept per dataspace in `GATEWAY_PIPELINE_
 """
 
 import asyncio
+import contextlib
 import json
 import os
 import re
@@ -33,7 +34,7 @@ from pydantic import Field
 
 from ..backend import BackendClient, BackendError
 from .participants import Participant, current_participant
-from .sth import sth_call, sth_session
+from .sth import sth_call, sth_session, sth_text
 
 # Per group of failures or filters in a summary; get_translation_run gives more.
 EXAMPLES = 3
@@ -42,10 +43,16 @@ MAX_MESSAGE = 200
 MAX_MATCHES = 20
 TRANSLATE_TIMEOUT_S = 120.0
 MATCHING_TIMEOUT_S = 300.0
+SSSOM_TIMEOUT_S = 60.0
+# Orders of a released asset that sssom-to-jsonata gets as examples to test its candidates on.
+REFERENCE_ORDERS = 5
 # Lets message-translator parse a document that is not JSON (XML) as it would itself.
 _IDENTITY = {"fields": [{"target": "doc", "expression": "$"}]}
 
 IssueCheck = Callable[[Participant, int], Awaitable[bool]]
+# The SSSOM of mapping versions, and the JSON schemas of the message models they map between.
+SthInput = tuple[str, str | None, str | None]
+SthReader = Callable[[Participant, list[str]], Awaitable[SthInput]]
 
 
 def _now() -> str:
@@ -65,7 +72,7 @@ class PipelineState:
     def load(self, dataspace_id: str) -> dict[str, Any]:
         path = self._path(dataspace_id)
         data = json.loads(path.read_text()) if path.exists() else {}
-        for key in ("releases", "mappings", "runs", "matchings"):
+        for key in ("releases", "mappings", "runs", "matchings", "sessions"):
             data.setdefault(key, {})
         return data
 
@@ -289,8 +296,13 @@ class Pipeline:
                 order.setdefault("id", f"{run['id']}-{t['order']}")
                 origin[str(order["id"])] = {"asset_id": run["asset_id"], "order": t["order"]}
                 orders.append(order)
-        result = await self._post(
-            "matching", f"{self.matching_url}/matching", {"orders": orders}, {}, MATCHING_TIMEOUT_S
+        result = await self._call(
+            "matching",
+            "POST",
+            f"{self.matching_url}/matching",
+            {},
+            MATCHING_TIMEOUT_S,
+            {"orders": orders},
         )
         summary = _matching_summary(result, origin)
         async with self.state.edit(p.dataspace_id) as data:
@@ -346,19 +358,28 @@ class Pipeline:
             "mapping": mapping,
             "options": {"outputFormat": "json"},
         }
-        return await self._post(
+        return await self._call(
             "message-translator",
+            "POST",
             f"{self.translator_url}/translate",
-            body,
             self.translator_headers,
             TRANSLATE_TIMEOUT_S,
+            body,
         )
 
-    async def _post(
-        self, service: str, url: str, body: dict[str, Any], headers: dict[str, str], timeout: float
+    async def _call(
+        self,
+        service: str,
+        method: str,
+        url: str,
+        headers: dict[str, str],
+        timeout: float,
+        body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         try:
-            response = await self.http.post(url, json=body, headers=headers, timeout=timeout)
+            response = await self.http.request(
+                method, url, json=body, headers=headers, timeout=timeout
+            )
         except httpx.HTTPError as err:
             raise ToolError(f"The {service} service is unreachable: {err!r}") from err
         if response.status_code >= 500:
@@ -369,6 +390,170 @@ class Pipeline:
                 f"{_error_text(response)}"
             )
         return response.json()
+
+
+class MappingGenerator:
+    """Turns the planner's mappings in STH into a translation mapping, with sssom-to-jsonata.
+
+    The gateway reads the mapping versions' SSSOM and the message models' JSON schemas from STH
+    as the planner. If the haulier released its orders, a few go along as examples, to
+    sssom-to-jsonata only. The service may ask questions first; the planner answers them, then
+    selects a candidate, which becomes the asset's next translation mapping version.
+    """
+
+    def __init__(self, pipeline: Pipeline, url: str, read_sth: SthReader) -> None:
+        self.pipeline = pipeline
+        self.url = url
+        self.read_sth = read_sth
+
+    async def generate(
+        self, p: Participant, asset_id: str, mapping_version_ids: list[str]
+    ) -> dict[str, Any]:
+        asset = await self.pipeline._asset(p, asset_id)
+        if not mapping_version_ids:
+            raise ToolError(
+                "Name the STH mapping versions to generate from: the message model "
+                "mapping and the code list mappings."
+            )
+        sssom, input_schema, output_schema = await self.read_sth(p, mapping_version_ids)
+        data = self.pipeline.state.load(p.dataspace_id)
+        references = []
+        if (data["releases"].get(asset_id) or {}).get("released"):
+            orders = await self.pipeline._messages(str(asset.get("content") or ""))
+            references = [
+                {"inputDocument": json.dumps(o, ensure_ascii=False)}
+                for o in orders[:REFERENCE_ORDERS]
+            ]
+        body: dict[str, Any] = {"sssom": sssom, "referenceDocuments": references}
+        if input_schema:
+            body["inputSchema"] = input_schema
+        if output_schema:
+            body["outputSchema"] = output_schema
+        created = await self._call("POST", "/translate-configuration-request", body)
+        session_id = str(created["sessionID"])
+        async with self.pipeline.state.edit(p.dataspace_id) as data:
+            data["sessions"][session_id] = {
+                "asset_id": asset_id,
+                "mapping_versions": mapping_version_ids,
+                "reference_orders": len(references),
+                "by": p.participant_id,
+                "at": _now(),
+            }
+        return {
+            "session_id": session_id,
+            "reference_orders": len(references),
+            "note": "Generating takes minutes. Check it with get_translation_mapping_session; it "
+            "may ask questions first."
+            + ("" if references else " Without released orders it has no examples to test on."),
+        }
+
+    async def session(self, p: Participant, session_id: str) -> dict[str, Any]:
+        self._own_session(p, session_id)
+        status = await self._call("GET", f"/translate-configuration-request/{session_id}/status")
+        trace = await self._call("GET", f"/translate-configuration-request/{session_id}/trace")
+        results = await self._call("GET", f"/translate-configuration/{session_id}/results")
+        events = trace.get("events") or []
+        assessments = [e for e in events if e.get("recommendation")]
+        return {
+            "session_id": session_id,
+            "branches": [
+                {k: b[k] for k in ("branchID", "status", "error") if k in b}
+                for b in status.get("branches") or []
+            ],
+            "open_questions": [
+                {
+                    "event_id": e["eventID"],
+                    "round": e.get("roundNumber"),
+                    "questions": [
+                        {k: q[k] for k in ("questionID", "question", "options") if k in q}
+                        for q in e["questions"]
+                    ],
+                }
+                for e in events
+                if e.get("questions") and e.get("status") == "unanswered"
+            ],
+            "last_assessment": (
+                {
+                    "recommendation": assessments[-1].get("recommendation"),
+                    "remarks": str(assessments[-1].get("qualityRemarks") or "")[: MAX_MESSAGE * 3],
+                }
+                if assessments
+                else None
+            ),
+            "candidates": [
+                {
+                    "result_id": r["resultID"],
+                    "created_at": r.get("createdAt"),
+                    "experiments": {
+                        x["experimentName"]: {"value": x.get("value"), "passed": x.get("passed")}
+                        for x in r.get("experimentResults") or []
+                    },
+                }
+                for r in results.get("mappingResults") or []
+            ],
+        }
+
+    async def answer(
+        self,
+        p: Participant,
+        session_id: str,
+        event_id: str,
+        answers: list[dict[str, str]],
+        remark: str,
+    ) -> dict[str, Any]:
+        self._own_session(p, session_id)
+        body: dict[str, Any] = {
+            "answers": [{"questionID": a["question_id"], "answer": a["answer"]} for a in answers]
+        }
+        if remark:
+            body["generalRemark"] = remark
+        reply = await self._call(
+            "POST", f"/translate-configuration-request/{session_id}/trace/{event_id}", body
+        )
+        return {"session_id": session_id, "branch_id": reply.get("branchID")}
+
+    async def select(self, p: Participant, session_id: str, result_id: str) -> dict[str, Any]:
+        session = self._own_session(p, session_id)
+        detail = await self._call("GET", f"/translate-configuration/{session_id}/{result_id}")
+        result = detail.get("mappingResult") or {}
+        try:
+            mapping = json.loads(result.get("result") or "")
+        except ValueError as err:
+            raise ToolError("sssom-to-jsonata returned a candidate that is not JSON.") from err
+        # Only the service's own bookkeeping: the candidate is used either way.
+        with contextlib.suppress(ToolError):
+            await self._call(
+                "POST",
+                f"/translate-configuration-request/{session_id}/select-mapping",
+                {"resultID": result_id},
+            )
+        notes = [str(n)[:MAX_MESSAGE] for n in result.get("mappingNotes") or []]
+        version = await self.pipeline.add_mapping(
+            p,
+            session["asset_id"],
+            mapping,
+            {
+                "source": "sssom-to-jsonata",
+                "session": session_id,
+                "result": result_id,
+                "mapping_versions": session["mapping_versions"],
+                "notes": notes,
+            },
+        )
+        return {"asset_id": session["asset_id"], "version": version, "mapping_notes": notes}
+
+    def _own_session(self, p: Participant, session_id: str) -> dict[str, Any]:
+        session = self.pipeline.state.load(p.dataspace_id)["sessions"].get(session_id)
+        if session is None:
+            raise ToolError(f"There is no mapping session {session_id!r} in your dataspace.")
+        return session
+
+    async def _call(
+        self, method: str, path: str, body: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        return await self.pipeline._call(
+            "sssom-to-jsonata", method, f"{self.url}{path}", {}, SSSOM_TIMEOUT_S, body
+        )
 
 
 def _orders(parsed: Any) -> list[dict[str, Any]]:
@@ -578,11 +763,46 @@ def _sth_issue_check(sth_mcp_url: str) -> IssueCheck:
     return exists
 
 
+def _sth_reader(sth_mcp_url: str) -> SthReader:
+    async def read(participant: Participant, version_ids: list[str]) -> SthInput:
+        if not participant.has_sth:
+            raise ToolError("Your participant has no Semantic Treehouse account to read it with.")
+        parts: list[str] = []
+        schemas: tuple[str, str] | None = None
+        try:
+            async with sth_session(sth_mcp_url, participant) as sth:
+                for version_id in version_ids:
+                    parts.append(
+                        await sth_text(sth, "get_mapping_version_sssom", {"versionId": version_id})
+                    )
+                    if schemas is not None:
+                        continue
+                    version = (await sth_call(sth, "get_mapping_version", {"id": version_id}))[
+                        "data"
+                    ]
+                    ends = (version.get("source") or {}, version.get("target") or {})
+                    if all(end.get("type") == "messageModelVersion" for end in ends):
+                        source, target = [
+                            json.dumps(
+                                await sth_call(
+                                    sth, "get_message_model_json_schema", {"versionId": end["id"]}
+                                )
+                            )
+                            for end in ends
+                        ]
+                        schemas = (source, target)
+        except RuntimeError as err:
+            raise ToolError(str(err)) from err
+        return "\n".join(parts), *(schemas or (None, None))
+
+    return read
+
+
 def _result(value: dict[str, Any]) -> ToolResult:
     return ToolResult(content=json.dumps(value, ensure_ascii=False))
 
 
-def pipeline_tools(pipeline: Pipeline) -> list[Tool]:
+def pipeline_tools(pipeline: Pipeline, generator: MappingGenerator | None = None) -> list[Tool]:
     AssetId = Annotated[
         str, Field(description="The data product's id, as in the catalog, e.g. 'ds::x-orders'.")
     ]
@@ -645,7 +865,7 @@ def pipeline_tools(pipeline: Pipeline) -> list[Tool]:
         return _result(await pipeline.match(current_participant(), run_ids))
 
     planner = [_planner_only]
-    return [
+    tools = [
         FunctionTool.from_function(
             release_orders_to_pipeline,
             description=(
@@ -718,6 +938,93 @@ def pipeline_tools(pipeline: Pipeline) -> list[Tool]:
             ),
         ),
     ]
+    if generator is None:
+        return tools
+
+    async def generate_translation_mapping(
+        asset_id: AssetId,
+        mapping_version_ids: Annotated[
+            list[str],
+            Field(
+                description="The STH mapping versions to generate from: the message model "
+                "mapping and the code list mappings for this data product.",
+                min_length=1,
+            ),
+        ],
+    ) -> ToolResult:
+        return _result(
+            await generator.generate(current_participant(), asset_id, mapping_version_ids)
+        )
+
+    async def get_translation_mapping_session(
+        session_id: Annotated[str, Field(description="As generate_translation_mapping gave.")],
+    ) -> ToolResult:
+        return _result(await generator.session(current_participant(), session_id))
+
+    async def answer_translation_mapping_questions(
+        session_id: str,
+        event_id: Annotated[str, Field(description="The question round's event_id.")],
+        answers: Annotated[
+            list[dict[str, str]],
+            Field(description="One {question_id, answer} per question you answer."),
+        ],
+        remark: Annotated[str, Field(description="Anything else it should know.")] = "",
+    ) -> ToolResult:
+        return _result(
+            await generator.answer(current_participant(), session_id, event_id, answers, remark)
+        )
+
+    async def select_translation_mapping(
+        session_id: str,
+        result_id: Annotated[str, Field(description="A candidate's result_id.")],
+    ) -> ToolResult:
+        return _result(await generator.select(current_participant(), session_id, result_id))
+
+    return [
+        *tools,
+        FunctionTool.from_function(
+            generate_translation_mapping,
+            auth=planner,
+            description=(
+                "Generate a data product's translation mapping from your mappings in Semantic "
+                "Treehouse, with sssom-to-jsonata: the gateway reads the mapping versions' "
+                "SSSOM and the message models' JSON schemas, and, if the owner released the "
+                "orders, gives a few of them to the service as examples (not to you). Mapping "
+                "notes in STH are its instructions: write conversions, lookups and filters "
+                "there. Starts a session that takes minutes."
+            ),
+        ),
+        FunctionTool.from_function(
+            get_translation_mapping_session,
+            auth=planner,
+            annotations=read,
+            description=(
+                "A generation session's status, its open questions (answer them with "
+                "answer_translation_mapping_questions), its last assessment and its candidate "
+                "mappings with their test results."
+            ),
+        ),
+        FunctionTool.from_function(
+            answer_translation_mapping_questions,
+            auth=planner,
+            description=(
+                "Answer a generation session's open question round. What only a haulier knows, "
+                "ask it in STH first; what you decide, also record in STH."
+            ),
+        ),
+        FunctionTool.from_function(
+            select_translation_mapping,
+            auth=planner,
+            description=(
+                "Make a generated candidate the data product's next translation mapping "
+                "version, recording the session and the STH mapping versions it came from."
+            ),
+        ),
+    ]
+
+
+def build_generator(pipeline: Pipeline, url: str, sth_mcp_url: str) -> MappingGenerator:
+    return MappingGenerator(pipeline, url, _sth_reader(sth_mcp_url))
 
 
 def build_pipeline(

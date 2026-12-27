@@ -96,11 +96,16 @@ async def sth_session(url: str, participant: Participant) -> AsyncIterator[Clien
 
 
 async def sth_call(sth: Client, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    return json.loads(await sth_text(sth, tool, arguments))
+
+
+async def sth_text(sth: Client, tool: str, arguments: dict[str, Any]) -> str:
+    """A tool's result as text, for the tools that return RDF or YAML rather than JSON."""
     result = await sth.call_tool(tool, arguments, raise_on_error=False)
     text = " ".join(getattr(block, "text", "") or "" for block in result.content)
     if result.is_error:
         raise RuntimeError(f"STH {tool} failed: {text[:300]}")
-    return json.loads(text)
+    return text
 
 
 class CommentLimit(Middleware):
