@@ -137,12 +137,13 @@ Code style, commits, branches, issues and pull requests are defined in
 cd frontend && npx eslint src        # 59 problems is the known baseline — do not add to it
 cd frontend && npx vite build        # must succeed
 cd agent && uv run ruff check && uv run ruff format --check
+cd agent && uv run pytest            # the gateway pipeline's data boundary
 ```
 
 The backend's dependencies only exist in its Docker image, so check backend changes there
 or against the running stack.
 
-There is no test suite. Verify behaviour against the running stack:
+Apart from those few tests there is no test suite. Verify behaviour against the running stack:
 
 ```bash
 curl -s localhost:4050/health                       # 503 unless the LLM and backend answer
