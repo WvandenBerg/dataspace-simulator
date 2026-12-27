@@ -61,6 +61,10 @@ class BackendClient:
     async def semantic_search(self, body: dict[str, Any]) -> dict[str, Any]:
         return await self._request("POST", "/api/semantic/search", json=body)
 
+    async def asset(self, asset_id: str) -> dict[str, Any]:
+        """One asset, with its owner (`ownerNodeId`) and its content as stored."""
+        return await self._request("GET", f"/api/assets/{quote(asset_id, safe='')}")
+
     async def publish_asset(self, body: dict[str, Any]) -> dict[str, Any]:
         """Publish an asset. With `requireValid`, a 422 carries the validation in its body."""
         return await self._request("POST", "/api/assets", json=body)

@@ -12,6 +12,8 @@
   made for the account are revoked.
 - With --sth-maintainer-of <project slug>: also makes the account a maintainer of that STH
   project, so the agent may create specifications, code list entries and mappings in it.
+- With --pipeline: lets the participant use the planner's pipeline tools (translate and match
+  other participants' released orders). Give it only to the planner.
 
 Only the standard library; STH is reached through `docker exec` into its MariaDB container.
 """
@@ -48,6 +50,8 @@ def main() -> None:
     if args.sth:
         account = f"agent-{slug}"
         entry["sth"] = {"account": account, "token": sth_token(args, account, name)}
+    if args.pipeline:
+        entry["pipeline"] = True
 
     # Only once every step has succeeded, so a failure leaves a working token in place.
     save_entry(args.file, entry)
@@ -55,6 +59,8 @@ def main() -> None:
     print(f"Gateway token for {args.participant} ({name}): {token_file}")
     if args.sth:
         print(f"STH account: {entry['sth']['account']}")
+    if args.pipeline:
+        print("May use the pipeline tools.")
     print(f"Participants file: {args.file}")
 
 
@@ -78,6 +84,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--sth-db-container",
         help="STH's MariaDB container (default: found by its compose project semantic-treehouse)",
+    )
+    p.add_argument(
+        "--pipeline",
+        action="store_true",
+        help="let it use the planner's pipeline tools (translate and match released orders)",
     )
     p.add_argument("--backend", default="http://localhost:4001", help="sim-backend's URL")
     p.add_argument("--token-dir", type=Path, default=Path("~/.secrets"))
@@ -204,9 +215,12 @@ def save_entry(path: Path, entry: dict) -> None:
     for p in data["participants"]:
         if (p["dataspaceId"], p["participantId"]) != key:
             others.append(p)
-        elif "sth" in p and "sth" not in entry:
-            # A new gateway token alone keeps the STH account.
-            entry["sth"] = p["sth"]
+        else:
+            # A new gateway token alone keeps the STH account and the pipeline.
+            if "sth" in p and "sth" not in entry:
+                entry["sth"] = p["sth"]
+            if p.get("pipeline") and "pipeline" not in entry:
+                entry["pipeline"] = True
     data["participants"] = [*others, entry]
     write_secret(path, json.dumps(data, indent=2) + "\n")
 
