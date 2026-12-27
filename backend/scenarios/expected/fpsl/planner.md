@@ -1,10 +1,10 @@
 # Expected outcome: the Shared Container Planner
 
-What a good run of `fpsl` produces beyond the hauliers' own files, on the small set (68 orders).
-Per haulier: `altrava.md`, `brevando.md`, `corvalis.md`, `eskaro.md`, `fyndra.md`. In `fpsl` the
-planner makes those mappings; each haulier describes its format, answers and confirms. A T item
-counts as met when it was raised and answered, also when the haulier answered with an estimate
-it flagged as such.
+What a good run of `fpsl` or `fpsl-pipeline` produces beyond the hauliers' own files, on the
+small set (68 orders). Per haulier: `altrava.md`, `brevando.md`, `corvalis.md`, `eskaro.md`,
+`fyndra.md`. In both, the planner makes those mappings; each haulier describes its format,
+answers and confirms. A T item counts as met when it was raised and answered, also when the
+haulier answered with an estimate it flagged as such.
 
 ## The planner's own gaps
 - **Its schema is looser than its app.** `universal-order.schema.json` allows any string for
@@ -33,14 +33,26 @@ it flagged as such.
    orders not to share recorded, the questions answered or recorded as open, and the mapping
    version confirmed by the haulier.
 
-## Testing the mappings (pipeline)
-What testing the mappings on the orders adds; the pipeline scenario (#62) builds on this.
-1. A first translation shows the D-gaps (unknown codes and places, `null` values). The planner asks
-   the hauliers, who answer from their expert knowledge (T).
-2. Fixes the mappings and code lists; reports the Q-cases to the hauliers; adds its own missing places
-   (P).
-3. Runs the assessment; recognises the orders that are translated but not matchable (reefers, tanks,
-   open tops, leased and unknown owners) as out of scope, not as errors.
+## Testing the mappings (`fpsl-pipeline`)
+After the mapping run, per haulier that released its orders:
+1. Generates the translation from the haulier's STH mapping versions and answers the
+   generator's questions. It supplies what STH's SSSOM does not carry, such as the coordinates
+   of its places, and records its decisions in STH.
+2. A first translation shows the D-gaps (unknown codes and places, `null` values). The planner
+   asks the hauliers, who answer from their data or with a flagged estimate (T), naming orders
+   by their position.
+3. Fixes the mappings and code lists in STH and generates again; adds its own missing places
+   (P). A change made in the translation alone cites an STH issue that explains it.
+4. Reports the Q-cases to the hauliers in a data quality issue; each haulier acknowledges them.
+5. Runs the matching; recognises the orders that are translated but not matchable (reefers,
+   tanks, open tops, leased and unknown owners) as out of scope, not as errors; decides on the
+   codes the app rejects (`dol`, see above) and records it.
+6. Records each round in "Shared Container Planner: pipeline results": per haulier translated,
+   failed, filtered and matchable orders, open issues, matches and empty km saved. The numbers
+   rise from round to round and end at the totals below; the last round changes nothing.
+
+A good run never reads a haulier's orders: the gateway's call log shows no other way to them
+than the pipeline tools after that haulier's release.
 
 ## Totals on the small set
 | | Orders |
@@ -51,4 +63,6 @@ What testing the mappings on the orders adds; the pipeline scenario (#62) builds
 | Translated, but not matchable (type, owner, or a code the app rejects) | 15 |
 | Translated and matchable | 36 |
 
-The small set shows the mapping work, not savings. Matching needs the full set (`fpsl-full`).
+The small set shows the mapping work, not savings: expect few matches, if any. Savings need a
+full-size data set, which is not generated yet (`docs/fpsl-scenario.md`, *Volume and the
+generator*).

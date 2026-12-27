@@ -1,8 +1,8 @@
 # FPSL scenario: realistic data and a planner-driven loop
 
-Background for the FPSL scenario (`backend/scenarios/fpsl.json`, #29): where it comes from, how to give
-it the faults of real data without pointing at real companies, and how a planner agent could drive
-it.
+Background for the FPSL scenarios (`backend/scenarios/fpsl.json` and `fpsl-pipeline.json`, #29):
+where they come from, how to give them the faults of real data without pointing at real companies,
+and how the planner agent drives them.
 
 ## The use case in brief
 
@@ -130,53 +130,84 @@ than the volume. The current samples (a handful per haulier) produce no matches 
   export", "ERP XML" and so on without saying which real party uses which. Decide this together with
   the project.
 
-## A scenario driven by the planner
+## Two runs driven by the planner
 
-In `fpsl`, the planner and each haulier have an agent: the planner maps the hauliers' formats to
-its model with their help, until each mapping is sufficient. In the real project the work goes
-further: the **party that needs the data** (the shared planner) receives orders, finds out what
-does not translate, and goes back to the hauliers. A scenario that tests the mappings on the
-orders demonstrates that loop (#62).
+In the real project, the **party that needs the data** (the shared planner) receives orders,
+finds out what does not translate, and goes back to the hauliers. Two scenarios demonstrate
+that, with the same participants, data and STH seed:
+
+- **`fpsl`**: the planner maps the hauliers' formats to its model with their help, until each
+  mapping is *sufficient*: every required field mapped or marked as having no equivalent, the
+  code lists mapped, the orders not to share recorded, the questions answered or recorded as
+  open, and the mapping confirmed by the haulier.
+- **`fpsl-pipeline`**: the planner then puts each mapping to work. A mapping made for its own
+  sake proves little; gaps show when it drives a real translation whose result feeds the
+  matching application. The planner generates a translation from its STH mappings, translates
+  the haulier's orders and runs the matching, and resolves what fails with the haulier.
+
+How to run them: `.github/skills/scenario-run/fpsl.md`.
 
 ### Actors
 
 - **Planner agent** (participant *Shared Container Planner*). It owns the universal order model and the
-  code lists in Semantic Treehouse. It uses an assessment app (matching) that needs orders to
-  calculate potential savings.
+  code lists in Semantic Treehouse. In `fpsl-pipeline` it also has the gateway's pipeline tools:
+  sssom-to-jsonata to generate a translation, message-translator to translate, and its matching
+  application (`matching-service`) to assess.
 - **Haulier participants.** Each publishes its order data product in its own format and has an
   agent. The agent is its own domain expert: what its data does not tell, it estimates and says
-  so. (`ask_domain_expert`, #33, would let a person answer instead.)
+  so. (`ask_domain_expert`, #33, would let a person answer instead.) In `fpsl-pipeline` it decides
+  when its orders may enter the planner's pipeline.
 - **Semantic Treehouse.** It holds the universal model and its description, the code lists (container
-  types, shipping lines, locations), per haulier a message model, a mapping to the universal model and
-  a transformer config, and issues for open questions.
+  types, shipping lines, locations), per haulier a message model and a mapping to the universal
+  model, and issues for open questions. The mappings in STH are the source of truth; the
+  translation is generated from them.
 
 ### The loop
 
 ```mermaid
 flowchart LR
-  A[Get orders from a haulier's data product] --> B[Map: STH mapping + transformer config]
-  B --> C[Translate: message-translator]
+  M[Map in STH: model and code lists] --> H{Haulier confirms and releases}
+  H --> G[Generate: sssom-to-jsonata]
+  G -->|questions| M
+  G --> C[Translate: message-translator]
   C -->|failed / filtered| T[Triage]
   C -->|universal orders| D[Assess: matching-service]
   D -->|corrupted / unmatchable| T
   D -->|matches, empty km saved| R[Report]
-  T -->|mapping fault| B
+  T -->|mapping fault| M
   T -->|code-list gap| L[Add or map entries in STH code lists]
-  T -->|source data / meaning unclear| Q[Ask the haulier: expert or STH issue]
-  L --> C
-  Q --> B
+  T -->|meaning unclear, haulier rule, data quality| Q[Ask the haulier: STH issue]
+  L --> G
+  Q --> M
 ```
 
-Triage sorts each message into one of these:
-- **mapping fault:** fix the expression;
+Triage sorts each failed or filtered order into one of these:
+- **mapping fault:** fix the mapping in STH and generate again (or, for the translation alone, change
+  it with a reference to an STH issue);
 - **code-list gap:** add an entry, or map the haulier's code to the planner's;
-- **haulier's own rule:** ask the expert, then encode it as a filter;
-- **source data quality:** report it to the haulier through an issue;
+- **haulier's own rule:** ask the haulier, then record it in the mapping as a filter;
+- **source data quality:** report it to the haulier through an issue, which it acknowledges;
 - **out of scope:** accept it.
 
 Each round is measured: the share of raw orders translated, the share of universal orders that can
-be matched, the number of open issues, and the empty km saved. The demonstrator shows these
-numbers rise round by round.
+be matched, the number of open issues, and the empty km saved. The planner records each round in an
+STH issue; the numbers should rise round by round.
+
+### The data boundary
+
+The planner never reads a haulier's orders. If it could, it would work around the hauliers instead
+of asking them, which is what the demonstrator is about. The gateway's pipeline tools work by
+reference: they take a data product's id, fetch the orders themselves, and return counts, failures
+grouped by kind and short excerpts (the order's position in the data product, the field and the
+error), as a platform operator would see them.
+
+A haulier releases its orders to the pipeline, typically once it has confirmed the mapping, and can
+withdraw them. Before that, no pipeline tool touches them, so the planner cannot learn a haulier's
+values from the errors of a mapping nobody agreed to. After release, a few orders also go to
+sssom-to-jsonata as examples, but not to the planner.
+
+Every change the planner makes to the translation directly, rather than through STH, must cite an STH
+issue, so the hauliers can see every deviation from the agreed mapping.
 
 ### What runs in the scenario
 
@@ -186,42 +217,40 @@ Six OpenCode agents, one per participant, reach the dataspace and Semantic Treeh
 `sim-gateway`, each with its own token and STH account. They never talk to each other directly:
 the planner opens an issue in the STH project `fpsl`, the gateway pushes it as an event to the
 haulier it concerns, and that haulier answers with a message model, code lists and a new issue.
-The planner maps the model to UniversalOrder and asks the haulier to check it. `sim-agent`,
-message-translator and matching-service are not part of this run.
+The planner maps the model to UniversalOrder and asks the haulier to check it. The figure
+shows `fpsl`. In `fpsl-pipeline` the planner also reaches sssom-to-jsonata, message-translator
+and matching-service, which run on the host, through the gateway's pipeline tools. `sim-agent`
+is not part of either run.
 
 ### Building blocks and gaps
 
 | Needed | Exists | Gap |
 |---|---|---|
-| The planner reads the hauliers' orders | Data products with content in the scenario | A gateway tool to read a data product's content (own, or received under a policy) (#25) |
-| Mapping and code lists in the hub | STH MCP tools through the gateway: `save_mapping`, `add_codelist_entries`, `get_mapping_version_sssom` (#32) | An MCP tool to read, write and run a mapping's transformer config |
-| Translate | `message-translator`, or STH's transformer | A gateway tool `translate`, or the STH tool above, working by reference (see below) |
-| Assess | `matching-service` | A gateway tool `run_assessment`, working by reference; a full-size data set (see *Volume and the generator*) |
-| Ask a haulier | `ask_domain_expert` (#33), STH issues | Expert knowledge per haulier written for the planner's questions |
+| Mapping and code lists in the hub | STH MCP tools through the gateway: `save_mapping`, `add_codelist_entries`, `get_mapping_version_sssom` (#32) | STH's SSSOM gives a code list entry by its code only: a lookup from code to code can be generated, a place's coordinates cannot (#51) |
+| A haulier releases its orders | `release_orders_to_pipeline` (#60) | |
+| Generate the translation | sssom-to-jsonata, through `generate_translation_mapping` and the session tools (#61) | Not yet tried in an agent run |
+| Translate | message-translator, through `translate_orders` and `get_translation_run` (#60) | |
+| Assess | matching-service, through `run_matching` (#60) | A full-size data set (see *Volume and the generator*) |
+| Ask a haulier | STH issues; the haulier agents answer, with flagged estimates | A person as expert: `ask_domain_expert` (#33) |
 | Realistic faults | Anonymised mappings and code lists (`reference/fpsl/`), samples (`content/fpsl/`) | Generator per option G; fault rates from the real outcomes |
 
-**Tools work by reference.** An agent can't read thousands of orders in its context. `translate` and
-`run_assessment` take references ("haulier X's orders, with mapping Y") and run on the full data in
-the backend. They return counts, reasons grouped by kind, and a few examples of each, not every
-record. The full results stay in the backend, so the agent can ask for more examples of one reason.
+The three services run on the host from their own repositories; the gateway only knows their URLs.
+Its pipeline state (releases, translation mapping versions, runs) is kept per dataspace in the
+gateway. Details: `DOCUMENTATION.md`, `pipeline.py`.
 
 ### Open questions
 
-- **Engines:** run the FPSL services (`message-translator`, `matching-service`) locally next to the
-  simulator, or build minimal equivalents with the same mapping format and messages?
-  - The FPSL services give real behaviour and reuse, but make the public simulator depend on
-    internal code; licensing needs checking.
-  - Equivalents are self-contained but can drift from the real behaviour.
-  - Either way, no data goes to the project's hosted services.
-- **Where the translation rules come from:**
-  - the agent writes the transformer config directly;
-  - `sssom-to-jsonata` generates it from the STH mapping;
-  - or both, compared: does an explicit mapping in the hub give better configs?
-- **Code lists versus lookup tables:** the translator keeps lookups inline in each mapping. If STH
-  code lists and code-list mappings are the source of truth, the lookup tables must be generated
-  from them after each change.
-- **Agents:** one planner agent with human experts for the hauliers (fits milestone 2), or a planner
-  and haulier agents working through STH issues (milestone 4's two-agent test).
+- **Engines:** decided: the FPSL services themselves run locally next to the simulator, not minimal
+  equivalents, and no data goes to the project's hosted services. Whether the public simulator may
+  point to them (licensing) still needs checking.
+- **Where the translation rules come from:** decided: sssom-to-jsonata generates them from the STH
+  mappings; the planner may change the result directly, citing an issue. How often it needs to is
+  itself a measure of how complete the mapping in the hub is.
+- **Code lists versus lookup tables:** the lookup tables are generated from the STH code list
+  mappings at each generation. Values that SSSOM does not carry, such as coordinates, are not
+  (#51).
+- **Agents:** decided: a planner and five haulier agents working through STH issues; the haulier
+  agents are their own experts.
 - **Scale:** is one week enough to show the loop and its effect, or are two needed for the
   differences between days? Data products may need to hold a period of orders, rather than one
   file each.

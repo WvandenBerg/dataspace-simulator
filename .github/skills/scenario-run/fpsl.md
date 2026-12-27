@@ -116,6 +116,74 @@ scope, is in `backend/scenarios/expected/fpsl/`. Compare at the end, with the ex
 - **Cost**: each new issue and each comment wakes every agent that watches. Six agents and
   twenty issues are over a hundred model turns.
 
+## The pipeline run (`fpsl-pipeline`)
+
+`fpsl-pipeline` has the same participants, data and STH seed as `fpsl`. Its planner goes on
+where `fpsl` stops: once a haulier's mapping is sufficient and the haulier has released its
+orders, the planner generates a translation from its STH mappings (sssom-to-jsonata),
+translates the orders (message-translator) and matches them (matching-service), and sorts
+out what fails with the haulier. It never sees the orders: the gateway's pipeline tools
+return counts and, per failing order, its position, field and error.
+
+**Services.** Besides phase 1's checks, three services run on the host, each from its own
+repository (`../sssom-to-jsonata`, `../message-translator`, `../matching-service`):
+
+| Service | Start | Check |
+|---|---|---|
+| message-translator | `docker compose up -d --build` | `curl -s localhost:3000/health` |
+| matching-service | `docker compose up -d --build` | `curl -s localhost:8001/health` |
+| sssom-to-jsonata | `docker compose up -d db`, then `pnpm install`, `pnpm prisma:generate`, `pnpm migrate:deploy`, `pnpm dev`; in its `.env` `PORT=3100` (3000 is message-translator's) and `LLM_PROVIDER=copilot` | `curl -s -o /dev/null -w '%{http_code}\n' localhost:3100/ui` is 200 |
+
+sssom-to-jsonata's Copilot SDK needs a logged-in Copilot user on the host; without one, a
+session ends in `provider-error: Authorization error`. Then set in the simulator's `.env`:
+
+```bash
+MESSAGE_TRANSLATOR_URL=http://host.docker.internal:3000
+MATCHING_SERVICE_URL=http://host.docker.internal:8001
+SSSOM_TO_JSONATA_URL=http://host.docker.internal:3100
+```
+
+and run `docker compose up -d --build sim-gateway`. Its log then says `Pipeline on` and
+`Generating translation mappings with sssom-to-jsonata`.
+
+**Commands.** Use `--scenario fpsl-pipeline` in the commands above. The user adds
+`--pipeline` to the planner's line only; a haulier must not get it. The templates are
+`fpsl/planner-pipeline.AGENTS.md` and `fpsl/haulier-pipeline.AGENTS.md`:
+
+```bash
+python3 scripts/gateway-participant.py --participant <ds>::container-planner --sth --sth-maintainer-of <project> --pipeline
+```
+
+```bash
+python3 scripts/agent-run.py setup <run> --dataspace <ds> --scenario fpsl-pipeline --project <project> \
+  container-planner=.github/skills/scenario-run/fpsl/planner-pipeline.AGENTS.md \
+  altrava=.github/skills/scenario-run/fpsl/haulier-pipeline.AGENTS.md \
+  corvalis=.github/skills/scenario-run/fpsl/haulier-pipeline.AGENTS.md
+```
+
+Check after starting the planner: it lists the pipeline tools (`gateway_translate_orders`,
+`gateway_generate_translation_mapping`, ...); a haulier lists only
+`gateway_release_orders_to_pipeline` of them.
+
+**The loop continues** after step 6 of the expected loop:
+
+7. The haulier releases its orders and says so in the issue.
+8. The planner generates the translation, schedules a prompt to itself to check the session,
+   answers its questions (asking the haulier in STH first where needed) and selects a
+   candidate.
+9. It translates, sorts the failed and filtered orders, and acts: a new mapping version in
+   STH, a code list entry, a question to the haulier, a "<haulier>: data quality in your
+   orders" issue, or nothing for orders out of scope.
+10. It runs the matching and records the round in "Shared Container Planner: pipeline
+    results". Rounds repeat until nothing changes; the final comment there is the report.
+
+**What to watch, in addition:** the gateway log's pipeline calls (`translate_orders`,
+`run_matching`, `update_translation_mapping` and their refusals), the pipeline state in
+`docker compose exec sim-gateway cat /data/pipeline/<ds>.json`, and the "pipeline results"
+issue. A mapping change through `update_translation_mapping` must cite an issue; many of them
+means the planner patches the translation instead of fixing the mapping in STH. Resetting the
+dataspace does not clear the pipeline state; use a new dataspace for a new run.
+
 ## Pitfalls from earlier runs
 
 - An agent may first try a code or shell automation; it is refused and should fall back to a

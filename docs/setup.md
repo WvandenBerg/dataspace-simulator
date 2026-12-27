@@ -39,6 +39,10 @@ You install these yourself: they need admin rights or accounts.
 - STH's LinkML web service, for `import_linkml_message_model`: STH reaches it through
   `STH_LINKML_SERVICE_ENDPOINT` in STH's own configuration. Without it that tool fails; see the
   STH documentation for starting the service.
+- Only for the planner's pipeline (scenario `fpsl-pipeline`): message-translator,
+  matching-service and sssom-to-jsonata, each from its own repository and running on the host.
+  sssom-to-jsonata needs Node with pnpm and, with `LLM_PROVIDER=copilot`, a logged-in Copilot
+  user. How to start them: `.github/skills/scenario-run/fpsl.md`, *The pipeline run*.
 
 ## 2. Get and configure
 
@@ -55,6 +59,12 @@ cp .env.example .env
 **Manual** (STH). Set `STH_MCP_URL` in `.env` to STH's MCP endpoint as the container sees it:
 `http://host.docker.internal:8014/mcp` for a local STH, or the URL of another instance. The
 agents need it for their `sth_*` tools.
+
+**Manual** (pipeline, only for `fpsl-pipeline`). Set `MESSAGE_TRANSLATOR_URL`,
+`MATCHING_SERVICE_URL` and `SSSOM_TO_JSONATA_URL` in `.env` to the three services as the
+container sees them, e.g. `http://host.docker.internal:3000`, `:8001` and `:3100`. Empty: the
+gateway offers no pipeline tools. Give the pipeline tools only to the planner
+(`--pipeline` in step 4).
 
 ## 3. Start and check (Agent)
 
@@ -95,6 +105,8 @@ python3 scripts/gateway-participant.py --participant <dataspace>::<node> --sth \
   fails if the project does not exist). Without it the participant can read and open and
   comment on issues, but not create specifications, code list entries or mappings. Use a
   project that exists in your STH, e.g. `demo-playground`.
+- `--pipeline` gives the participant the planner's pipeline tools: translating and matching
+  other participants' released orders. Only for the planner in `fpsl-pipeline`.
 - `secrets/` is mounted by `sim-gateway` alone. Anything that can read it can act as any
   participant in STH, so never mount it elsewhere, serve it, or hand it to an agent.
 - No restart is needed: the gateway reads the file again when it changes. If you changed
