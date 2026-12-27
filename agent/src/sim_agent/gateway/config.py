@@ -67,6 +67,8 @@ class GatewaySettings:
     message_translator_url: str
     message_translator_api_key: str
     matching_service_url: str
+    # Optional on top of the pipeline: generating its mappings from STH's SSSOM export.
+    sssom_to_jsonata_url: str
     pipeline_state_dir: Path
 
     @property
@@ -95,5 +97,6 @@ class GatewaySettings:
             message_translator_url=env("MESSAGE_TRANSLATOR_URL").rstrip("/"),
             message_translator_api_key=env("MESSAGE_TRANSLATOR_API_KEY"),
             matching_service_url=env("MATCHING_SERVICE_URL").rstrip("/"),
+            sssom_to_jsonata_url=env("SSSOM_TO_JSONATA_URL").rstrip("/"),
             pipeline_state_dir=Path(env("GATEWAY_PIPELINE_DIR", "pipeline")),
         )

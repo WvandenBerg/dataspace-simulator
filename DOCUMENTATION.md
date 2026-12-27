@@ -262,6 +262,21 @@ sim-gateway`. It then reaches `sim-backend` at `http://localhost:4001`, reads
     each released asset) to `POST /matching` and returns the counts, the corrupted orders
     grouped by reason, matchable orders per category, the matches and the empty km of the
     matched pairs before and after. Runs of withdrawn assets are left out.
+  - With `SSSOM_TO_JSONATA_URL` (and `STH_MCP_URL`), four more planner tools generate the
+    translation mapping from the planner's mappings in STH with sssom-to-jsonata:
+    `generate_translation_mapping(asset_id, mapping_version_ids)` reads, as the planner's STH
+    account, each mapping version's SSSOM (`get_mapping_version_sssom`, concatenated) and,
+    for the first one between two message models, both JSON schemas
+    (`get_message_model_json_schema`). If the owner released the orders, the first five go
+    to sssom-to-jsonata as reference documents, never back to the planner. It starts a
+    session and returns its id. `get_translation_mapping_session` gives the branches' status,
+    the unanswered question rounds, the last assessment and the candidates with their test
+    results; `answer_translation_mapping_questions` answers a round;
+    `select_translation_mapping` makes a candidate the asset's next mapping version, recording
+    the session, the result and the STH mapping versions.
+  - STH's SSSOM gives a code list entry by its code only, so lookups from code to code can be
+    generated; values from other columns, such as a location's coordinates, cannot. The
+    planner supplies those in an answer, or as a mapping change with an issue.
   - Releases, mapping versions, runs and matchings are kept per dataspace in
     `GATEWAY_PIPELINE_DIR` (`/data/pipeline` in the `gateway-data` volume). Resetting a
     dataspace does not clear them; a new dataspace starts empty.
@@ -526,6 +541,9 @@ Relevant environment variables:
   on the host from their own repositories. Either empty: no pipeline tools.
   `MESSAGE_TRANSLATOR_API_KEY`: only if message-translator has `API_KEYS` set.
   `GATEWAY_PIPELINE_DIR`: where the pipeline's state is kept.
+- `SSSOM_TO_JSONATA_URL` (`sim-gateway`): sssom-to-jsonata, e.g.
+  `http://host.docker.internal:3100`. Empty, or without `STH_MCP_URL`: no tools to generate
+  translation mappings.
 
 ## 11) Known limitations
 

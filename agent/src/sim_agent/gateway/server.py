@@ -18,7 +18,7 @@ from .config import GatewaySettings
 from .dataspace import ParticipantSchemas, ToolListWatch, dataspace_tools
 from .events import EVENTS, issue_events
 from .participants import Participants, ParticipantTokenVerifier
-from .pipeline import build_pipeline, pipeline_tools
+from .pipeline import build_generator, build_pipeline, pipeline_tools
 from .sth import NAMESPACE, CommentLimit, SthProvider
 
 log = logging.getLogger(__name__)
@@ -96,7 +96,16 @@ def build(settings: GatewaySettings) -> FastMCP:
             settings.matching_service_url,
             settings.sth_mcp_url,
         )
-        for tool in pipeline_tools(pipeline):
+        generator = None
+        if settings.sssom_to_jsonata_url and settings.sth_mcp_url:
+            generator = build_generator(
+                pipeline, settings.sssom_to_jsonata_url, settings.sth_mcp_url
+            )
+            log.info(
+                "Generating translation mappings with sssom-to-jsonata at %s.",
+                display_url(settings.sssom_to_jsonata_url),
+            )
+        for tool in pipeline_tools(pipeline, generator):
             mcp.add_tool(tool)
         log.info(
             "Pipeline on: message-translator at %s, matching at %s.",
