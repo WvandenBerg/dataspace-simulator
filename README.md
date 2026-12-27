@@ -285,9 +285,9 @@ cannot read them. `reference/` holds the source schemas the expected outcomes ar
 
 FPSL is based on the Future-Proof Small Logistics project: five container hauliers and a shared
 container planner. The companies and their data are fictional; the formats and their faults follow
-the project. `fpsl` gives each haulier an agent that maps its own format; `fpsl-planner` gives one
-agent to the planner, which gets the hauliers' orders into its model with their help. See
-`docs/fpsl-scenario.md`.
+the project. `fpsl` gives the planner and each haulier an agent: the planner maps the hauliers'
+order formats to its universal order model with their help, until each mapping is sufficient.
+See `docs/fpsl-scenario.md`.
 
 To run a scenario with OpenCode agents, ask a coding agent to use the skill
 `.github/skills/scenario-run/`: it talks you through the STH project (fresh or cleaned, then

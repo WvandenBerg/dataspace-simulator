@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare, stop and save the OpenCode agents of one scenario run.
 
-    python3 scripts/agent-run.py setup fpsl-run-3 --dataspace <id> --scenario fpsl-planner \
+    python3 scripts/agent-run.py setup fpsl-run-3 --dataspace <id> --scenario fpsl \
         --project fpsl-run-3 \
         container-planner=.github/skills/scenario-run/fpsl/planner.AGENTS.md \
         altrava=.github/skills/scenario-run/fpsl/haulier.AGENTS.md

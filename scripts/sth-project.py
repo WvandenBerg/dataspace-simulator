@@ -4,7 +4,7 @@
     python3 scripts/sth-project.py list
     python3 scripts/sth-project.py show fpsl
     python3 scripts/sth-project.py create fpsl-2 --name "FPSL run 2"
-    python3 scripts/sth-project.py seed fpsl-2 --scenario fpsl-planner
+    python3 scripts/sth-project.py seed fpsl-2 --scenario fpsl
     python3 scripts/sth-project.py clean fpsl-2            # shows what it would delete
     python3 scripts/sth-project.py clean fpsl-2 --yes      # deletes it
 
@@ -388,7 +388,7 @@ def main() -> None:
     s.add_argument("--group", default="dataspace-simulator", help="slug of the owning STH group")
     s = sub.add_parser("seed", help="put a scenario's STH seed in a project")
     s.add_argument("project", help="project slug")
-    s.add_argument("--scenario", required=True, help="scenario id, e.g. fpsl-planner")
+    s.add_argument("--scenario", required=True, help="scenario id, e.g. fpsl")
     s = sub.add_parser("clean", help="delete every specification and issue in a project")
     s.add_argument("project", help="project slug")
     s.add_argument("--yes", action="store_true", help="really delete; without it, only list")

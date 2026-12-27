@@ -132,18 +132,20 @@ than the volume. The current samples (a handful per haulier) produce no matches 
 
 ## A scenario driven by the planner
 
-The current scenario gives each haulier an agent that maps its own format. In the real project,
-the work runs the other way: the **party that needs the data** (the shared planner) receives orders,
-finds out what does not translate, and goes back to the hauliers. A planner-driven scenario
-demonstrates that loop.
+In `fpsl`, the planner and each haulier have an agent: the planner maps the hauliers' formats to
+its model with their help, until each mapping is sufficient. In the real project the work goes
+further: the **party that needs the data** (the shared planner) receives orders, finds out what
+does not translate, and goes back to the hauliers. A scenario that tests the mappings on the
+orders demonstrates that loop (#62).
 
 ### Actors
 
 - **Planner agent** (participant *Shared Container Planner*). It owns the universal order model and the
   code lists in Semantic Treehouse. It uses an assessment app (matching) that needs orders to
   calculate potential savings.
-- **Haulier participants.** Each publishes its order data product in its own format. Each has a domain
-  expert (a person, through `ask_domain_expert`) and later possibly an agent.
+- **Haulier participants.** Each publishes its order data product in its own format and has an
+  agent. The agent is its own domain expert: what its data does not tell, it estimates and says
+  so. (`ask_domain_expert`, #33, would let a person answer instead.)
 - **Semantic Treehouse.** It holds the universal model and its description, the code lists (container
   types, shipping lines, locations), per haulier a message model, a mapping to the universal model and
   a transformer config, and issues for open questions.

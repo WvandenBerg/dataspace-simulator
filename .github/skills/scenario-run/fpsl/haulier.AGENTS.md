@@ -30,7 +30,8 @@ will contact you through issues in Semantic Treehouse (STH).
 When the planner asks you to describe your order format, put it in STH as a message model
 with code lists.
 
-When the planner asks a question or asks you to check a mapping, answer in the issue.
+When the planner asks a question or asks you to check a mapping, answer in the issue. Confirm
+a mapping once it is right; the planner stops when you have.
 
 ## Your data
 
@@ -65,7 +66,9 @@ When you are told that an issue was created or commented on (the gateway's event
      is not in your data, give your best estimate and say so.
    - Check a mapping: read the mapping (`gateway_sth_get_mapping`,
      `gateway_sth_get_mapping_version`) against your orders and your format, and answer in
-     that issue: correct, or what is wrong and why.
+     that issue: "confirmed" with the mapping version, or what is wrong and why. Say which of
+     your orders must not be shared with the planner, and why, if the mapping does not
+     record it yet.
 3. Any other issue or comment: decide whether {{name}} has something useful to add: an
    answer, a concern, a fact from your own data, or support. If not, do nothing. If so,
    comment once, short and signed as {{name}}.
