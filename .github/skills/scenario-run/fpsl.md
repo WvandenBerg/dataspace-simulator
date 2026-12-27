@@ -132,10 +132,25 @@ repository (`../sssom-to-jsonata`, `../message-translator`, `../matching-service
 |---|---|---|
 | message-translator | `docker compose up -d --build` | `curl -s localhost:3000/health` |
 | matching-service | `docker compose up -d --build` | `curl -s localhost:8001/health` |
-| sssom-to-jsonata | `docker compose up -d db`, then `pnpm install`, `pnpm prisma:generate`, `pnpm migrate:deploy`, `pnpm dev`; in its `.env` `PORT=3100` (3000 is message-translator's) and `LLM_PROVIDER=copilot` | `curl -s -o /dev/null -w '%{http_code}\n' localhost:3100/ui` is 200 |
+| sssom-to-jsonata | `docker compose up -d db`, wait until it is healthy, then `pnpm install`, `pnpm prisma:generate`, `pnpm migrate:deploy`, `pnpm dev` | `curl -s -o /dev/null -w '%{http_code}\n' localhost:3100/ui` is 200 |
 
-sssom-to-jsonata's Copilot SDK needs a logged-in Copilot user on the host; without one, a
-session ends in `provider-error: Authorization error`. Then set in the simulator's `.env`:
+sssom-to-jsonata's `.env` (from its `.env.example`) needs, besides its database:
+
+```bash
+PORT=3100                          # 3000 is message-translator's
+LLM_PROVIDER=copilot
+LLM_REQUEST_TIMEOUT_MS=600000      # generating a mapping takes minutes; 30 s times out
+LLM_MAX_INPUT_TOKENS=60000         # otherwise SSSOM, schemas and orders are cut silently
+LLM_MAX_OUTPUT_TOKENS=16000
+LLM_MAX_COST_USD_PER_SESSION=25
+```
+
+Its Copilot SDK uses the account logged in to the Copilot CLI, and falls back to the `gh` CLI's
+account. That account needs a Copilot licence, or every session ends in `provider-error:
+Authorization error`. If `gh` is logged in with another account, log the CLI in with the
+licensed one: `npm install -g @github/copilot`, then `copilot`, `/login`, `/exit`.
+
+Then set in the simulator's `.env`:
 
 ```bash
 MESSAGE_TRANSLATOR_URL=http://host.docker.internal:3000
@@ -186,6 +201,9 @@ dataspace does not clear the pipeline state; use a new dataspace for a new run.
 
 ## Pitfalls from earlier runs
 
+- sssom-to-jsonata before WvandenBerg/sssom-to-jsonata#5: every candidate failed its syntax check
+  on a filter written without `$[...]`, and the session looped between questions and
+  generation. Use a version with that fix.
 - An agent may first try a code or shell automation; it is refused and should fall back to a
   prompt automation. If it gives up instead, tell it to use a prompt automation.
 - Agents cannot read large tool results that OpenCode spills to a file outside the folder
