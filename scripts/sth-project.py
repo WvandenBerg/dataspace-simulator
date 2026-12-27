@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Prepare a Semantic Treehouse project for a scenario run: create it, seed it, show it, clean it.
+"""Prepare a Semantic Treehouse project for a scenario run: create, seed, show, export, clean it.
 
     python3 scripts/sth-project.py list
     python3 scripts/sth-project.py show fpsl
     python3 scripts/sth-project.py create fpsl-2 --name "FPSL run 2"
     python3 scripts/sth-project.py seed fpsl-2 --scenario fpsl
+    python3 scripts/sth-project.py export fpsl-2 .local/runs/<run>/sth
     python3 scripts/sth-project.py clean fpsl-2            # shows what it would delete
     python3 scripts/sth-project.py clean fpsl-2 --yes      # deletes it
 
@@ -16,6 +17,13 @@
   prefix (container-types becomes fpsl-2-container-types). A specification that is already in
   the project is left alone if it is complete, so seeding twice is safe. One left incomplete by
   a seed that stopped halfway stops the seed, with the advice to clean and seed again.
+- export: writes the project's content to a folder: README.md (an index of specifications,
+  versions and issues), issues.md (every issue thread, readable), issues/<number>.json, and per
+  specification specifications/<slug>/specification.json and per version <version>/ with the
+  version as STH returns it,
+  plus the element tree and JSON schema of a message model, the entries and SKOS of a code
+  list, or the mappings and SSSOM of a mapping. A snapshot: run it before cleaning. Running it
+  again replaces the earlier export. Element discussion posts are not included.
 - clean: deletes every specification (mappings first) and every issue in the project, and
   keeps the project and its members. Seed again afterwards to get back to the starting state.
   Without --yes it only lists what it would delete.
@@ -26,11 +34,14 @@ Only the standard library.
 import argparse
 import http.cookiejar
 import json
+import re
+import shutil
 import string
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -85,6 +96,27 @@ class Sth:
 
     def get(self, path: str) -> dict:
         return self.call("GET", path)
+
+    def text(self, path: str) -> str:
+        """A response that is not JSON, such as RDF, whole."""
+        req = urllib.request.Request(self.url + path, method="GET")
+        try:
+            with self.opener.open(req, timeout=120) as res:
+                return res.read().decode()
+        except urllib.error.HTTPError as err:
+            raise SthError(f"GET {path}: HTTP {err.code}") from err
+        except OSError as err:
+            raise SthError(f"GET {path}: {err}") from err
+
+    def pages(self, path: str) -> list[dict]:
+        found, page = [], 0
+        sep = "&" if "?" in path else "?"
+        while True:
+            data = self.get(f"{path}{sep}page={page}")
+            found += data["data"]
+            if not data["data"] or (page + 1) * data["pageSize"] >= data["numResults"]:
+                return found
+            page += 1
 
     def logout(self) -> None:
         self.request("POST", "/api/security/logout")
@@ -296,6 +328,142 @@ def find_element(elements: list[dict], path: str) -> dict:
     sys.exit(f"No element {path} in the imported message model")
 
 
+def cmd_export(sth: Sth, args) -> None:
+    project = sth.project(args.project)
+    out = Path(args.folder)
+    for sub in ("specifications", "issues"):
+        shutil.rmtree(out / sub, ignore_errors=True)
+    out.mkdir(parents=True, exist_ok=True)
+    problems: list[str] = []
+
+    spec_rows = []
+    for listed in sorted(sth.specifications(project["id"]), key=lambda s: (s["type"], s["slug"])):
+        # Only the full specification says who created it.
+        spec = sth.get(f"/api/specification/{urllib.parse.quote(listed['slug'])}")["data"]
+        write_json(out / "specifications" / spec["slug"] / "specification.json", spec)
+        versions = spec.get("specVersions") or []
+        for version in versions:
+            folder = out / "specifications" / spec["slug"] / safe(version.get("version") or "")
+            problems += export_version(sth, spec["type"], version["id"], folder)
+        artefact = spec.get("artefact") or {}
+        spec_rows.append(
+            f"| {spec['type']} | [{spec['slug']}](specifications/{spec['slug']}/) | "
+            f"{cell(spec.get('name'))} | {', '.join(v.get('version') or '?' for v in versions)} | "
+            f"{cell(who(artefact.get('createdBy')))} | {when(artefact.get('createdAt'))} |"
+        )
+
+    issues = []
+    for summary in sth.issues(project["id"]):
+        issue = sth.get(f"/api/issue/{urllib.parse.quote(summary['id'])}/show")["data"]
+        issues.append(issue)
+        write_json(out / "issues" / f"{issue['humanId']}.json", issue)
+    issues.sort(key=lambda i: i["humanId"])
+    (out / "issues.md").write_text(issue_threads(project, issues))
+
+    lines = [
+        f"# STH project {project['slug']} ({project['name']})\n",
+        f"Exported {datetime.now().strftime('%Y-%m-%d %H:%M')} from {sth.url}: "
+        f"{len(spec_rows)} specifications, {len(issues)} issues. "
+        "The threads, readable: [issues.md](issues.md).\n",
+        "## Specifications\n",
+        "| Type | Slug | Name | Versions | Created by | Created |",
+        "|---|---|---|---|---|---|",
+        *spec_rows,
+        "\n## Issues\n",
+        "| # | Title | Opened by | Comments | State | Opened |",
+        "|---|---|---|---|---|---|",
+        *(
+            f"| [{i['humanId']}](issues/{i['humanId']}.json) | {cell(i['title'])} | "
+            f"{cell(who(i.get('submitter')))} | {len(i.get('commentPosts') or [])} | "
+            f"{'open' if i['open'] else 'closed'} | {when(i.get('createdAt'))} |"
+            for i in issues
+        ),
+    ]
+    if problems:
+        lines += ["\n## Not exported\n", *(f"- {p}" for p in problems)]
+    (out / "README.md").write_text("\n".join(lines) + "\n")
+    print(f"Exported {len(spec_rows)} specifications and {len(issues)} issues to {out}")
+    for problem in problems:
+        print(f"  not exported: {problem}")
+
+
+def export_version(sth: Sth, kind: str, version_id: str, folder: Path) -> list[str]:
+    """Writes one specification version; returns what could not be exported."""
+    vid = urllib.parse.quote(version_id)
+    files = {
+        "messageModel": {
+            "version.json": f"/api/specification/-/version/{vid}/show",
+            "tree.json": f"/api/element/{vid}/tree",
+            "schema.json": f"/api/wizard/export/{vid}/json/schema?format=json&style=doll",
+        },
+        "codelist": {
+            "version.json": f"/api/codelist/-/version/{vid}/show",
+            "entries.json": None,
+            "skos.ttl": f"/api/codelist/-/version/{vid}/export/skos?format=turtle",
+        },
+        "mapping": {
+            "version.json": f"/api/mapping/-/version/{vid}/show",
+            "sssom.ttl": f"/api/mapping/-/version/{vid}/export/sssom?format=turtle",
+        },
+    }.get(kind, {"version.json": f"/api/specification/-/version/{vid}/show"})
+    problems = []
+    for name, path in files.items():
+        try:
+            if name == "entries.json":
+                write_json(folder / name, sth.pages(f"/api/codelist/{vid}/entry"))
+            elif name.endswith(".ttl"):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / name).write_text(sth.text(path))
+            else:
+                write_json(folder / name, sth.get(path))
+        except SthError as err:
+            problems.append(f"{folder.relative_to(folder.parents[2])}/{name}: {err}")
+    return problems
+
+
+def issue_threads(project: dict, issues: list[dict]) -> str:
+    parts = [f"# Issues in STH project {project['slug']}\n"]
+    for issue in issues:
+        state = "open" if issue["open"] else "closed"
+        parts.append(
+            f"\n---\n\n## #{issue['humanId']} {issue['title']} ({state})\n\n"
+            f"Opened by {who(issue.get('submitter'))}, {when(issue.get('createdAt'))}.\n\n"
+            f"{(issue.get('request') or '').strip()}\n"
+        )
+        if (issue.get("solution") or "").strip():
+            parts.append(f"\n**Solution:** {issue['solution'].strip()}\n")
+        for post in sorted(issue.get("commentPosts") or [], key=lambda p: p.get("createdAt") or ""):
+            parts.append(
+                f"\n### {who(post.get('submitter'))}, {when(post.get('createdAt'))}\n\n"
+                f"{(post.get('post') or '').strip()}\n"
+            )
+    return "".join(parts)
+
+
+def who(account: dict | None) -> str:
+    if not account:
+        return "?"
+    name, aid = account.get("displayName"), account.get("id")
+    return f"{name} ({aid})" if name and aid and name != aid else str(name or aid)
+
+
+def when(stamp: str | None) -> str:
+    return (stamp or "")[:16].replace("T", " ")
+
+
+def cell(text: str | None) -> str:
+    return (text or "").replace("|", "\\|").replace("\n", " ")
+
+
+def safe(name: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", name) or "_"
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
 def cmd_clean(sth: Sth, args) -> None:
     project = sth.project(args.project)
     specs = sth.specifications(project["id"])
@@ -389,6 +557,9 @@ def main() -> None:
     s = sub.add_parser("seed", help="put a scenario's STH seed in a project")
     s.add_argument("project", help="project slug")
     s.add_argument("--scenario", required=True, help="scenario id, e.g. fpsl")
+    s = sub.add_parser("export", help="write a project's specifications and issues to a folder")
+    s.add_argument("project", help="project slug")
+    s.add_argument("folder", help="folder to write to, e.g. .local/runs/<run>/sth")
     s = sub.add_parser("clean", help="delete every specification and issue in a project")
     s.add_argument("project", help="project slug")
     s.add_argument("--yes", action="store_true", help="really delete; without it, only list")
@@ -401,6 +572,7 @@ def main() -> None:
             "show": cmd_show,
             "create": cmd_create,
             "seed": cmd_seed,
+            "export": cmd_export,
             "clean": cmd_clean,
         }[args.command](sth, args)
     except SthError as err:
