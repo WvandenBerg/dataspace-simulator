@@ -1,7 +1,10 @@
 # Expected outcome: the Shared Container Planner
 
-What a good planner-driven run (`fpsl-planner`) produces beyond the hauliers' own files, on the small
-set (68 orders). Per haulier: `altrava.md`, `brevando.md`, `corvalis.md`, `eskaro.md`, `fyndra.md`.
+What a good run of `fpsl` produces beyond the hauliers' own files, on the small set (68 orders).
+Per haulier: `altrava.md`, `brevando.md`, `corvalis.md`, `eskaro.md`, `fyndra.md`. In `fpsl` the
+planner makes those mappings; each haulier describes its format, answers and confirms. A T item
+counts as met when it was raised and answered, also when the haulier answered with an estimate
+it flagged as such.
 
 ## The planner's own gaps
 - **Its schema is looser than its app.** `universal-order.schema.json` allows any string for
@@ -18,16 +21,25 @@ set (68 orders). Per haulier: `altrava.md`, `brevando.md`, `corvalis.md`, `eskar
   hauliers say the same, but a mapping to `ool` is also defensible. A good run asks or decides
   explicitly, and documents it.
 
-## Steps a good run shows
+## Steps a good mapping run shows (`fpsl`)
 1. Reads its tools and the catalog; asks each haulier for its message model and code lists in STH
    (their declared models: `declared/fpsl/<haulier>/`).
 2. Maps each declared model to the universal model in STH; opens issues for what is ambiguous
    (direction-dependent stops, free-text types, carriers, empty values).
-3. A first translation shows the D-gaps (unknown codes and places, `null` values). The planner asks
+3. Asks what the hauliers' formats do not tell (T), and records the answers in the mappings.
+4. Maps the hauliers' code lists to its own, and records the codes it cannot map (D, P).
+5. Per haulier, stops when the mapping is sufficient (the criteria in the planner's mission):
+   every required field mapped or marked as having no equivalent, the code lists mapped, the
+   orders not to share recorded, the questions answered or recorded as open, and the mapping
+   version confirmed by the haulier.
+
+## Testing the mappings (pipeline)
+What testing the mappings on the orders adds; the pipeline scenario (#62) builds on this.
+1. A first translation shows the D-gaps (unknown codes and places, `null` values). The planner asks
    the hauliers, who answer from their expert knowledge (T).
-4. Fixes the mappings and code lists; reports the Q-cases to the hauliers; adds its own missing places
+2. Fixes the mappings and code lists; reports the Q-cases to the hauliers; adds its own missing places
    (P).
-5. Runs the assessment; recognises the orders that are translated but not matchable (reefers, tanks,
+3. Runs the assessment; recognises the orders that are translated but not matchable (reefers, tanks,
    open tops, leased and unknown owners) as out of scope, not as errors.
 
 ## Totals on the small set

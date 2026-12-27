@@ -8,9 +8,9 @@ for the phases; this file fills in what is FPSL's.
 
 ## Scenario and dataspace
 
-`fpsl` and `fpsl-planner` have the same participants, data products and STH seed. They differ
-only in the mission under `agents` in the scenario file, which this run does not use: the
-`AGENTS.md` templates here give each agent its role. Use `fpsl-planner` for a new dataspace.
+Use the scenario `fpsl` for a new dataspace. It gives all six participants an agent; the
+missions under `agents` in the scenario file state each agent's goal, and the `AGENTS.md`
+templates here its working rules. Change them together.
 
 | Participant | Id | Data (`data/` in its folder) | Template |
 |---|---|---|---|
@@ -39,7 +39,7 @@ as that haulier's expert, from its expert file.
 
 ## STH seed
 
-`sth-project.py seed <project> --scenario fpsl-planner` creates, from
+`sth-project.py seed <project> --scenario fpsl` creates, from
 `backend/scenarios/sth-seed/fpsl/seed.json`:
 
 - code lists `<project>-container-types` (27), `<project>-carriers` (30) and
@@ -64,7 +64,7 @@ python3 scripts/gateway-participant.py --participant <ds>::altrava --sth --sth-m
 You run:
 
 ```bash
-python3 scripts/agent-run.py setup <run> --dataspace <ds> --scenario fpsl-planner --project <project> \
+python3 scripts/agent-run.py setup <run> --dataspace <ds> --scenario fpsl --project <project> \
   container-planner=.github/skills/scenario-run/fpsl/planner.AGENTS.md \
   altrava=.github/skills/scenario-run/fpsl/haulier.AGENTS.md \
   corvalis=.github/skills/scenario-run/fpsl/haulier.AGENTS.md
@@ -93,9 +93,13 @@ A haulier then finds no issue for it yet and stops; that is right. The planner o
    opens "<haulier>: order format described". The others decide they have nothing to add.
 3. The planner is woken by that issue, maps the format to `<project>-universal-order`, saves
    the mapping, and opens "<haulier>: please check the mapping".
-4. The haulier reviews the mapping against its data and comments: correct, or what is wrong.
+4. The haulier reviews the mapping against its data and comments: confirmed, or what is
+   wrong.
 5. The planner is woken by the comment and fixes the mapping in a new version, or asks
    further in "<haulier>: question about your order format".
+6. Once a haulier has confirmed a mapping version and nothing else is open, the planner
+   says in that issue that the mapping is sufficient and asks that haulier nothing more. The
+   run is over when it has said so for every haulier with an agent.
 
 What a good run finds per haulier, such as code-list gaps, time zones and orders out of
 scope, is in `backend/scenarios/expected/fpsl/`. Compare at the end, with the export.

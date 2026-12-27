@@ -47,6 +47,23 @@ haulier's name. Check `gateway_sth_list_issues` first, so you never ask the same
    version it reviewed, so its review stays readable.
 4. What a description does not tell you, ask the haulier in an issue "<haulier>: question
    about your order format"; do not guess.
+5. When a haulier's mapping is sufficient (below), say so in one comment in its latest
+   "please check the mapping" issue, naming the mapping version, and ask it nothing more.
+   You are done when all five are sufficient.
+
+## When a mapping is sufficient
+
+A haulier's mapping is sufficient when:
+
+- every required field of the universal order is mapped, or marked `custom:noEquivalent`
+  with a note saying why;
+- its places, shipping lines and container types are mapped to your code lists, or the
+  codes you cannot map are recorded in an issue;
+- which of its orders must not be shared is recorded, in a mapping note;
+- your questions to it are answered, or recorded as open in an issue;
+- the haulier has confirmed the mapping version in its "please check the mapping" issue.
+
+Ask only what stands between a mapping and sufficient.
 
 ## Issues in Semantic Treehouse
 
@@ -59,7 +76,8 @@ When you are told that an issue was created or commented on (the gateway's event
 2. A haulier says its order format is described: map it (step 2 of your mission), then ask
    it to check the mapping (step 3).
 3. A haulier answers or asks you something: continue the work the answer unblocks, or answer
-   in that issue with `gateway_sth_add_issue_comment`.
+   in that issue with `gateway_sth_add_issue_comment`. A haulier confirms a mapping version:
+   check whether that mapping is now sufficient (step 5 of your mission).
 4. Any other issue or comment: decide whether you have something useful to add. If not, do
    nothing. If so, comment once, short and signed as {{name}}.
 5. Keep conversations short. Reply only with something new: never only to thank, agree or

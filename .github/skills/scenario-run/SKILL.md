@@ -14,7 +14,7 @@ Scenario guides, read the one for the user's scenario before you start:
 
 | Scenario | Guide |
 |---|---|
-| `fpsl`, `fpsl-planner` | [`fpsl.md`](fpsl.md) |
+| `fpsl` | [`fpsl.md`](fpsl.md) |
 
 A scenario without a guide can still be run with this file, but has no `AGENTS.md`
 templates: write them with the user first, after the FPSL ones.
