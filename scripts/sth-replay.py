@@ -592,6 +592,10 @@ CRAWL_ROUTES = re.compile(
 SKIP_WORDS = ("/edit", "/new", "wizard", "/import")
 NOT_RECORDED = ("/api/security/dev_login", "/api/security/logout")
 # A .invalid address is fake by definition (the agents' and the viewer's).
+# Addresses of a local STH, plain and as STH's JSON writes them (escaped slashes).
+LOCAL_ORIGIN = re.compile(
+    r"https?:(?://|\\/\\/)(?:localhost|127\.0\.0\.1|host\.docker\.internal)(?::\d+)?"
+)
 EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]*\.invalid\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
@@ -771,10 +775,14 @@ def cmd_record(args) -> None:
 
     removed = json.loads((out / "reconstruct-report.json").read_text())["removedProjects"]
     forbidden = [*removed, *args.forbid]
+    # The addresses the server replaces by its own: the STH the responses come from, and the
+    # one the run used, which the agents copied into their texts.
+    origins = [STH_URL, *milestones.get("sthOrigins", [])]
+    (out / "origins.json").write_text(json.dumps(origins) + "\n")
     responses, index_dir = out / "responses", out / "index"
     responses.mkdir(exist_ok=True)
     index_dir.mkdir(exist_ok=True)
-    problems = []
+    problems, unknown = [], set()
     for milestone in milestones["milestones"]:
         load_state(states / f"{milestone['id']}.sql.gz")
         viewer_session.cache_clear()  # STH keeps its sessions in the database just replaced
@@ -792,6 +800,8 @@ def cmd_record(args) -> None:
             statuses[status] += 1
             found = leaks(raw, headers.get("Content-Type", ""), forbidden)
             problems += [f"{milestone['id']} {request['url']}: {leak}" for leak in found]
+            text = raw.decode(errors="replace")
+            unknown |= {o.replace("\\/", "/") for o in LOCAL_ORIGIN.findall(text)}
         (index_dir / f"{milestone['id']}.json").write_text(
             json.dumps(index, indent=1, sort_keys=True) + "\n"
         )
@@ -803,6 +813,9 @@ def cmd_record(args) -> None:
     files = list(responses.iterdir())
     size = sum(f.stat().st_size for f in files)
     print(f"{len(requests)} requests, {len(files)} distinct bodies, {size / 1e6:.1f} MB")
+    unknown -= set(origins)
+    if unknown:
+        print(f"Links to {sorted(unknown)} stay as they are; add them to sthOrigins")
     if problems:
         sys.exit("Possible leaks, check before deploying:\n  " + "\n  ".join(sorted(set(problems))))
 

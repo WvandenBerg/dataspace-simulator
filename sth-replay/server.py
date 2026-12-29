@@ -4,7 +4,8 @@
     python3 sth-replay/server.py --bundle .local/runs/<run>/sth-replay --static <frontend>
 
 Serves the STH frontend build in --static, and for /api and /id the responses recorded for
-the milestone in the `sth-replay-state` cookie (the last milestone when there is none). Any
+the milestone in the `sth-replay-state` cookie (the last milestone when there is none), with
+the STH addresses in the bundle's origins.json replaced by the replay's own address. Any
 page URL with `?state=<milestone>` sets that cookie, so a link can open a given milestone.
 Adds a timeline bar to the frontend to move between milestones. Writes get 403 and requests
 that were not recorded 404. Keeps no state: the milestone is in the visitor's cookie.
@@ -32,6 +33,8 @@ COMPRESSIBLE = (
     "application/ld+json",
     "image/svg",
 )
+# Responses that can hold STH's address as text; spreadsheets are zipped.
+TEXTUAL = ("text/", "application/json", "application/ld+json", "application/rdf", "application/n-")
 
 
 def request_key(method: str, url: str, body: bytes | str | None = None) -> str:
@@ -54,6 +57,8 @@ class Replay:
         self.milestones = json.loads((bundle / "milestones.json").read_text())
         self.ids = [m["id"] for m in self.milestones["milestones"]]
         self.index = {i: json.loads((bundle / "index" / f"{i}.json").read_text()) for i in self.ids}
+        origins = bundle / "origins.json"
+        self.origins = json.loads(origins.read_text()) if origins.exists() else []
         page = (static / "index.html").read_text()
         tag = '<script src="/_replay/timeline.js" defer></script>'
         self.index_html = page.replace("</head>", f"{tag}</head>", 1).encode()
@@ -74,6 +79,15 @@ class Replay:
             found["headers"],
             (self.bundle / "responses" / found["body"]).read_bytes(),
         )
+
+    def rebase(self, content: bytes, origin: str) -> bytes:
+        """Points links to the STH the responses came from at the replay instead. STH's JSON
+        escapes slashes, so both forms are replaced."""
+        for old in self.origins:
+            content = content.replace(old.encode(), origin.encode())
+            escaped = old.replace("/", "\\/")
+            content = content.replace(escaped.encode(), origin.replace("/", "\\/").encode())
+        return content
 
     def static_file(self, path: str) -> Path | None:
         target = (self.static / path.lstrip("/")).resolve()
@@ -120,6 +134,12 @@ class Handler(BaseHTTPRequestHandler):
             )
             if found:
                 status, headers, content = found
+                origin = self.origin()
+                if headers.get("Content-Type", "").startswith(TEXTUAL):
+                    content = r.rebase(content, origin)
+                if "Location" in headers:
+                    location = r.rebase(headers["Location"].encode(), origin).decode()
+                    headers = {**headers, "Location": location}
                 return self.send(
                     status, content, {**headers, "Cache-Control": "no-store", "Vary": "Cookie"}
                 )
@@ -166,6 +186,11 @@ class Handler(BaseHTTPRequestHandler):
             {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache"},
             cache_key="index.html",
         )
+
+    def origin(self) -> str:
+        """The replay's address as the visitor sees it (Cloud Run ends TLS in front of it)."""
+        scheme = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
+        return f"{scheme}://{self.headers.get('Host', 'localhost')}"
 
     def send_json(self, status: int, message: str):
         content = json.dumps({"error": message, "message": message, "errors": [message]}).encode()

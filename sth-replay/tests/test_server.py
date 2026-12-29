@@ -39,12 +39,22 @@ def base(tmp_path):
         {"id": "late", "at": "2026-12-27T14:00:00Z"},
     ]
     (bundle / "milestones.json").write_text(json.dumps({"run": "r", "milestones": milestones}))
+    (bundle / "origins.json").write_text(json.dumps(["http://localhost:4200"]))
+    content = b'{"post": "see http:\\/\\/localhost:4200\\/id\\/specification\\/x"}'
+    (bundle / "responses" / "link").write_bytes(content)
     for state in ("early", "late"):
         content = json.dumps({"state": state}).encode()
         digest = hashlib.sha256(content).hexdigest()
         (bundle / "responses" / digest).write_bytes(content)
         entry = {"status": 200, "headers": {"Content-Type": "application/json"}, "body": digest}
-        index = {server.request_key("GET", "/api/project?b=2&a=1"): entry}
+        index = {
+            server.request_key("GET", "/api/project?b=2&a=1"): entry,
+            server.request_key("GET", "/api/issue/1/show"): {
+                "status": 200,
+                "headers": {"Content-Type": "application/json"},
+                "body": "link",
+            },
+        }
         (bundle / "index" / f"{state}.json").write_text(json.dumps(index))
 
     server.Handler.replay = server.Replay(bundle, static)
@@ -98,3 +108,9 @@ def test_frontend_routes_get_the_page_with_the_timeline(base):
         )
     assert get(base + "/main.js")[2] == b"console.log('sth')"
     assert b"<?php" not in get(base + "/index.php")[2]
+
+
+def test_links_to_the_runs_sth_point_at_the_replay(base):
+    _, _, body = get(base + "/api/issue/1/show")
+    host = base.split("://")[1]
+    assert json.loads(body) == {"post": f"see http://{host}/id/specification/x"}

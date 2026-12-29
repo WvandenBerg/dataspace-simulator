@@ -51,13 +51,16 @@ From the repo root. You need Docker, `uv`, and the STH repo (`../semantic-treeho
 3. **Write `.local/runs/<run>/sth-replay/milestones.json`.** Each milestone is the state just
    before `at` (UTC). Choose the moments from the gateway log or the issue threads. A milestone
    may have a `page`, the frontend path the timeline opens for it, such as the issue that moment
-   is about. Without one, the timeline reloads the page the visitor is on.
+   is about. Without one, the timeline reloads the page the visitor is on. `sthOrigins` lists
+   the addresses the run's STH had (its `SERVER_HOST_NAME`): agents copy its links into their
+   texts, and the replay points those at itself.
 
    ```json
    {
        "run": "fpsl-pipeline-2026-12-27",
        "project": "fpsl",
        "sthCommit": "179f4977437a27edb0f867d282bc56275dab58c8",
+       "sthOrigins": ["http://localhost:4200"],
        "timezone": "Europe/Amsterdam",
        "milestones": [
            {"id": "start", "at": "2026-12-27T13:46:47Z", "title": "Start", "page": "/project/fpsl", "description": "The project as seeded."},
@@ -120,6 +123,8 @@ The service keeps no state, so any number of instances can serve it.
 - A link can open a milestone: add `?state=<milestone id>` to any page URL, for example
   `/project/fpsl?state=drafted`.
 - Exports (SSSOM, spreadsheets, SKOS) can be downloaded as they were at each milestone.
+- Links and URIs that pointed at the STH of the run point at the replay. Inside spreadsheet
+  exports they stay as they were.
 
 ## Limitations
 

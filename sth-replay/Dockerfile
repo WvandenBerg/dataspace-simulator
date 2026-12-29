@@ -13,7 +13,7 @@ WORKDIR /srv
 # The frontend the responses were recorded with; the backend's PHP stays behind.
 COPY --from=sth /app/public /srv/frontend
 RUN find /srv/frontend -name '*.php' -delete
-COPY --from=bundle milestones.json /srv/bundle/
+COPY --from=bundle milestones.json origins.json /srv/bundle/
 COPY --from=bundle index /srv/bundle/index
 COPY --from=bundle responses /srv/bundle/responses
 COPY server.py timeline.js /srv/
