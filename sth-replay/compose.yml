@@ -1,0 +1,39 @@
+# The replay stack: a throwaway STH that `scripts/sth-replay.py` reconstructs states in.
+# Separate from the STH a run used, which it only reads. See sth-replay/README.md.
+#
+#   STH_REPLAY_IMAGE=sth-replay-sth:<commit> docker compose -f sth-replay/compose.yml up -d
+name: sth-replay
+
+services:
+    replay-db:
+        image: mariadb:11.4
+        environment:
+            MARIADB_ROOT_PASSWORD: replay
+            MARIADB_DATABASE: app
+            MARIADB_USER: sth
+            MARIADB_PASSWORD: replay
+        # The dumps come from a local STH with lowercase table names; STH's queries need this.
+        command: ['--lower-case-table-names=1', '--max-allowed-packet=256M']
+        healthcheck:
+            test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+            interval: 2s
+            retries: 30
+
+    replay-sth:
+        image: ${STH_REPLAY_IMAGE:?set STH_REPLAY_IMAGE, see sth-replay/README.md}
+        environment:
+            APP_ENV: dev
+            APP_DBHOST: replay-db
+            APP_DBNAME: app
+            APP_DBUSER: sth
+            APP_DBPASS: replay
+            APP_DBVERSION: '11.4.10-MariaDB'
+            SERVER_NAME: ':80'
+            SERVER_HOST_NAME: 'http://localhost:8099'
+        volumes:
+            - ./replay-sth.yaml:/app/config/packages/zz_replay.yaml:ro
+        ports:
+            - '127.0.0.1:8099:80'
+        depends_on:
+            replay-db:
+                condition: service_healthy
