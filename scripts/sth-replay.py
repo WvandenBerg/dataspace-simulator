@@ -2,11 +2,12 @@
 """Make a read-only replay of the Semantic Treehouse (STH) project of a scenario run.
 
     python3 scripts/sth-replay.py reconstruct .local/runs/fpsl-pipeline-2026-12-27
+    uv run --with playwright scripts/sth-replay.py record .local/runs/fpsl-pipeline-2026-12-27
 
 Works on a run folder exported by agent-run.py and writes only to <run>/sth-replay/. That
 folder must hold a milestones.json: the moments of the run the replay can show (see
-sth-replay/README.md). It needs the replay stack (sth-replay/compose.yml) running
-an STH image built from the run's STH commit, and checks it.
+sth-replay/README.md). Both commands need the replay stack (sth-replay/compose.yml) running
+an STH image built from the run's STH commit; they check it.
 
 - reconstruct: copies the run's final STH database from the STH the run used (only read, with
   mariadb-dump) into the replay stack, removes every other project and the OAuth tokens, adds
@@ -16,13 +17,22 @@ an STH image built from the run's STH commit, and checks it.
   project apart from the seed, and walks back from the last milestone to the first: it
   deletes what was created after each milestone and dumps states/<milestone>.sql.gz. Prints
   the counts per milestone.
+- record: loads the final state and, as replay-viewer, opens every page of the project in the
+  replay STH with Playwright: each specification, version, element, code list entry, mapping
+  and issue. It keeps every API request the frontend makes, plus the exports
+  (requests.json). It then loads each milestone's state, fetches those requests and stores
+  the responses: the bodies once in responses/<sha256>, and per milestone
+  index/<milestone>.json. Fails if a response holds an e-mail address or the name of a
+  removed project. sth-replay/server.py serves the result.
 
-Needs docker.
+Needs docker. record needs Playwright for Python (hence `uv run --with playwright`).
 """
 
 import argparse
 import functools
 import gzip
+import hashlib
+import http.cookiejar
 import importlib.util
 import json
 import re
@@ -31,6 +41,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -242,6 +253,10 @@ def load(name: str, path: Path):
     return module
 
 
+# The server finds a response again by the same key as it was recorded under.
+request_key = load("sth_replay_server", REPO / "sth-replay" / "server.py").request_key
+
+
 @functools.cache
 def sth_project():
     """scripts/sth-project.py, for its STH client and seed manifests."""
@@ -263,7 +278,7 @@ def project_id(slug: str) -> str:
 
 
 def remove_other_projects(sth, sth_error, keep: str) -> list[str]:
-    """Returns the slugs and names of the removed projects."""
+    """Returns the slugs and names of the removed projects, which record checks for."""
     keep_id = project_id(keep)
     removed = [
         t
@@ -284,7 +299,7 @@ def remove_other_projects(sth, sth_error, keep: str) -> list[str]:
             break
         pending = failed
     # What STH cannot delete goes by force. Rows left pointing at it belong to other projects,
-    # which no page of the kept project reaches.
+    # which no page of the kept project reaches, and the leak check in record catches the rest.
     leftover = [
         s[0] for s in sql(f"SELECT id FROM specification WHERE projectId <> {quote(keep_id)}")
     ]
@@ -562,6 +577,234 @@ def seed_specs(scenario: str) -> list[dict]:
     return manifest["specifications"]
 
 
+# --- record ---------------------------------------------------------------------------------
+
+# Routes worth visiting: views only, nothing that edits. The *canvas-redirect routes open
+# STH's canvas (the tree views) on one version, element, entry or mapping.
+CRAWL_ROUTES = re.compile(
+    r"^/(project(/[^/]+(/discussion-posts)?)?|specifications|specification/[^/]+|issue(/[^/]+)?"
+    r"|(codelist-spec|codelist-version|mapping-spec|message-model|message-model-tree"
+    r"|element-canvas-redirect|spec-version-canvas-redirect|codelist-entry/canvas-redirect"
+    r"|mapping-canvas)/[^/]+)$"
+)
+SKIP_WORDS = ("/edit", "/new", "wizard", "/import")
+NOT_RECORDED = ("/api/security/dev_login", "/api/security/logout")
+# A .invalid address is fake by definition (the agents' and the viewer's).
+EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]*\.invalid\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def crawl_seeds(project: str) -> tuple[list[str], list[str]]:
+    """Every page of the project, and its exports, from the final state: links alone do not
+    reach the items in a tree."""
+    pid = quote(project_id(project))
+    specs = f"(SELECT id FROM specification WHERE projectId = {pid})"
+    versions = f"(SELECT id FROM specversion WHERE versionOfId IN {specs})"
+    roots = f"(SELECT rootNodeId FROM specversion WHERE versionOfId IN {specs})"
+    pages = [f"/project/{project}", "/specifications", "/issue"]
+    pages += [
+        f"/specification/{s}"
+        for (s,) in sql(f"SELECT slug FROM specification WHERE id IN {specs} ORDER BY slug")
+    ]
+    exports = []
+    rows = sql(
+        f"SELECT id, type, COALESCE(rootNodeId, '') FROM specversion WHERE id IN {versions}"
+        " ORDER BY id"
+    )
+    for version, kind, root in rows:
+        pages.append(f"/spec-version-canvas-redirect/{version}")
+        if kind == "codelistVersion":
+            pages.append(f"/codelist-version/{version}")
+            exports += [
+                f"/api/codelist/-/version/{version}/export/spreadsheet",
+                f"/api/codelist/-/version/{version}/export/skos?format=ttl",
+            ]
+        elif kind == "mappingVersion":
+            exports += [
+                f"/api/mapping/-/version/{version}/export/sssom?format=ttl",
+                f"/api/mapping/-/version/{version}/export/spreadsheet",
+            ]
+        elif kind == "messageModelVersion" and root:
+            exports.append(f"/api/element/{root}/export/spreadsheet")
+    elements = f"SELECT id FROM element WHERE partOfId IN {roots} OR id IN {roots} ORDER BY id"
+    pages += [f"/element-canvas-redirect/{i}" for (i,) in sql(elements)]
+    entries = f"SELECT id FROM codelistentry WHERE codelistId IN {versions} ORDER BY id"
+    pages += [f"/codelist-entry/canvas-redirect/{i}" for (i,) in sql(entries)]
+    pages += [
+        f"/mapping-canvas/{i}"
+        for (i,) in sql(f"SELECT id FROM mapping WHERE partOfId IN {versions} ORDER BY id")
+    ]
+    pages += [
+        f"/issue/{i}"
+        for (i,) in sql(f"SELECT id FROM issue WHERE projectId = {pid} ORDER BY humanId")
+    ]
+    return pages, exports
+
+
+def crawl(project: str, max_pages: int) -> list[dict]:
+    from playwright.sync_api import sync_playwright
+
+    requests: dict[str, dict] = {}
+
+    def add(method, url, body=None, body_text=None):
+        if not url.startswith(NOT_RECORDED):
+            requests.setdefault(
+                request_key(method, url, body), {"method": method, "url": url, "body": body_text}
+            )
+
+    def keep(request):
+        if request.url.startswith(STH_URL):
+            url = request.url[len(STH_URL) :]
+            if url.startswith(("/api/", "/id/")):
+                add(request.method, url, request.post_data_buffer, request.post_data)
+
+    queue, exports = crawl_seeds(project)
+    for url in exports:
+        add("GET", url)
+    seen = set()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_context().new_page()
+        page.goto(f"{STH_URL}/api/security/dev_login/{VIEWER}")
+        page.on("request", keep)
+        while queue and len(seen) < max_pages:
+            path = queue.pop(0)
+            if path in seen:
+                continue
+            seen.add(path)
+            print(f"  [{len(seen)}/{len(seen) + len(queue)}] {path}", flush=True)
+            page.goto(STH_URL + path, wait_until="networkidle")
+            for tab in page.locator("[role=tab]").all():
+                try:
+                    tab.click(timeout=2000)
+                    page.wait_for_load_state("networkidle")
+                except Exception:
+                    pass
+            for _ in range(20):
+                next_page = page.locator(".p-paginator-next:not(.p-disabled)").first
+                if not next_page.count():
+                    break
+                next_page.click()
+                page.wait_for_load_state("networkidle")
+            for href in page.eval_on_selector_all(
+                "a[href]", "els => els.map(e => e.getAttribute('href'))"
+            ):
+                link = urllib.parse.urlsplit(urllib.parse.urljoin(STH_URL + path, href))
+                if link.netloc != urllib.parse.urlsplit(STH_URL).netloc:
+                    continue
+                if link.path.startswith(("/api/", "/id/")):
+                    add("GET", link.path + (f"?{link.query}" if link.query else ""))
+                elif CRAWL_ROUTES.match(link.path) and not any(w in link.path for w in SKIP_WORDS):
+                    queue.append(link.path)
+        browser.close()
+    print(f"  {len(seen)} pages, {len(requests)} distinct requests")
+    return sorted(requests.values(), key=lambda r: request_key(r["method"], r["url"], r["body"]))
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+@functools.cache
+def viewer_session():
+    """An opener logged in as the viewer, that does not follow redirects: a permalink answers
+    with one, and the replay answers with the same."""
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), NoRedirect()
+    )
+    try:
+        opener.open(f"{STH_URL}/api/security/dev_login/{VIEWER}")
+    except urllib.error.HTTPError as err:
+        if err.code != 302:
+            raise
+    return opener
+
+
+def fetch(request: dict) -> tuple[int, dict, bytes]:
+    body = request["body"].encode() if request["body"] else None
+    req = urllib.request.Request(STH_URL + request["url"], data=body, method=request["method"])
+    req.add_header("Accept", "application/json, text/plain, */*")
+    if body:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with viewer_session().open(req, timeout=120) as res:
+            status, headers, raw = res.status, res.headers, res.read()
+    except urllib.error.HTTPError as err:
+        status, headers, raw = err.code, err.headers, err.read()
+    kept = {
+        h: headers[h] for h in ("Content-Type", "Content-Disposition", "Location") if headers.get(h)
+    }
+    return status, kept, raw
+
+
+def leaks(body: bytes, content_type: str, forbidden: list[str]) -> list[str]:
+    """E-mail addresses and forbidden words in a text response. Binary ones (spreadsheets are
+    zipped) cannot be read this way, and would match short words by chance."""
+    if not content_type.startswith(
+        ("text/", "application/json", "application/ld+json", "application/rdf")
+    ):
+        return []
+    found = [m.decode() for m in EMAIL.findall(body)]
+    text = body.decode(errors="replace")
+    return found + [f for f in forbidden if re.search(rf"\b{re.escape(f)}\b", text)]
+
+
+def cmd_record(args) -> None:
+    run_folder = Path(args.run).resolve()
+    out = run_folder / "sth-replay"
+    milestones = load_milestones(out)
+    check_stack(milestones["sthCommit"])
+    states = out / "states"
+    if not (states / "final.sql.gz").exists():
+        sys.exit("No states/final.sql.gz; run reconstruct first")
+
+    requests_file = out / "requests.json"
+    if args.skip_crawl and requests_file.exists():
+        requests = json.loads(requests_file.read_text())
+    else:
+        print("Browsing the final state ...")
+        load_state(states / "final.sql.gz")
+        requests = crawl(milestones["project"], args.max_pages)
+        requests_file.write_text(json.dumps(requests, indent=1) + "\n")
+
+    removed = json.loads((out / "reconstruct-report.json").read_text())["removedProjects"]
+    forbidden = [*removed, *args.forbid]
+    responses, index_dir = out / "responses", out / "index"
+    responses.mkdir(exist_ok=True)
+    index_dir.mkdir(exist_ok=True)
+    problems = []
+    for milestone in milestones["milestones"]:
+        load_state(states / f"{milestone['id']}.sql.gz")
+        viewer_session.cache_clear()  # STH keeps its sessions in the database just replaced
+        index, statuses = {}, Counter()
+        for request in requests:
+            status, headers, raw = fetch(request)
+            digest = hashlib.sha256(raw).hexdigest()
+            if not (responses / digest).exists():
+                (responses / digest).write_bytes(raw)
+            index[request_key(request["method"], request["url"], request["body"])] = {
+                "status": status,
+                "headers": headers,
+                "body": digest,
+            }
+            statuses[status] += 1
+            found = leaks(raw, headers.get("Content-Type", ""), forbidden)
+            problems += [f"{milestone['id']} {request['url']}: {leak}" for leak in found]
+        (index_dir / f"{milestone['id']}.json").write_text(
+            json.dumps(index, indent=1, sort_keys=True) + "\n"
+        )
+        print(f"  {milestone['id']}: {dict(sorted(statuses.items()))}")
+
+    used = {e["body"] for i in index_dir.glob("*.json") for e in json.loads(i.read_text()).values()}
+    for stale in [f for f in responses.iterdir() if f.name not in used]:
+        stale.unlink()
+    files = list(responses.iterdir())
+    size = sum(f.stat().st_size for f in files)
+    print(f"{len(requests)} requests, {len(files)} distinct bodies, {size / 1e6:.1f} MB")
+    if problems:
+        sys.exit("Possible leaks, check before deploying:\n  " + "\n  ".join(sorted(set(problems))))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
@@ -571,6 +814,21 @@ def main() -> None:
         "--source-db", default="sth-db2", help="container of the STH database the run used"
     )
     s.set_defaults(func=cmd_reconstruct)
+    s = sub.add_parser("record", help="record the API responses at each milestone")
+    s.add_argument("run", help="the run folder, e.g. .local/runs/<run>")
+    s.add_argument(
+        "--max-pages", type=int, default=2000, help="stop browsing after this many pages"
+    )
+    s.add_argument("--skip-crawl", action="store_true", help="reuse requests.json")
+    s.add_argument(
+        "--forbid",
+        action="append",
+        default=[],
+        metavar="TEXT",
+        help="also fail if a response holds this text (repeatable); "
+        "the removed projects' slugs and names always do",
+    )
+    s.set_defaults(func=cmd_record)
     args = p.parse_args()
     args.func(args)
 
