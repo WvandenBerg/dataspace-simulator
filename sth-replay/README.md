@@ -49,7 +49,9 @@ From the repo root. You need Docker, `uv`, and the STH repo (`../semantic-treeho
    ```
 
 3. **Write `.local/runs/<run>/sth-replay/milestones.json`.** Each milestone is the state just
-   before `at` (UTC). Choose the moments from the gateway log or the issue threads.
+   before `at` (UTC). Choose the moments from the gateway log or the issue threads. A milestone
+   may have a `page`, the frontend path the timeline opens for it, such as the issue that moment
+   is about. Without one, the timeline reloads the page the visitor is on.
 
    ```json
    {
@@ -58,7 +60,7 @@ From the repo root. You need Docker, `uv`, and the STH repo (`../semantic-treeho
        "sthCommit": "179f4977437a27edb0f867d282bc56275dab58c8",
        "timezone": "Europe/Amsterdam",
        "milestones": [
-           {"id": "start", "at": "2026-12-27T13:46:47Z", "title": "Start", "description": "The project as seeded."},
+           {"id": "start", "at": "2026-12-27T13:46:47Z", "title": "Start", "page": "/project/fpsl", "description": "The project as seeded."},
            {"id": "end", "at": "2026-12-27T14:21:57Z", "title": "End of the run", "description": "..."}
        ]
    }
@@ -112,8 +114,9 @@ The service keeps no state, so any number of instances can serve it.
 
 ## Using the replay
 
-- The bar at the bottom shows the milestones. Choose one, or step with ◀ and ▶, and the page
-  reloads as STH was at that moment. Something created later answers "not found".
+- The bar at the bottom shows the milestones. Choose one, or step with ◀ and ▶, and STH shows
+  that milestone's page as it was at that moment (or, for a milestone without a page, the page
+  you are on). Something created later answers "not found".
 - A link can open a milestone: add `?state=<milestone id>` to any page URL, for example
   `/project/fpsl?state=drafted`.
 - Exports (SSSOM, spreadsheets, SKOS) can be downloaded as they were at each milestone.

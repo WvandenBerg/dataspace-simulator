@@ -1,6 +1,6 @@
 // The timeline bar of an STH replay (sth-replay/server.py adds it to the frontend). Shows the
 // milestones of the run; choosing one stores it in a cookie, which the server reads to answer
-// the frontend's API requests, and reloads the page.
+// the frontend's API requests, and opens the milestone's page, or reloads the current one.
 (() => {
     const COOKIE = 'sth-replay-state';
 
@@ -10,9 +10,10 @@
             .find((c) => c.startsWith(COOKIE + '='))
             ?.split('=')[1];
 
-    const choose = (id) => {
-        document.cookie = `${COOKIE}=${id}; Path=/; SameSite=Lax; Max-Age=31536000`;
-        location.reload();
+    const choose = (milestone) => {
+        document.cookie = `${COOKIE}=${milestone.id}; Path=/; SameSite=Lax; Max-Age=31536000`;
+        if (milestone.page) location.assign(milestone.page);
+        else location.reload();
     };
 
     const el = (tag, attrs = {}, ...children) => {
@@ -60,13 +61,13 @@
         const track = el('div', { class: 'track', role: 'group', 'aria-label': 'Milestones' });
         list.forEach((m, i) => {
             const cls = 'milestone' + (i === current ? ' current' : i < current ? ' past' : '');
-            const button = el('button', { class: cls, title: m.title, onclick: () => choose(m.id) }, at(m));
+            const button = el('button', { class: cls, title: m.title, onclick: () => choose(m) }, at(m));
             if (i === current) button.setAttribute('aria-current', 'step');
             track.append(button);
         });
         const step = (d) => el('button', {
             'aria-label': d < 0 ? 'Previous milestone' : 'Next milestone',
-            onclick: () => choose(ids[current + d]),
+            onclick: () => choose(list[current + d]),
         }, d < 0 ? '◀' : '▶');
         const prev = step(-1);
         const next = step(1);

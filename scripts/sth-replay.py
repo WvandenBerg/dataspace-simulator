@@ -157,6 +157,8 @@ def load_milestones(folder: Path) -> dict:
     times = [parse_time(m["at"]) for m in data["milestones"]]
     if times != sorted(times):
         sys.exit("Milestones must be in time order")
+    if any(not m.get("page", "/").startswith("/") for m in data["milestones"]):
+        sys.exit("A milestone's page must be a path in the frontend, such as /issue")
     return data
 
 
