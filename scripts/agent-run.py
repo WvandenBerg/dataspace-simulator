@@ -22,10 +22,12 @@
 - status: the run's automations and sessions.
 - stop: pauses (or, with --delete, deletes) every OpenCode automation in the run's folders.
 - export: saves every OpenCode session of the run's folders, as JSON and as a readable
-  transcript, with the folders' AGENTS.md and opencode.jsonc and the gateway's call log for
-  the run's dataspace, in .local/runs/<run>/. Run it again to refresh.
+  transcript, with the folders' AGENTS.md and opencode.jsonc, the gateway's call log for
+  the run's dataspace, and the run's STH project (sth-project.py export, in sth/), in
+  .local/runs/<run>/. Run it again to refresh.
 
-Needs `opencode` on the PATH and, for export, a running sim-gateway. Only the standard library.
+Needs `opencode` on the PATH and, for export, a running sim-gateway and a local dev STH. Only
+the standard library.
 """
 
 import argparse
@@ -196,6 +198,27 @@ def cmd_export(args) -> None:
     index.append(
         f"\n## Gateway\n\n`gateway-calls.jsonl`: {log.count(chr(10))} calls in this dataspace.\n"
     )
+
+    sth = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "sth-project.py"),
+            "export",
+            run["sthProject"],
+            str(out / "sth"),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if sth.returncode == 0:
+        index.append(
+            f"\n## Semantic Treehouse\n\n[`sth/`](sth/README.md): the specifications and issues "
+            f"in STH project `{run['sthProject']}` at the time of this export.\n"
+        )
+    else:
+        problem = (sth.stderr or sth.stdout).strip()
+        print(f"STH project not exported: {problem}", file=sys.stderr)
+        index.append(f"\n## Semantic Treehouse\n\nNot exported: {problem}\n")
     (out / "README.md").write_text("\n".join(index) + "\n")
     print(out)
 
