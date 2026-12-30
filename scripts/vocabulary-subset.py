@@ -10,11 +10,11 @@ dct:LicenseDocument, ...), which the publishers' own data leaves to inference.
 
 Run it inside the validator image, which has rdflib:
 
-    IMG=europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/shacl-validator:87c963c0
-    DIR=backend/scenarios/catalog-profiles/mobilitydcat-ap-3.0.0
+    S=fuse4ccam
+    IMG=$(docker compose config --images | grep shacl-validator)
     docker run --rm -v "$PWD":/w --entrypoint sh $IMG -c "cd /app && poetry run python \\
-        /w/scripts/vocabulary-subset.py /w/backend/scenarios/fuse4ccam.json /w/$DIR/*shapes.ttl /w/$DIR/*range*.ttl" \\
-        > $DIR/vocabulary-subset.ttl
+        /w/scripts/vocabulary-subset.py /w/scenarios/$S/$S.json <the profile's shapes and range files, under /w>" \\
+        > scenarios/$S/vocabulary-subset.ttl
 """
 import json
 import sys

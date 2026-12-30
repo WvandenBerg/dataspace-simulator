@@ -84,7 +84,7 @@ function hubFingerprint(scenario) {
     hash.update(file ? fs.readFileSync(file) : '');
     for (const spec of scenario.catalogProfiles || []) {
         hash.update(JSON.stringify(spec));
-        for (const rel of spec.files) hash.update(fs.readFileSync(scenarios.scenarioFile(rel)));
+        for (const rel of spec.files) hash.update(fs.readFileSync(scenarios.scenarioFile(scenario, rel)));
     }
     return hash.digest('hex');
 }
@@ -183,7 +183,7 @@ async function shapesFor(dataspaceId, profileId) {
     return resourcesFor(dataspaceId, profileId, '?resource prof:hasRole role:validation .');
 }
 
-// Directed and single hop, per US-6. Asking what reaches OpenLABEL must not
+// Directed and single hop (DOCUMENTATION.md, section 7). Asking what reaches OpenLABEL must not
 // walk on through whatever reaches the things that reach it; coverage does not
 // compose, so a two-hop answer would carry a number nobody could justify.
 async function listAlignments(dataspaceId, { target, minCoverage } = {}) {

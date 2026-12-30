@@ -9,7 +9,11 @@ const fs = require('fs');
 const path = require('path');
 const { expandRecord } = require('./record');
 
-const SCENARIO_DIR = path.join(__dirname, 'scenarios');
+// One folder per scenario or group of scenarios, each holding its scenario files and everything
+// they refer to. The built-in ones share catalog-profiles/, which holds no scenario file.
+const SCENARIO_DIR = path.join(__dirname, '..', 'scenarios');
+// More of them, kept outside this repo.
+const EXTRA_SCENARIO_DIR = process.env.EXTRA_SCENARIOS_DIR || null;
 const DEFAULT_SCENARIO_ID = 'construction-demo';
 const RING_RADIUS = 610;
 
@@ -36,91 +40,15 @@ function validationProblems(scenario) {
             if (asset.content !== undefined) {
                 problems.push(`asset "${asset.assetId}" has both "content" and "contentFile"`);
             }
-            const file = scenarioFile(asset.contentFile);
-            if (!file || !fs.existsSync(file)) {
-                problems.push(`asset "${asset.assetId}" contentFile "${asset.contentFile}" does not resolve to a file inside ${SCENARIO_DIR}`);
-            }
-        }
-    }
-
-    // One agent for now: an object, not a list. Several would arrive as a
-    // separate `agents` list, so this shape does not have to change for them.
-    if (scenario.agent !== undefined) {
-        const agent = scenario.agent;
-        if (agent === null || typeof agent !== 'object' || Array.isArray(agent)) {
-            problems.push('"agent" must be an object with "participantId" and "mission"');
-        } else {
-            if (!participantIds.has(agent.participantId)) {
-                problems.push(`agent names participantId "${agent.participantId}", which is not a participant`);
-            }
-            if (typeof agent.mission !== 'string' || !agent.mission.trim()) {
-                problems.push('agent needs a non-empty "mission"');
-            }
-        }
-    }
-
-    // Agents run from outside (e.g. OpenCode). The expert knowledge and expected outcome files
-    // are for the people running and checking them; nothing serves them to an agent.
-    if (scenario.agents !== undefined) {
-        if (!Array.isArray(scenario.agents)) {
-            problems.push('"agents" must be a list');
-        } else {
-            const seen = new Set();
-            for (const [i, agent] of scenario.agents.entries()) {
-                if (!participantIds.has(agent?.participantId)) {
-                    problems.push(`agents[${i}] names participantId "${agent?.participantId}", which is not a participant`);
-                } else if (seen.has(agent.participantId)) {
-                    problems.push(`agents[${i}]: participant "${agent.participantId}" has more than one agent`);
-                }
-                seen.add(agent?.participantId);
-                if (typeof agent?.mission !== 'string' || !agent.mission.trim()) {
-                    problems.push(`agents[${i}] needs a non-empty "mission"`);
-                }
-                for (const key of ['expertKnowledge', 'expectedOutcome']) {
-                    if (agent?.[key] !== undefined && !fs.existsSync(scenarioFile(agent[key]) || '')) {
-                        problems.push(`agents[${i}].${key} does not resolve to a file inside ${SCENARIO_DIR}`);
-                    }
-                }
-            }
-        }
-    }
-
-    if (scenario.sthSeed !== undefined) {
-        if (!Array.isArray(scenario.sthSeed) || scenario.sthSeed.length === 0) {
-            problems.push('"sthSeed" must be a non-empty list of files');
-        } else {
-            for (const rel of scenario.sthSeed) {
-                if (!fs.existsSync(scenarioFile(rel) || '')) {
-                    problems.push(`sthSeed file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
-                }
-            }
-        }
-    }
-
-    // What a participant's people know, for the person playing its expert and for checking a run;
-    // like the agents' files, nothing serves these to an agent.
-    for (const participant of scenario.participants) {
-        for (const key of ['expertKnowledge', 'expectedOutcome']) {
-            if (participant[key] !== undefined && !fs.existsSync(scenarioFile(participant[key]) || '')) {
-                problems.push(`participant "${participant.id}" ${key} does not resolve to a file inside ${SCENARIO_DIR}`);
-            }
-        }
-        if (participant.declaredModel !== undefined) {
-            const files = participant.declaredModel;
-            if (!Array.isArray(files) || files.length === 0) {
-                problems.push(`participant "${participant.id}" declaredModel must be a non-empty list of files`);
-            } else {
-                for (const rel of files.filter((f) => !fs.existsSync(scenarioFile(f) || ''))) {
-                    problems.push(`participant "${participant.id}" declaredModel file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
-                }
+            if (!scenarioFile(scenario, asset.contentFile)) {
+                problems.push(`asset "${asset.assetId}" contentFile "${asset.contentFile}" does not resolve to a file inside ${scenario.folder}`);
             }
         }
     }
 
     if (scenario.catalogExport !== undefined) {
-        const file = catalogExportFile(scenario);
-        if (!file || !fs.existsSync(file)) {
-            problems.push(`"catalogExport" does not resolve to a file inside ${SCENARIO_DIR}`);
+        if (!catalogExportFile(scenario)) {
+            problems.push(`"catalogExport" does not resolve to a file inside ${scenario.folder}`);
         }
     }
 
@@ -134,8 +62,7 @@ function validationProblems(scenario) {
                 problems.push(`catalogProfiles[${i}] needs a "profileId" and a non-empty "files" list`);
             } else {
                 for (const rel of files) {
-                    const file = scenarioFile(rel);
-                    if (!file || !fs.existsSync(file)) problems.push(`catalogProfiles[${i}] file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
+                    if (!scenarioFile(scenario, rel)) problems.push(`catalogProfiles[${i}] file "${rel}" does not resolve to a file inside ${scenario.folder}`);
                 }
             }
             const standard = spec?.dataStandardPath;
@@ -147,15 +74,23 @@ function validationProblems(scenario) {
     return problems;
 }
 
+function scenarioFilesIn(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => path.join(dir, entry.name))
+        .sort()
+        .flatMap((folder) => fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(folder, f)));
+}
+
 // Indexing by id rather than resolving a path from one keeps a caller-supplied
 // scenario id from reaching the filesystem.
 function readScenarios() {
     const byId = new Map();
-    const files = fs.readdirSync(SCENARIO_DIR).filter((f) => f.endsWith('.json')).sort();
 
-    for (const file of files) {
-        const scenario = JSON.parse(fs.readFileSync(path.join(SCENARIO_DIR, file), 'utf8'));
+    for (const file of [SCENARIO_DIR, EXTRA_SCENARIO_DIR].filter(Boolean).flatMap(scenarioFilesIn)) {
+        const scenario = { ...JSON.parse(fs.readFileSync(file, 'utf8')), folder: path.dirname(file) };
         const problems = validationProblems(scenario);
+        if (byId.has(scenario.id)) problems.push(`the id "${scenario.id}" is already in use`);
         if (problems.length > 0) {
             throw new Error(`Scenario ${file} is invalid: ${problems.join('; ')}`);
         }
@@ -174,18 +109,7 @@ function listScenarios() {
         participantCount: s.participants.length,
         assetCount: s.assets.length,
         participants: s.participants,
-        agent: s.agent ? { participantId: s.agent.participantId, mission: s.agent.mission } : null,
     }));
-}
-
-// The agent participant as it exists in one dataspace, under its scoped node id.
-function agentFor(scenario, dataspaceId) {
-    if (!scenario?.agent) return null;
-    return {
-        participantId: scopedId(dataspaceId, scenario.agent.participantId),
-        name: participantName(scenario, scenario.agent.participantId),
-        mission: scenario.agent.mission,
-    };
 }
 
 function getScenario(id) {
@@ -196,30 +120,35 @@ function participantName(scenario, participantId) {
     return scenario.participants.find((p) => p.id === participantId)?.name || participantId;
 }
 
-// A path that would leave the scenario directory resolves to nothing.
-function scenarioFile(rel) {
+// A path is relative to the scenario's own folder, or else to scenarios/ in this repo, so a scenario
+// from outside can use a catalog profile that ships here. One that leaves the folder, or
+// names no file, resolves to nothing.
+function scenarioFile(scenario, rel) {
     if (typeof rel !== 'string' || !rel) return null;
-    const resolved = path.resolve(SCENARIO_DIR, rel);
-    return resolved.startsWith(SCENARIO_DIR + path.sep) ? resolved : null;
+    for (const folder of [scenario.folder, SCENARIO_DIR]) {
+        const resolved = path.resolve(folder, rel);
+        if (resolved.startsWith(folder + path.sep) && fs.existsSync(resolved)) return resolved;
+    }
+    return null;
 }
 
 // Each dataspace that loads the scenario gets the export in its own hub.
 function catalogExportFile(scenario) {
-    return scenarioFile(scenario.catalogExport);
+    return scenarioFile(scenario, scenario.catalogExport);
 }
 
 // A content file is stored as written, in whatever text format it holds. Git
 // may check it out with CRLF on Windows, and the image copies the checkout, so
 // line endings are normalised to keep the stored content the same everywhere.
 // Inline content keeps the two-space output it had when it lived in server.js.
-function assetContent(asset) {
+function assetContent(scenario, asset) {
     if (asset.contentFile !== undefined) {
-        return fs.readFileSync(scenarioFile(asset.contentFile), 'utf8').replace(/\r\n/g, '\n');
+        return fs.readFileSync(scenarioFile(scenario, asset.contentFile), 'utf8').replace(/\r\n/g, '\n');
     }
     return JSON.stringify(asset.content ?? {}, null, 2);
 }
 
-function toAssetRow(asset, { dataspaceId, publishedAt }) {
+function toAssetRow(scenario, asset, { dataspaceId, publishedAt }) {
     return {
         asset_id: scopedId(dataspaceId, asset.assetId),
         owner_node_id: scopedId(dataspaceId, asset.ownerId),
@@ -227,7 +156,7 @@ function toAssetRow(asset, { dataspaceId, publishedAt }) {
         name: asset.name,
         description: asset.description || '',
         file_name: asset.fileName || '',
-        asset_content: assetContent(asset),
+        asset_content: assetContent(scenario, asset),
         policy_id: asset.policyId || 'sys-open',
         dcat_fields: asset.dcatFields?.record
             ? { ...asset.dcatFields, record: expandRecord(asset.dcatFields.record) }
@@ -264,7 +193,6 @@ module.exports = {
     DEFAULT_SCENARIO_ID,
     listScenarios,
     getScenario,
-    agentFor,
     participantName,
     catalogExportFile,
     scenarioFile,

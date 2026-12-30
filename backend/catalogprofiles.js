@@ -223,7 +223,7 @@ async function installScenarioProfiles(dataspaceId, scenario) {
             version: spec.version,
             description: spec.description,
             source: 'scenario',
-            files: spec.files.map((rel) => ({ name: path.basename(rel), content: fs.readFileSync(scenarios.scenarioFile(rel), 'utf8') })),
+            files: spec.files.map((rel) => ({ name: path.basename(rel), content: fs.readFileSync(scenarios.scenarioFile(scenario, rel), 'utf8') })),
             artifactIds: spec.files.map((_, i) => `${scenario.id}-${k}-${i}`),
             dataStandardPath: existing?.data_standard_path != null ? JSON.parse(existing.data_standard_path) : (spec.dataStandardPath ?? null),
         }));
@@ -470,14 +470,15 @@ async function modelFromGraphs(profileId, graphs, dataStandardPath = null) {
 
 // Without a hub, or before one is chosen, a dataspace falls back to the profile
 // the default scenario ships, loaded once into graphs of its own.
-const DEFAULT_PROFILE = scenarios.getScenario(scenarios.DEFAULT_SCENARIO_ID).catalogProfiles[0];
+const DEFAULT_SCENARIO = scenarios.getScenario(scenarios.DEFAULT_SCENARIO_ID);
+const DEFAULT_PROFILE = DEFAULT_SCENARIO.catalogProfiles[0];
 const defaultGraph = (i) => `urn:graph:catalog-profile:default:${i}`;
 let defaultLoaded = null;
 
 function loadDefaultProfile() {
     defaultLoaded ||= Promise.all(DEFAULT_PROFILE.files.map((rel, i) => replaceGraph(
         defaultGraph(i),
-        fs.readFileSync(scenarios.scenarioFile(rel), 'utf8'),
+        fs.readFileSync(scenarios.scenarioFile(DEFAULT_SCENARIO, rel), 'utf8'),
         MEDIA_TYPES[path.extname(rel).toLowerCase()],
     ))).catch((err) => {
         defaultLoaded = null;

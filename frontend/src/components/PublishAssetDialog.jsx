@@ -221,7 +221,7 @@ export default function PublishAssetDialog({
             .then(r => (r.ok ? r.json() : null))
             .then(pol => {
                 const constraint = pol?.constraints?.[0];
-                // A policy made for one asset (by an agent) shows as the kind it restricts by.
+                // A policy made for one asset (through the API) shows as the kind it restricts by.
                 if (!POLICIES.some(p => p.id === policyId)) {
                     const kind = POLICIES.find(p => p.constraint && p.constraint.key === constraint?.key);
                     if (kind) setSelectedPolicy(kind.id);

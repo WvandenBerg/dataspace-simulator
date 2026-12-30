@@ -1,8 +1,0 @@
-# Mounted into the replay STH: dev mode (for dev_login) without the profiler, which runs out
-# of memory on large deletes and slows every request.
-when@dev:
-    framework:
-        profiler:
-            collect: false
-    web_profiler:
-        toolbar: false

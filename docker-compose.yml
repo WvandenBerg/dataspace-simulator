@@ -1,13 +1,5 @@
 version: '3.8'
 
-# The agent participant's LLM. Only sim-agent merges this in, so the API key
-# never reaches the backend, the frontend or an API response.
-x-agent-llm-env: &agent-llm-env
-  AGENT_LLM_BASE_URL: ${AGENT_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
-  AGENT_LLM_MODEL: ${AGENT_LLM_MODEL:-qwen3.8:27b}
-  AGENT_LLM_API_KEY_HEADER: ${AGENT_LLM_API_KEY_HEADER:-}
-  AGENT_LLM_API_KEY: ${AGENT_LLM_API_KEY:-}
-
 services:
   sim-frontend:
     build:
@@ -37,9 +29,12 @@ services:
       - AUTO_ACCEPT_NEGOTIATIONS=${AUTO_ACCEPT_NEGOTIATIONS:-true}
       - HEARTBEAT_TIMEOUT_MS=${HEARTBEAT_TIMEOUT_MS:-120000}
       - VALIDATOR_URL=http://sim-validator:8000
-      - AGENT_URL=http://sim-agent:8000
+      - EXTRA_SCENARIOS_DIR=/extra-scenarios
     volumes:
       - backend-data:/data
+      - ./scenarios:/scenarios:ro
+      # A folder with more scenarios. Without one, this is an empty volume.
+      - ${EXTRA_SCENARIOS_DIR:-extra-scenarios}:/extra-scenarios:ro
     depends_on:
       - sim-fuseki
       - sim-validator
@@ -70,60 +65,6 @@ services:
       - simulator-network
     restart: unless-stopped
 
-  # Runs the scenario's agent participant. The only service that gets the LLM settings.
-  sim-agent:
-    build:
-      context: ./agent
-      dockerfile: Dockerfile
-    ports:
-      - "4050:8000"
-    environment:
-      <<: *agent-llm-env
-      BACKEND_URL: http://sim-backend:3001
-    # Lets host.docker.internal reach an LLM server on the host on Linux too.
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    depends_on:
-      - sim-backend
-    networks:
-      - simulator-network
-    restart: unless-stopped
-
-  # The agents' one way into the dataspace and Semantic Treehouse, over MCP. Only this
-  # service mounts ./secrets: the participants file with its tokens.
-  sim-gateway:
-    build:
-      context: ./agent
-      dockerfile: Dockerfile
-    command: ["uv", "run", "--frozen", "--no-dev", "--no-sync", "sim-gateway"]
-    ports:
-      - "4060:8000"
-    environment:
-      BACKEND_URL: http://sim-backend:3001
-      GATEWAY_HOST: 0.0.0.0
-      GATEWAY_PORT: "8000"
-      GATEWAY_PARTICIPANTS_FILE: /secrets/gateway-participants.json
-      GATEWAY_CALL_LOG: /data/gateway-calls.jsonl
-      STH_MCP_URL: ${STH_MCP_URL:-}
-      STH_TOOLS: ${STH_TOOLS:-}
-      MESSAGE_TRANSLATOR_URL: ${MESSAGE_TRANSLATOR_URL:-}
-      MESSAGE_TRANSLATOR_API_KEY: ${MESSAGE_TRANSLATOR_API_KEY:-}
-      MATCHING_SERVICE_URL: ${MATCHING_SERVICE_URL:-}
-      SSSOM_TO_JSONATA_URL: ${SSSOM_TO_JSONATA_URL:-}
-      GATEWAY_PIPELINE_DIR: /data/pipeline
-    volumes:
-      - ./secrets:/secrets:ro
-      - gateway-data:/data
-    # Lets host.docker.internal reach a local Semantic Treehouse and the pipeline's services
-    # on Linux too.
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    depends_on:
-      - sim-backend
-    networks:
-      - simulator-network
-    restart: unless-stopped
-
 networks:
   simulator-network:
     driver: bridge
@@ -131,4 +72,4 @@ networks:
 volumes:
   backend-data:
   fuseki-data:
-  gateway-data:
+  extra-scenarios:
