@@ -128,7 +128,7 @@ const MacroView = forwardRef(({
     // Asset management state — loaded from backend SQLite, not localStorage
     const [nodeAssets, setNodeAssets] = useState({});
 
-    // Assets also change outside this view, when an agent publishes through the gateway,
+    // Assets also change outside this view, when another program publishes through the API,
     // and the backend pushes nothing, so the list is polled. A change made here is shown
     // at once; the poll then only adopts it, without validating or logging it again.
     const assetPoll = useRef({ known: null, json: null, localChanges: 0, adoptNext: false });

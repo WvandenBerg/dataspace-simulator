@@ -43,80 +43,6 @@ function validationProblems(scenario) {
         }
     }
 
-    // One agent for now: an object, not a list. Several would arrive as a
-    // separate `agents` list, so this shape does not have to change for them.
-    if (scenario.agent !== undefined) {
-        const agent = scenario.agent;
-        if (agent === null || typeof agent !== 'object' || Array.isArray(agent)) {
-            problems.push('"agent" must be an object with "participantId" and "mission"');
-        } else {
-            if (!participantIds.has(agent.participantId)) {
-                problems.push(`agent names participantId "${agent.participantId}", which is not a participant`);
-            }
-            if (typeof agent.mission !== 'string' || !agent.mission.trim()) {
-                problems.push('agent needs a non-empty "mission"');
-            }
-        }
-    }
-
-    // Agents run from outside (e.g. OpenCode). The expert knowledge and expected outcome files
-    // are for the people running and checking them; nothing serves them to an agent.
-    if (scenario.agents !== undefined) {
-        if (!Array.isArray(scenario.agents)) {
-            problems.push('"agents" must be a list');
-        } else {
-            const seen = new Set();
-            for (const [i, agent] of scenario.agents.entries()) {
-                if (!participantIds.has(agent?.participantId)) {
-                    problems.push(`agents[${i}] names participantId "${agent?.participantId}", which is not a participant`);
-                } else if (seen.has(agent.participantId)) {
-                    problems.push(`agents[${i}]: participant "${agent.participantId}" has more than one agent`);
-                }
-                seen.add(agent?.participantId);
-                if (typeof agent?.mission !== 'string' || !agent.mission.trim()) {
-                    problems.push(`agents[${i}] needs a non-empty "mission"`);
-                }
-                for (const key of ['expertKnowledge', 'expectedOutcome']) {
-                    if (agent?.[key] !== undefined && !fs.existsSync(scenarioFile(agent[key]) || '')) {
-                        problems.push(`agents[${i}].${key} does not resolve to a file inside ${SCENARIO_DIR}`);
-                    }
-                }
-            }
-        }
-    }
-
-    if (scenario.sthSeed !== undefined) {
-        if (!Array.isArray(scenario.sthSeed) || scenario.sthSeed.length === 0) {
-            problems.push('"sthSeed" must be a non-empty list of files');
-        } else {
-            for (const rel of scenario.sthSeed) {
-                if (!fs.existsSync(scenarioFile(rel) || '')) {
-                    problems.push(`sthSeed file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
-                }
-            }
-        }
-    }
-
-    // What a participant's people know, for the person playing its expert and for checking a run;
-    // like the agents' files, nothing serves these to an agent.
-    for (const participant of scenario.participants) {
-        for (const key of ['expertKnowledge', 'expectedOutcome']) {
-            if (participant[key] !== undefined && !fs.existsSync(scenarioFile(participant[key]) || '')) {
-                problems.push(`participant "${participant.id}" ${key} does not resolve to a file inside ${SCENARIO_DIR}`);
-            }
-        }
-        if (participant.declaredModel !== undefined) {
-            const files = participant.declaredModel;
-            if (!Array.isArray(files) || files.length === 0) {
-                problems.push(`participant "${participant.id}" declaredModel must be a non-empty list of files`);
-            } else {
-                for (const rel of files.filter((f) => !fs.existsSync(scenarioFile(f) || ''))) {
-                    problems.push(`participant "${participant.id}" declaredModel file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
-                }
-            }
-        }
-    }
-
     if (scenario.catalogExport !== undefined) {
         const file = catalogExportFile(scenario);
         if (!file || !fs.existsSync(file)) {
@@ -174,18 +100,7 @@ function listScenarios() {
         participantCount: s.participants.length,
         assetCount: s.assets.length,
         participants: s.participants,
-        agent: s.agent ? { participantId: s.agent.participantId, mission: s.agent.mission } : null,
     }));
-}
-
-// The agent participant as it exists in one dataspace, under its scoped node id.
-function agentFor(scenario, dataspaceId) {
-    if (!scenario?.agent) return null;
-    return {
-        participantId: scopedId(dataspaceId, scenario.agent.participantId),
-        name: participantName(scenario, scenario.agent.participantId),
-        mission: scenario.agent.mission,
-    };
 }
 
 function getScenario(id) {
@@ -264,7 +179,6 @@ module.exports = {
     DEFAULT_SCENARIO_ID,
     listScenarios,
     getScenario,
-    agentFor,
     participantName,
     catalogExportFile,
     scenarioFile,

@@ -12,3 +12,6 @@ FPSL-scenario-data/
 
 # Run exports: agent transcripts, may contain tokens
 .local/
+
+# Tokens
+secrets/
