@@ -562,7 +562,7 @@ function writeScenarioRows(dataspaceId, scenario) {
 
     const added = [];
     for (const asset of scenario.assets) {
-        const row = scenarios.toAssetRow(asset, { dataspaceId, publishedAt });
+        const row = scenarios.toAssetRow(scenario, asset, { dataspaceId, publishedAt });
         if (db.getAsset(row.asset_id)) continue;
         db.insertAsset(row);
         added.push(row);

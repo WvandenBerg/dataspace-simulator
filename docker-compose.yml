@@ -29,8 +29,11 @@ services:
       - AUTO_ACCEPT_NEGOTIATIONS=${AUTO_ACCEPT_NEGOTIATIONS:-true}
       - HEARTBEAT_TIMEOUT_MS=${HEARTBEAT_TIMEOUT_MS:-120000}
       - VALIDATOR_URL=http://sim-validator:8000
+      - EXTRA_SCENARIOS_DIR=/extra-scenarios
     volumes:
       - backend-data:/data
+      # A folder with more scenarios. Without one, this is an empty volume.
+      - ${EXTRA_SCENARIOS_DIR:-extra-scenarios}:/extra-scenarios:ro
     depends_on:
       - sim-fuseki
       - sim-validator
@@ -68,3 +71,4 @@ networks:
 volumes:
   backend-data:
   fuseki-data:
+  extra-scenarios:

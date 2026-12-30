@@ -10,6 +10,9 @@ const path = require('path');
 const { expandRecord } = require('./record');
 
 const SCENARIO_DIR = path.join(__dirname, 'scenarios');
+// Scenarios kept outside this repo: one folder per scenario or group of scenarios, each holding
+// its scenario files and everything they refer to.
+const EXTRA_SCENARIO_DIR = process.env.EXTRA_SCENARIOS_DIR || null;
 const DEFAULT_SCENARIO_ID = 'construction-demo';
 const RING_RADIUS = 610;
 
@@ -36,17 +39,15 @@ function validationProblems(scenario) {
             if (asset.content !== undefined) {
                 problems.push(`asset "${asset.assetId}" has both "content" and "contentFile"`);
             }
-            const file = scenarioFile(asset.contentFile);
-            if (!file || !fs.existsSync(file)) {
-                problems.push(`asset "${asset.assetId}" contentFile "${asset.contentFile}" does not resolve to a file inside ${SCENARIO_DIR}`);
+            if (!scenarioFile(scenario, asset.contentFile)) {
+                problems.push(`asset "${asset.assetId}" contentFile "${asset.contentFile}" does not resolve to a file inside ${scenario.folder}`);
             }
         }
     }
 
     if (scenario.catalogExport !== undefined) {
-        const file = catalogExportFile(scenario);
-        if (!file || !fs.existsSync(file)) {
-            problems.push(`"catalogExport" does not resolve to a file inside ${SCENARIO_DIR}`);
+        if (!catalogExportFile(scenario)) {
+            problems.push(`"catalogExport" does not resolve to a file inside ${scenario.folder}`);
         }
     }
 
@@ -60,8 +61,7 @@ function validationProblems(scenario) {
                 problems.push(`catalogProfiles[${i}] needs a "profileId" and a non-empty "files" list`);
             } else {
                 for (const rel of files) {
-                    const file = scenarioFile(rel);
-                    if (!file || !fs.existsSync(file)) problems.push(`catalogProfiles[${i}] file "${rel}" does not resolve to a file inside ${SCENARIO_DIR}`);
+                    if (!scenarioFile(scenario, rel)) problems.push(`catalogProfiles[${i}] file "${rel}" does not resolve to a file inside ${scenario.folder}`);
                 }
             }
             const standard = spec?.dataStandardPath;
@@ -73,15 +73,28 @@ function validationProblems(scenario) {
     return problems;
 }
 
+function jsonFilesIn(folder) {
+    return fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(folder, f));
+}
+
+function scenarioFiles() {
+    if (!EXTRA_SCENARIO_DIR) return jsonFilesIn(SCENARIO_DIR);
+    const folders = fs.readdirSync(EXTRA_SCENARIO_DIR, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => path.join(EXTRA_SCENARIO_DIR, entry.name))
+        .sort();
+    return [...jsonFilesIn(SCENARIO_DIR), ...folders.flatMap(jsonFilesIn)];
+}
+
 // Indexing by id rather than resolving a path from one keeps a caller-supplied
 // scenario id from reaching the filesystem.
 function readScenarios() {
     const byId = new Map();
-    const files = fs.readdirSync(SCENARIO_DIR).filter((f) => f.endsWith('.json')).sort();
 
-    for (const file of files) {
-        const scenario = JSON.parse(fs.readFileSync(path.join(SCENARIO_DIR, file), 'utf8'));
+    for (const file of scenarioFiles()) {
+        const scenario = { ...JSON.parse(fs.readFileSync(file, 'utf8')), folder: path.dirname(file) };
         const problems = validationProblems(scenario);
+        if (byId.has(scenario.id)) problems.push(`the id "${scenario.id}" is already in use`);
         if (problems.length > 0) {
             throw new Error(`Scenario ${file} is invalid: ${problems.join('; ')}`);
         }
@@ -111,30 +124,35 @@ function participantName(scenario, participantId) {
     return scenario.participants.find((p) => p.id === participantId)?.name || participantId;
 }
 
-// A path that would leave the scenario directory resolves to nothing.
-function scenarioFile(rel) {
+// A path is relative to the scenario's own folder, or else to the built-in one, so a scenario
+// from outside can use a catalog profile that ships here. One that leaves the folder, or
+// names no file, resolves to nothing.
+function scenarioFile(scenario, rel) {
     if (typeof rel !== 'string' || !rel) return null;
-    const resolved = path.resolve(SCENARIO_DIR, rel);
-    return resolved.startsWith(SCENARIO_DIR + path.sep) ? resolved : null;
+    for (const folder of [scenario.folder, SCENARIO_DIR]) {
+        const resolved = path.resolve(folder, rel);
+        if (resolved.startsWith(folder + path.sep) && fs.existsSync(resolved)) return resolved;
+    }
+    return null;
 }
 
 // Each dataspace that loads the scenario gets the export in its own hub.
 function catalogExportFile(scenario) {
-    return scenarioFile(scenario.catalogExport);
+    return scenarioFile(scenario, scenario.catalogExport);
 }
 
 // A content file is stored as written, in whatever text format it holds. Git
 // may check it out with CRLF on Windows, and the image copies the checkout, so
 // line endings are normalised to keep the stored content the same everywhere.
 // Inline content keeps the two-space output it had when it lived in server.js.
-function assetContent(asset) {
+function assetContent(scenario, asset) {
     if (asset.contentFile !== undefined) {
-        return fs.readFileSync(scenarioFile(asset.contentFile), 'utf8').replace(/\r\n/g, '\n');
+        return fs.readFileSync(scenarioFile(scenario, asset.contentFile), 'utf8').replace(/\r\n/g, '\n');
     }
     return JSON.stringify(asset.content ?? {}, null, 2);
 }
 
-function toAssetRow(asset, { dataspaceId, publishedAt }) {
+function toAssetRow(scenario, asset, { dataspaceId, publishedAt }) {
     return {
         asset_id: scopedId(dataspaceId, asset.assetId),
         owner_node_id: scopedId(dataspaceId, asset.ownerId),
@@ -142,7 +160,7 @@ function toAssetRow(asset, { dataspaceId, publishedAt }) {
         name: asset.name,
         description: asset.description || '',
         file_name: asset.fileName || '',
-        asset_content: assetContent(asset),
+        asset_content: assetContent(scenario, asset),
         policy_id: asset.policyId || 'sys-open',
         dcat_fields: asset.dcatFields?.record
             ? { ...asset.dcatFields, record: expandRecord(asset.dcatFields.record) }
