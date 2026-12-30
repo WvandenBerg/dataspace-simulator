@@ -8,12 +8,21 @@ and can be reset to it.
 | `construction-demo` | Three construction firms exchanging product passports, BIM models and steel certificates. The first dataspace, Demo, comes from this one. | The steps in the main README |
 | `digilab` | DigiLab TK institutes sharing greenhouse-gas and air-quality measurements | Search for data in OGC SensorThings |
 | `fair2grow` | Greenhouse experiment data, with the publisher's own data model in the hub | As NLR, search for data in "FAIR2Grow on SAREF4AGRI": WUR's export joins at 78% coverage |
-| `fuse4ccam` | Nine providers of automated-driving data. One entry is broken on purpose, for the Metadata Validator. | Upload the profile in `demo-files/` (main README, Vocabulary Hub) |
+| `fuse4ccam` | Nine providers of automated-driving data. One entry is broken on purpose, for the Metadata Validator. | Use a profile of your own (see below) |
 | `fuse4ccam-uc3` | Live traffic data from Helmond and Hamburg for traffic management | |
 | `pliades-uc4` | Vehicle recordings to train and test driver assistance | As AVL, search for data in "[ROS 2 profile] GNSS Fix": CERTH's data joins at 95%, NMEA logs at 60%, and Prague's positions only below the default threshold of 50% |
 
 For the searches, first switch on the Vocabulary Hub. Search once without alignments and once with
 them to see what they add. What is real and what is made up is in each scenario's description.
+
+## A catalog profile of your own
+
+`demo-files/ccam-dcat-ap-draft` holds an illustrative CCAM-DCAT-AP: mobilityDCAT-AP 3.0.0 plus
+one mandatory field, the SAE J3016 automation level. Upload all nine files to the FUSE4CCAM
+dataspace's hub, set the data standard field to the one mobilityDCAT-AP uses, and use the
+profile for the catalog. The search then offers automation level, filled by none of the
+existing entries until someone publishes one with it, and the Metadata Validator counts
+every existing entry as failing until then.
 
 ## Layout
 

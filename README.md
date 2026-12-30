@@ -6,7 +6,6 @@ discovery, catalog visibility, policy-based access control, semantic search, con
 negotiation, and data transfer.
 
 The focus is not protocol compliance, but conceptual correctness and reproducibility.
-This makes the simulator suitable as the primary artifact for a semantics-focused paper.
 
 ## Purpose
 
@@ -18,11 +17,17 @@ This makes the simulator suitable as the primary artifact for a semantics-focuse
 ## Scope and non-goals
 
 What it includes:
-- Interactive UI for participants, catalogs, semantic search, negotiation, and transfer
-- Policy engine that evaluates access constraints against participant claims
-- RDF/DCAT metadata indexing in Apache Fuseki with SPARQL querying
-- SHACL validation of catalog entries against the catalog's profile
-- Persistent local state via SQLite and Docker volumes
+- **Participants** with claims, such as their industry or role, on a map you can drag around
+- **Publishing** data with metadata and an access policy, from the UI or through the API
+- **Discovery:** browse a provider's catalog, or search all of them by text and metadata. You only see
+  what your claims allow.
+- **Contracts and transfer:** negotiation checks the policy again, then the data arrives at the consumer
+- **A Vocabulary Hub** per dataspace, with catalog profiles, and alignments that widen a search to data
+  in related models
+- **A Metadata Validator** that checks catalog entries with SHACL
+- **Real semantics:** metadata is stored as RDF in Apache Fuseki and queried with SPARQL
+
+The hub and the validator are off at first: switch them on in the Dataspace services panel.
 
 What it does not include:
 - Full DSP/EDC interoperability
@@ -113,174 +118,16 @@ dataspace-simulator/
   README.md
 ```
 
-## Functional model
-
-### 1) Participants and credentials
-
-Participants (nodes) represent organizations in a dataspace. Each node can carry claims
-such as `industry` and `orgRole` and role capabilities (`provider`, `consumer`).
-
-These claims are evaluated by policies during catalog and negotiation phases.
-
-### 2) Publish
-
-A provider publishes an asset with:
-- Base fields: title, description, filename
-- Optional policy template
-- Metadata fields from the catalog's profile: the mandatory ones are in the form from the
-  start, the others can be added
-- File payload (`JSON`, `CSV`, or `TXT`)
-
-On publish:
-- Asset and payload are persisted in SQLite
-- Semantic metadata is converted to RDF/DCAT and indexed in Fuseki
-
-Another program can publish too, through `POST /api/assets`, and can ask to have its entry checked
-against the catalog profile first (`requireValid`). The UI picks it up within a few seconds, without
-a reload.
-
-### 3) Discovery and catalog access
-
-The consumer discovers available providers and requests catalogs.
-Catalog responses are policy-filtered first, based on the consumer's claims.
-
-This is intentional: semantic ranking is only applied within policy-visible assets.
-
-### 4) Semantic search
-
-Semantic search follows a catalog-first strategy:
-1. Determine visible assets using policy checks
-2. Restrict semantic query scope to those visible dataset IDs
-3. Run SPARQL in Fuseki for semantic refinement
-
-Supported query styles:
-- Free-text search over the top-level fields of the catalog's profile
-- Filters on any field of that profile, nested ones included, each showing how many entries
-  fill it
-- A data-standard filter on the field the profile names, optionally widened along the
-  Vocabulary Hub's alignments
-- Combinations of the above
-
-### 5) Negotiation
-
-The negotiation state machine models:
-- `REQUESTED -> OFFERED -> AGREED`
-- or `TERMINATED` on policy denial
-
-Policy is checked again at negotiation time to model access enforcement at contract phase.
-
-### 6) Transfer
-
-After `AGREED`, transfer is initiated and completed through the backend state machine.
-
-In this simulator, transfer means:
-- provider asset payload is copied to the consumer-side received store
-- transfer lifecycle is persisted and visualized
-
-This models functional transfer semantics, not low-level data-plane transport.
-
-### 7) Vocabulary Hub
-
-Each dataspace can run a Vocabulary Hub: a dataspace service that joins the ring through its
-own connector. It is drawn as a circle where participants are cards. Switch it on in the
-Dataspace services panel; it only answers while it sits on the ring.
-
-It holds:
-- **profiles and alignments** from a scenario's catalogue export, used to widen semantic
-  search along alignments;
-- **catalog profiles:** SHACL shapes that define catalog entries (e.g. mobilityDCAT-AP,
-  DCAT-AP), shipped with a scenario or uploaded in the hub dialog.
-
-In the hub's Catalog profiles tab a dataspace chooses which profile its catalog uses. The
-publish form, the entry view and the semantic search then follow that profile's fields. Without a hub, or with nothing chosen, the
-catalog falls back to the simulator's default profile. Each profile also names the field in
-which an entry gives its data standard; it defaults to `dct:conformsTo` and can be changed per
-profile.
-
-`demo-files/ccam-dcat-ap-draft` holds an illustrative CCAM-DCAT-AP: mobilityDCAT-AP 3.0.0 plus
-one mandatory field, the SAE J3016 automation level. Upload all nine files to the FUSE4CCAM
-dataspace's hub, set the data standard field to the one mobilityDCAT-AP uses, and use the
-profile for the catalog. The search then offers automation level, filled by none of the
-existing entries until someone publishes one with it, and the Metadata Validator counts
-every existing entry as failing until then.
-
-### 8) Metadata Validator
-
-The Metadata Validator is a service of the Vocabulary Hub: switch it on under the Vocabulary
-Service in the Dataspace services panel. It checks every catalog entry against the shapes of
-the catalog's profile with real SHACL validation, and only reports; it never blocks a publish
-from the UI. A program that publishes with `requireValid` is refused while its entry has violations.
-
-It is drawn as a small disc on the hub's rim, showing how many entries have no violations.
-The disc opens the hub dialog's Validation tab, which lists the violations by field, with
-warnings and every entry folded below. Each entry view shows a badge with the entry's
-findings. The validator runs again after a publish, edit or delete, and after the catalog
-changes profile.
-
-Entries refer to code-list concepts by IRI, and the shapes check those concepts' schemes and
-classes. A profile therefore carries the concepts its entries use as a vocabulary file, which
-the validator adds to the data it checks, together with what the hub knows about resources
-the entries point at, such as the profile a distribution conforms to.
-
 ## Scenarios
 
 A scenario fills a new dataspace with participants and entries. The built-in ones are in
 `scenarios/`; its [README](scenarios/README.md) describes them, and how to write your own or load
 them from another folder.
 
-## Semantic implementation details
-
-### Data model
-
-Assets are indexed as `dcat:Dataset` resources with common fields like:
-- `dct:title`, `dct:description`, `dct:identifier`
-- `dcat:keyword`, `dcat:theme`
-- `dct:spatial`, `dct:temporal`
-- any other field the catalog's profile defines
-
-Nested parts of an entry, such as distributions, get IRIs under the dataset's own IRI, so a
-dataset and everything it owns are replaced or deleted together.
-
-### Named graphs
-
-RDF is stored in named graphs grouped by publisher and session context.
-This improves conceptual isolation and supports cleaner argumentation for multi-party data
-spaces (even though runtime is simulated in a single local deployment).
-
-### Query behavior
-
-SPARQL queries are generated by backend code and include:
-- catalog-derived dataset ID restrictions
-- optional text matching across the top-level fields of the catalog's profile
-- optional constraints on any field path that profile defines
-
-The query only decides which datasets match. Their contents are then read back from Fuseki
-as records, so a result carries every field it has.
-
-## Policy model
-
-Policies are represented as constraint sets and evaluated against consumer claims.
-The evaluator supports practical claim checks (for example `In` over values like industry,
-role, or participant identifier).
-
-Policy effects appear in two places:
-- Catalog visibility (what can be discovered)
-- Negotiation decision (what can be contracted)
-
-## Visual simulation model
-
-The UI intentionally visualizes control flow:
-- discovery pulses
-- control plane request/response beams
-- negotiation states
-- data transfer states
-
-This is used as explanatory instrumentation for teaching and for paper figures/demo videos.
-
 ## Related documentation
 
 - `scenarios/README.md` for the scenarios and how to make one
-- `DOCUMENTATION.md` for the technical design, the API and how alignments work
+- `DOCUMENTATION.md` for how each part works, the technical design and the API
 
 Earlier versions also held an agent service, a gateway for agent clients and the FPSL scenarios. The
 tag `before-lab-split` still has them.
