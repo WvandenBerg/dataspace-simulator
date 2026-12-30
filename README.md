@@ -62,6 +62,17 @@ docker compose down -v
 docker compose up -d --build
 ```
 
+## Try it
+
+In the Demo dataspace:
+
+1. Click NordBeton AG and publish a file with **Publish Asset**, policy Open.
+2. Click Stahlwerk Weber, open **Browse Dataspace** and find it, with **View Catalog** or
+   **Semantic Search**.
+3. Click **Request Contract**: the file arrives in Stahlwerk Weber's Data Storage.
+4. Publish another file with policy Industry, `construction`: Stahlwerk Weber, a manufacturer, does
+   not see it.
+
 ## Runtime architecture
 
 | Component | Role | Port in its container |
@@ -347,7 +358,6 @@ dataspace-simulator/
   scripts/               Makes a profile's vocabulary file
   docker-compose.yml
   README.md
-  PRESENTATION.md
 ```
 
 ## Why this is paper-ready
@@ -369,8 +379,6 @@ interaction-centered evaluation.
 
 ## Related documentation
 
-- `PRESENTATION.md` for a full talk/demo script and architecture narrative
-- `WALKTHROUGH.md` for a guided tour of the UI
 - `DOCUMENTATION.md` for the technical design, the API and how alignments work
 
 Earlier versions also held an agent service, a gateway for agent clients and the FPSL scenarios. The
