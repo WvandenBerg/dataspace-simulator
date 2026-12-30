@@ -87,6 +87,32 @@ Persistence:
   settings and catalog profile files
 - Fuseki dataset in Docker volume (`fuseki-data`)
 
+## Project structure
+
+```text
+dataspace-simulator/
+  backend/
+    server.js            API and orchestration
+    db.js                SQLite schema and persistence access
+    semantic.js          RDF mapping, Fuseki IO, SPARQL search
+    record.js            Catalog entries as records, independent of any profile
+    policy.js            Policy evaluation
+    state-machine.js     Negotiation and transfer lifecycle
+    vocabhub.js          Vocabulary Hub: profiles and alignments per dataspace
+    catalogprofiles.js   Catalog profile files and the fields their shapes define
+    validator.js         Checks a catalog against its profile with the SHACL validator
+    scenarios.js         Scenario loading
+  frontend/
+    src/
+      components/        visualization and interaction components
+      pages/             application pages
+  scenarios/             The scenarios, a folder each, and the catalog profiles they share
+  demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
+  scripts/               Makes a profile's vocabulary file
+  docker-compose.yml
+  README.md
+```
+
 ## Functional model
 
 ### 1) Participants and credentials
@@ -250,49 +276,6 @@ The UI intentionally visualizes control flow:
 - data transfer states
 
 This is used as explanatory instrumentation for teaching and for paper figures/demo videos.
-
-## Project structure
-
-```text
-dataspace-simulator/
-  backend/
-    server.js            API and orchestration
-    db.js                SQLite schema and persistence access
-    semantic.js          RDF mapping, Fuseki IO, SPARQL search
-    record.js            Catalog entries as records, independent of any profile
-    policy.js            Policy evaluation
-    state-machine.js     Negotiation and transfer lifecycle
-    vocabhub.js          Vocabulary Hub: profiles and alignments per dataspace
-    catalogprofiles.js   Catalog profile files and the fields their shapes define
-    validator.js         Checks a catalog against its profile with the SHACL validator
-    scenarios.js         Scenario loading
-  frontend/
-    src/
-      components/        visualization and interaction components
-      pages/             application pages
-  scenarios/             The scenarios, a folder each, and the catalog profiles they share
-  demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
-  scripts/               Makes a profile's vocabulary file
-  docker-compose.yml
-  README.md
-```
-
-## Why this is paper-ready
-
-The simulator is suitable as the central artifact for a semantics paper because it provides:
-- Controlled experimentation under reproducible local conditions
-- Clear separation of policy filtering and semantic ranking
-- Explainable UI traces for each phase of discovery and access
-- Explicit RDF/SPARQL implementation that can be inspected and replicated
-
-## Limitations (to state explicitly in the paper)
-
-- Single deployment simulates multiple participants; no real distributed trust fabric
-- No full connector protocol stack (DSP/EDC) in runtime path
-- No binary data-plane implementation beyond local transfer semantics
-
-These limitations are acceptable for early-stage semantic workflow validation and
-interaction-centered evaluation.
 
 ## Related documentation
 
