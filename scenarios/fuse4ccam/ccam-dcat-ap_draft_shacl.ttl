@@ -5,10 +5,7 @@
 # mobilityDCAT-AP 3.0.0 does to a catalog that already exists. The
 # namespace is example.org on purpose.
 #
-# Upload this file together with the other files in the same folder,
-# then set the profile's data standard field to
-# "dataset distribution > Conforms to", as the mobilityDCAT-AP 3.0.0
-# profile has it.
+# How to load it: scenarios/README.md, "A catalog profile of your own".
 
 @prefix ccam: <https://example.org/ccam-dcat-ap#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .

@@ -112,7 +112,6 @@ dataspace-simulator/
       components/        visualization and interaction components
       pages/             application pages
   scenarios/             The scenarios, a folder each, and the catalog profiles they share
-  demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
   scripts/               Makes a profile's vocabulary file
   docker-compose.yml
   README.md

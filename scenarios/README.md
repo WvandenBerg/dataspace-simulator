@@ -17,12 +17,16 @@ them to see what they add. What is real and what is made up is in each scenario'
 
 ## A catalog profile of your own
 
-`demo-files/ccam-dcat-ap-draft` holds an illustrative CCAM-DCAT-AP: mobilityDCAT-AP 3.0.0 plus
-one mandatory field, the SAE J3016 automation level. Upload all nine files to the FUSE4CCAM
-dataspace's hub, set the data standard field to the one mobilityDCAT-AP uses, and use the
-profile for the catalog. The search then offers automation level, filled by none of the
-existing entries until someone publishes one with it, and the Metadata Validator counts
-every existing entry as failing until then.
+You can also upload a profile in the hub, in its Catalog profiles tab. An example to try in a FUSE4CCAM
+dataspace is an illustrative CCAM-DCAT-AP: mobilityDCAT-AP 3.0.0 plus one mandatory field, the SAE
+J3016 automation level.
+
+1. Add nine files to the upload: `ccam-dcat-ap_draft_shacl.ttl` and `vocabulary-subset.ttl` from
+   `fuse4ccam/`, and all seven from `catalog-profiles/mobilitydcat-ap-3.0.0/`.
+2. Set its data standard field to "dataset distribution > Conforms to", and use it for the catalog.
+
+The search now offers automation level, which no entry fills until someone publishes one with it. Until
+then the Metadata Validator counts every entry as failing.
 
 ## Layout
 
