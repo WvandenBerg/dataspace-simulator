@@ -2,7 +2,7 @@
     "id": "digilab",
     "name": "DigiLab TK: FTO Duurzaamheid",
     "description": "DigiLab TK institutes from the FTO Duurzaamheid use case, sharing greenhouse-gas and air-quality measurements from satellite, atmosphere, field and lab. Records follow DCAT-AP 3.0.1 and name the data standard of their payload in dct:conformsTo, which the Vocabulary Hub resolves and aligns. Institutes and facility types come from the use case; datasets, standard versions, alignment coverage and one deliberately incomplete record are illustrative.",
-    "catalogExport": "catalog-exports/digilab.ttl",
+    "catalogExport": "catalog-export.ttl",
     "metadataLanguage": "en",
     "catalogProfiles": [
         {
@@ -11,7 +11,7 @@
                 "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_shapes.ttl",
                 "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_range.ttl",
                 "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_deprecateduris.ttl",
-                "catalog-profiles/digilab/vocabulary-subset.ttl"
+                "vocabulary-subset.ttl"
             ],
             "dataStandardPath": [
                 "http://purl.org/dc/terms/conformsTo"
@@ -325,7 +325,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/deltares-ec-fluxes-peat.json"
+            "contentFile": "content/deltares-ec-fluxes-peat.json"
         },
         {
             "assetId": "deltares-ec-raw-logger",
@@ -423,7 +423,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/deltares-ec-raw-logger.json"
+            "contentFile": "content/deltares-ec-raw-logger.json"
         },
         {
             "assetId": "deltares-lab-dissolved-ghg",
@@ -525,7 +525,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/deltares-lab-dissolved-ghg.json"
+            "contentFile": "content/deltares-lab-dissolved-ghg.json"
         },
         {
             "assetId": "deltares-floating-chambers",
@@ -627,7 +627,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/deltares-floating-chambers.json"
+            "contentFile": "content/deltares-floating-chambers.json"
         },
         {
             "assetId": "knmi-tall-tower-ghg",
@@ -729,7 +729,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/knmi-tall-tower-ghg.json"
+            "contentFile": "content/knmi-tall-tower-ghg.json"
         },
         {
             "assetId": "knmi-tropomi-ch4",
@@ -831,7 +831,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/knmi-tropomi-ch4.json"
+            "contentFile": "content/knmi-tropomi-ch4.json"
         },
         {
             "assetId": "rivm-air-quality-network",
@@ -936,7 +936,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/rivm-air-quality-network.json"
+            "contentFile": "content/rivm-air-quality-network.json"
         },
         {
             "assetId": "rivm-atmospheric-model-output",
@@ -1038,7 +1038,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/rivm-atmospheric-model-output.json"
+            "contentFile": "content/rivm-atmospheric-model-output.json"
         },
         {
             "assetId": "tno-ghg-emission-grid",
@@ -1140,7 +1140,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/tno-ghg-emission-grid.json"
+            "contentFile": "content/tno-ghg-emission-grid.json"
         },
         {
             "assetId": "tno-urban-co2-network",
@@ -1242,7 +1242,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/tno-urban-co2-network.json"
+            "contentFile": "content/tno-urban-co2-network.json"
         },
         {
             "assetId": "tno-mobile-campaign",
@@ -1334,7 +1334,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/tno-mobile-campaign.json"
+            "contentFile": "content/tno-mobile-campaign.json"
         },
         {
             "assetId": "wur-dairy-barn-emissions",
@@ -1439,7 +1439,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/wur-dairy-barn-emissions.json"
+            "contentFile": "content/wur-dairy-barn-emissions.json"
         },
         {
             "assetId": "wur-field-site-ec-fluxes",
@@ -1540,7 +1540,7 @@
                     ]
                 }
             },
-            "contentFile": "content/digilab/wur-field-site-ec-fluxes.json"
+            "contentFile": "content/wur-field-site-ec-fluxes.json"
         }
     ]
 }

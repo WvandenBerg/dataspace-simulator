@@ -2,7 +2,7 @@
   "id": "fair2grow",
   "name": "DigiLab TK: FAIR2Grow",
   "description": "Wageningen University & Research, TNO and NLR from the FAIR2Grow use case, sharing greenhouse experiment data. WUR publishes the logical model of its Greenhouse Data Platform export in Semantic Treehouse (bottom-up), and its record names that model in dct:conformsTo. The Vocabulary Hub holds a Semantic Treehouse export with the WUR model, a model derived from SAREF4AGRI and SOSA, and the alignments between them. Records follow DCAT-AP 3.0.1. The WUR export and the 4TU publication are real; the TNO dataset is illustrative. Licence of the export assumed from the 4TU publication (CC BY 4.0), to be confirmed by WUR. Access policies are not modelled.",
-  "catalogExport": "catalog-exports/fair2grow.ttl",
+  "catalogExport": "catalog-export.ttl",
   "metadataLanguage": "en",
   "catalogProfiles": [
     {
@@ -11,7 +11,7 @@
         "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_shapes.ttl",
         "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_range.ttl",
         "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_deprecateduris.ttl",
-        "catalog-profiles/fair2grow/vocabulary-subset.ttl"
+        "vocabulary-subset.ttl"
       ],
       "dataStandardPath": [
         "http://purl.org/dc/terms/conformsTo"
@@ -245,7 +245,7 @@
           ]
         }
       },
-      "contentFile": "content/fair2grow/wur-agc4-reference-306.json"
+      "contentFile": "content/wur-agc4-reference-306.json"
     },
     {
       "assetId": "wur-agc4-4tu",
@@ -342,7 +342,7 @@
           ]
         }
       },
-      "contentFile": "content/fair2grow/wur-agc4-4tu.json"
+      "contentFile": "content/wur-agc4-4tu.json"
     },
     {
       "assetId": "tno-greenhouse-climate-model-input",
@@ -425,7 +425,7 @@
           ]
         }
       },
-      "contentFile": "content/fair2grow/tno-greenhouse-climate-model-input.json"
+      "contentFile": "content/tno-greenhouse-climate-model-input.json"
     }
   ]
 }

@@ -32,6 +32,7 @@ services:
       - EXTRA_SCENARIOS_DIR=/extra-scenarios
     volumes:
       - backend-data:/data
+      - ./scenarios:/scenarios:ro
       # A folder with more scenarios. Without one, this is an empty volume.
       - ${EXTRA_SCENARIOS_DIR:-extra-scenarios}:/extra-scenarios:ro
     depends_on:

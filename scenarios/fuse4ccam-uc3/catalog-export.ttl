@@ -1,6 +1,6 @@
 # Vocabulary Hub contents for the fuse4ccam-uc3 scenario.
 #
-# Same shape as catalog-exports/fuse4ccam.ttl, which follows Semantic
+# Same shape as fuse4ccam/catalog-export.ttl, which follows Semantic
 # Treehouse's catalogue export v2. Holds the data standards the UC3
 # distributions conform to, and the C-ITS code lists that SPATEM uses.
 # No alignments: the scenario is about finding C-ITS and traffic data,

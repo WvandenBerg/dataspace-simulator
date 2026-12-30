@@ -317,7 +317,7 @@ Relevant environment variables:
 - `FUSEKI_USERNAME`
 - `FUSEKI_PASSWORD`
 - `VALIDATOR_URL`
-- `EXTRA_SCENARIOS_DIR`: a folder with more scenarios (see `README.md`). In `.env` it is the folder
+- `EXTRA_SCENARIOS_DIR`: a folder with more scenarios (see `scenarios/README.md`). In `.env` it is the folder
   on your machine; the container sees it as `/extra-scenarios`.
 - `AUTO_ACCEPT_NEGOTIATIONS`
 

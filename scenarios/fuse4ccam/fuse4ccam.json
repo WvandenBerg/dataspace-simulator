@@ -2,7 +2,7 @@
     "id": "fuse4ccam",
     "name": "FUSE4CCAM",
     "description": "Nine CCAM data providers from the FUSE4CCAM pilot sites, describing their datasets in mobilityDCAT-AP 3.0.0 (draft). Each distribution declares the data standard its payload follows, and points at the Vocabulary Hub for the schema. Partners, sites, use cases and controlled-vocabulary terms are real; most CCAM data standards are missing from the mobility-data-standard vocabulary, so they are given as 'other' with a description. One record is deliberately broken.",
-    "catalogExport": "catalog-exports/fuse4ccam.ttl",
+    "catalogExport": "catalog-export.ttl",
     "metadataLanguage": "en",
     "catalogProfiles": [{
         "profileId": "urn:vocabhub:profile:mobilitydcat-ap-3.0.0",
@@ -17,7 +17,7 @@
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_shapes.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_range.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_deprecateduris.ttl",
-            "catalog-profiles/mobilitydcat-ap-3.0.0/vocabulary-subset.ttl"
+            "vocabulary-subset.ttl"
         ],
         "dataStandardPath": [
             "http://www.w3.org/ns/dcat#distribution",
@@ -202,7 +202,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/tno-resim-scenarios.json"
+            "contentFile": "content/tno-resim-scenarios.json"
         },
         {
             "assetId": "tno-waymo-motion-subset",
@@ -247,7 +247,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/tno-waymo-motion-subset.json"
+            "contentFile": "content/tno-waymo-motion-subset.json"
         },
         {
             "assetId": "cefriel-nuscenes-milan",
@@ -294,7 +294,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/cefriel-nuscenes-milan.json"
+            "contentFile": "content/cefriel-nuscenes-milan.json"
         },
         {
             "assetId": "idiada-scenario-catalogue",
@@ -339,7 +339,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/idiada-scenario-catalogue.json"
+            "contentFile": "content/idiada-scenario-catalogue.json"
         },
         {
             "assetId": "vicomtech-openlabel-basque",
@@ -386,7 +386,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/vicomtech-openlabel-basque.json"
+            "contentFile": "content/vicomtech-openlabel-basque.json"
         },
         {
             "assetId": "chalmers-kitti-safety",
@@ -432,7 +432,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/chalmers-kitti-safety.json"
+            "contentFile": "content/chalmers-kitti-safety.json"
         },
         {
             "assetId": "avl-odd-motorway",
@@ -479,7 +479,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/avl-odd-motorway.json"
+            "contentFile": "content/avl-odd-motorway.json"
         },
         {
             "assetId": "hamburg-hdmap-tavf",
@@ -527,7 +527,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/hamburg-hdmap-tavf.json"
+            "contentFile": "content/hamburg-hdmap-tavf.json"
         },
         {
             "assetId": "helmond-spatmap-ditm",
@@ -575,7 +575,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/helmond-spatmap-ditm.json"
+            "contentFile": "content/helmond-spatmap-ditm.json"
         },
         {
             "assetId": "eonax-cdg-shuttle-fot",
@@ -621,7 +621,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/eonax-cdg-shuttle-fot.json"
+            "contentFile": "content/eonax-cdg-shuttle-fot.json"
         },
         {
             "assetId": "helmond-fcd-mixed-traffic",
@@ -660,7 +660,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam/helmond-fcd-mixed-traffic.json"
+            "contentFile": "content/helmond-fcd-mixed-traffic.json"
         }
     ]
 }

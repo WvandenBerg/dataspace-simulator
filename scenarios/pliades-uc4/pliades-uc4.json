@@ -2,7 +2,7 @@
     "id": "pliades-uc4",
     "name": "PLIADES UC4: smart-vehicle data for ADAS/AD",
     "description": "Use case 4 of PLIADES: partners share recordings from their automated vehicles and from traffic infrastructure, so that others can train and test ADAS/AD functions. Participants, their roles and the formats they use come from the UC4 demonstrator material and requirements questionnaire. The Leganés recordings and CERTH's GPS measurements data model come from CERTH's catalogue sample and the PLIADES Vocabulary Hub. Everything else is made up for this simulation, including the other datasets, periods, access terms and alignment coverage. Entries are described in mobilityDCAT-AP 3.0.0 (draft), and each distribution points at its data standard in the Vocabulary Hub.",
-    "catalogExport": "catalog-exports/pliades-uc4.ttl",
+    "catalogExport": "catalog-export.ttl",
     "metadataLanguage": "en",
     "catalogProfiles": [{
         "profileId": "urn:vocabhub:profile:mobilitydcat-ap-3.0.0",
@@ -17,7 +17,7 @@
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_shapes.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_range.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_deprecateduris.ttl",
-            "catalog-profiles/mobilitydcat-ap-3.0.0/vocabulary-subset-pliades-uc4.ttl"
+            "vocabulary-subset.ttl"
         ],
         "dataStandardPath": [
             "http://www.w3.org/ns/dcat#distribution",
@@ -190,7 +190,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/uc3m-ros2-leganes.json"
+            "contentFile": "content/uc3m-ros2-leganes.json"
         },
         {
             "assetId": "certh-gnss-leganes",
@@ -239,7 +239,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/certh-gnss-leganes.json"
+            "contentFile": "content/certh-gnss-leganes.json"
         },
         {
             "assetId": "certh-camera-lidar-leganes",
@@ -291,7 +291,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/certh-camera-lidar-leganes.json"
+            "contentFile": "content/certh-camera-lidar-leganes.json"
         },
         {
             "assetId": "vicomtech-gnss-nmea",
@@ -338,7 +338,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/vicomtech-gnss-nmea.json"
+            "contentFile": "content/vicomtech-gnss-nmea.json"
         },
         {
             "assetId": "vicomtech-openlabel",
@@ -384,7 +384,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/vicomtech-openlabel.json"
+            "contentFile": "content/vicomtech-openlabel.json"
         },
         {
             "assetId": "bccam-gnss-nmea",
@@ -431,7 +431,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/bccam-gnss-nmea.json"
+            "contentFile": "content/bccam-gnss-nmea.json"
         },
         {
             "assetId": "ctu-pt-positions-prague",
@@ -479,7 +479,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/ctu-pt-positions-prague.json"
+            "contentFile": "content/ctu-pt-positions-prague.json"
         },
         {
             "assetId": "ctu-traffic-detections-prague",
@@ -525,7 +525,7 @@
                     ]
                 }
             },
-            "contentFile": "content/pliades-uc4/ctu-traffic-detections-prague.json"
+            "contentFile": "content/ctu-traffic-detections-prague.json"
         }
     ]
 }

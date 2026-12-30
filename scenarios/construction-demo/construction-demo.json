@@ -70,7 +70,7 @@
                     "Germany"
                 ]
             },
-            "contentFile": "content/construction-demo/cpp-cp-291.json"
+            "contentFile": "content/cpp-cp-291.json"
         },
         {
             "assetId": "cpp-cp-317",
@@ -86,7 +86,7 @@
                     "Germany"
                 ]
             },
-            "contentFile": "content/construction-demo/cpp-cp-317.json"
+            "contentFile": "content/cpp-cp-317.json"
         },
         {
             "assetId": "cpp-cp-442",
@@ -102,7 +102,7 @@
                     "Germany"
                 ]
             },
-            "contentFile": "content/construction-demo/cpp-cp-442.json"
+            "contentFile": "content/cpp-cp-442.json"
         },
         {
             "assetId": "bmp-bim-bridge-a12",
@@ -118,7 +118,7 @@
                     "Germany"
                 ]
             },
-            "contentFile": "content/construction-demo/bmp-bim-bridge-a12.json"
+            "contentFile": "content/bmp-bim-bridge-a12.json"
         },
         {
             "assetId": "swc-steel-cert-884",
@@ -134,7 +134,7 @@
                     "Germany"
                 ]
             },
-            "contentFile": "content/construction-demo/swc-steel-cert-884.json"
+            "contentFile": "content/swc-steel-cert-884.json"
         }
     ]
 }

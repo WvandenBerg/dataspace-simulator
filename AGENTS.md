@@ -112,8 +112,8 @@ the shared `sys-*` policies (#74). With `requireValid`, the candidate is validat
 in a scratch graph `urn:graph:validation:<uuid>` that is dropped afterwards; catalog and
 search never read those graphs.
 
-**Scenario files come from two places.** `scenarios.js` reads `backend/scenarios/*.json` from the
-image and `*/*.json` from `EXTRA_SCENARIOS_DIR`. Resolve a file a scenario names with
+**Scenario files come from two places.** `scenarios.js` reads `*/*.json` from `scenarios/`
+and from `EXTRA_SCENARIOS_DIR`, both mounted into `sim-backend`. Resolve a file a scenario names with
 `scenarioFile(scenario, path)`, which looks in the scenario's own folder first. Unknown keys must
 stay allowed: scenario files from outside hold settings for other programs.
 

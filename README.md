@@ -198,92 +198,9 @@ the entries point at, such as the profile a distribution conforms to.
 
 ## Scenarios
 
-A scenario in `backend/scenarios/` populates a new dataspace with participants and entries.
-The dataspace remembers its scenario and can be reset to it.
-Besides those it can declare:
-- `catalogProfiles`: profiles it installs in the hub. The first becomes the catalog's
-  profile in a dataspace that has not chosen one. Each has its files, and optionally the
-  data-standard field (`dataStandardPath`).
-- `metadataLanguage`: the language tag the title, description and other free text of
-  entries are written in, e.g. `en`.
-- `catalogExport`: a Semantic Treehouse catalogue export with profiles and alignments.
-
-Entries can give their metadata as a record (`dcatFields.record`), with CURIEs as keys.
-
-An entry's content lives in its own file, named by `contentFile` relative to the scenario file's
-folder; the built-in scenarios keep theirs in `content/<scenario id>/<asset id>.json`.
-The file is stored as text exactly as written, so any text format works; binary files do
-not. Inline `content` still works too: a JSON value, stored with two-space indentation. Since
-the backend reads scenarios when it starts and the image contains them, rebuild `sim-backend`
-after editing a content file, then reset the dataspace to its scenario to see the change.
-
-### Scenarios outside this repository
-
-Set `EXTRA_SCENARIOS_DIR` in `.env` to a folder with scenarios of your own, as an absolute path or
-one that starts with `./` or `../`. They appear next to the built-in ones. Give each scenario, or
-each group that shares files, a subfolder:
-
-```text
-my-scenarios/
-  harbour/
-    harbour.json         every .json file directly in a subfolder is a scenario
-    content/orders.json  named as "contentFile": "content/orders.json"
-```
-
-Paths in a scenario file are relative to its own folder. What is not there is looked up in
-`backend/scenarios/`, so a scenario can use a profile that ships with the simulator, such as
-`catalog-profiles/simulator-default/simulator-default_shacl.ttl`. Keys the simulator does not know
-are ignored, so a scenario file can also hold settings for other programs.
-
-A scenario that is not valid, or has an id that is already in use, stops the backend from starting;
-`docker compose logs sim-backend` says what is wrong. After a change, run
-`docker compose restart sim-backend` and reset the dataspace to its scenario. After changing
-`EXTRA_SCENARIOS_DIR` itself, run `docker compose up -d`.
-
-### Built-in scenarios
-
-FUSE4CCAM describes its entries in mobilityDCAT-AP 3.0.0 (draft), and also ships 1.1.0. The
-3.0.0 profile's `vocabulary-subset.ttl` holds the code-list concepts its entries use. It is
-generated, so regenerate it after changing the entries:
-
-```bash
-DIR=backend/scenarios/catalog-profiles/mobilitydcat-ap-3.0.0
-IMG=$(docker compose config --images | grep shacl-validator)
-docker run --rm -v "$PWD":/w --entrypoint sh $IMG -c \
-  "cd /app && poetry run python /w/scripts/vocabulary-subset.py /w/backend/scenarios/fuse4ccam.json /w/$DIR/*shapes.ttl /w/$DIR/*range*.ttl" \
-  > $DIR/vocabulary-subset.ttl
-```
-
-FUSE4CCAM UC3 (`fuse4ccam-uc3`) covers traffic management at the Helmond and Hamburg pilot
-sites with the same profile, and has its own subset, `vocabulary-subset-fuse4ccam-uc3.ttl`.
-Regenerate it the same way, from `fuse4ccam-uc3.json`.
-
-The DigiLab scenario shows the same discovery outside mobility. Its records follow DCAT-AP
-3.0.1 and name their data standard in `dct:conformsTo`. Switch its hub on and search for OGC
-SensorThings data: with alignments, the search also returns lab, tower, air quality and flux
-datasets, each saying which alignment reached it. The raw logger stream stays out, because
-alignments are never chained.
-
-FAIR2Grow (`fair2grow`) is the bottom-up case of DigiLab TK. WUR publishes the logical model
-of its greenhouse data in Semantic Treehouse, and its record names that model in the dataset's
-`dct:conformsTo`. The distribution's `dct:conformsTo` names the Frictionless binding: how the
-CSV export packages that model. The hub holds a real STH catalogue export, with that model, a model derived
-from SAREF4AGRI and SOSA, and the alignments between them. Only their coverage is hand-written.
-Switch its hub on, browse as NLR and search for data conforming to "FAIR2Grow on SAREF4AGRI".
-Without alignments, only TNO's illustrative dataset matches. With alignments, WUR's export
-joins at 78% coverage. The 4TU publication of the same experiment never appears, because its
-record names no data standard. The scenario's subset is `catalog-profiles/fair2grow/vocabulary-subset.ttl`,
-generated from `fair2grow.json`.
-
-PLIADES UC4 (`pliades-uc4`) is about finding vehicle data in the shape a consumer can use. It
-uses mobilityDCAT-AP 3.0.0 with its own subset, `vocabulary-subset-pliades-uc4.ttl`, generated
-from `pliades-uc4.json`. Switch its hub on, browse as AVL and search for data conforming to
-"[ROS 2 profile] GNSS Fix". Without alignments only UC3M's ROS 2 recordings match. With
-alignments, CERTH's GNSS fixes join at 95% coverage, and the NMEA logs of Vicomtech and
-BasqueCCAM at 60%. Prague's public transport positions reach only 25%, so they appear only once
-the threshold drops below its default of 50%. The 95% says that CERTH's own data model is the
-ROS 2 NavSatFix message under another name. Its CSV was in fact extracted from the same UC3M
-recordings.
+A scenario fills a new dataspace with participants and entries. The built-in ones are in
+`scenarios/`; its [README](scenarios/README.md) describes them, and how to write your own or load
+them from another folder.
 
 ## Semantic implementation details
 
@@ -349,11 +266,11 @@ dataspace-simulator/
     catalogprofiles.js   Catalog profile files and the fields their shapes define
     validator.js         Checks a catalog against its profile with the SHACL validator
     scenarios.js         Scenario loading
-    scenarios/           Scenario presets, with catalog-exports/, catalog-profiles/ and content/
   frontend/
     src/
       components/        visualization and interaction components
       pages/             application pages
+  scenarios/             The scenarios, a folder each, and the catalog profiles they share
   demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
   scripts/               Makes a profile's vocabulary file
   docker-compose.yml
@@ -379,6 +296,7 @@ interaction-centered evaluation.
 
 ## Related documentation
 
+- `scenarios/README.md` for the scenarios and how to make one
 - `DOCUMENTATION.md` for the technical design, the API and how alignments work
 
 Earlier versions also held an agent service, a gateway for agent clients and the FPSL scenarios. The

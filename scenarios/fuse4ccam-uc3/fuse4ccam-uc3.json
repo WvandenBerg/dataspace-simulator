@@ -2,7 +2,7 @@
     "id": "fuse4ccam-uc3",
     "name": "FUSE4CCAM UC3: microscopic traffic management",
     "description": "Use case 3 of FUSE4CCAM: federated real-time traffic data from the Helmond and Hamburg pilot sites, feeding digital twins and traffic management. Only the participants and their link to UC3 come from the proposal: task T7.4 (DLR, AKKODIS, Monotch, TNO, Yunex), the pilot sites Helmond and Hamburg, and NDW as partner in the Helmond DITM data space. Everything else is made up for this simulation, including which datasets each party publishes, locations, formats, sizes and access terms; WP7 has not started. Entries are described in mobilityDCAT-AP 3.0.0 (draft), and each distribution points at its data standard in the Vocabulary Hub.",
-    "catalogExport": "catalog-exports/fuse4ccam-uc3.ttl",
+    "catalogExport": "catalog-export.ttl",
     "metadataLanguage": "en",
     "catalogProfiles": [{
         "profileId": "urn:vocabhub:profile:mobilitydcat-ap-3.0.0",
@@ -17,7 +17,7 @@
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_shapes.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_range.ttl",
             "catalog-profiles/mobilitydcat-ap-3.0.0/dcat-ap_3.0.1_deprecateduris.ttl",
-            "catalog-profiles/mobilitydcat-ap-3.0.0/vocabulary-subset-fuse4ccam-uc3.ttl"
+            "vocabulary-subset.ttl"
         ],
         "dataStandardPath": [
             "http://www.w3.org/ns/dcat#distribution",
@@ -194,7 +194,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/monotch-spat-map-helmond.json"
+            "contentFile": "content/monotch-spat-map-helmond.json"
         },
         {
             "assetId": "monotch-srem-ssem-helmond",
@@ -241,7 +241,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/monotch-srem-ssem-helmond.json"
+            "contentFile": "content/monotch-srem-ssem-helmond.json"
         },
         {
             "assetId": "monotch-cam-helmond",
@@ -288,7 +288,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/monotch-cam-helmond.json"
+            "contentFile": "content/monotch-cam-helmond.json"
         },
         {
             "assetId": "monotch-denm-nl",
@@ -335,7 +335,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/monotch-denm-nl.json"
+            "contentFile": "content/monotch-denm-nl.json"
         },
         {
             "assetId": "helmond-detectors",
@@ -382,7 +382,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/helmond-detectors.json"
+            "contentFile": "content/helmond-detectors.json"
         },
         {
             "assetId": "ndw-speed-flow",
@@ -428,7 +428,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/ndw-speed-flow.json"
+            "contentFile": "content/ndw-speed-flow.json"
         },
         {
             "assetId": "ndw-srti",
@@ -474,7 +474,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/ndw-srti.json"
+            "contentFile": "content/ndw-srti.json"
         },
         {
             "assetId": "hamburg-signal-forecasts",
@@ -522,7 +522,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/hamburg-signal-forecasts.json"
+            "contentFile": "content/hamburg-signal-forecasts.json"
         },
         {
             "assetId": "hamburg-traffic-counts",
@@ -568,7 +568,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/hamburg-traffic-counts.json"
+            "contentFile": "content/hamburg-traffic-counts.json"
         },
         {
             "assetId": "yunex-signal-plans-hamburg",
@@ -613,7 +613,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/yunex-signal-plans-hamburg.json"
+            "contentFile": "content/yunex-signal-plans-hamburg.json"
         },
         {
             "assetId": "dlr-trajectories-hamburg",
@@ -660,7 +660,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/dlr-trajectories-hamburg.json"
+            "contentFile": "content/dlr-trajectories-hamburg.json"
         },
         {
             "assetId": "tno-microsim-helmond",
@@ -706,7 +706,7 @@
                     ]
                 }
             },
-            "contentFile": "content/fuse4ccam-uc3/tno-microsim-helmond.json"
+            "contentFile": "content/tno-microsim-helmond.json"
         }
     ]
 }
