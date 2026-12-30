@@ -369,7 +369,7 @@ _:r-align-fluxnet
 
 # The no-chaining control. TOA5 reaches FLUXNET and FLUXNET reaches
 # SensorThings, but the raw logger stream must not be offered to someone
-# searching for SensorThings. US-6 is single hop.
+# searching for SensorThings. The search is single hop.
 
 <urn:vocabhub:alignment:toa5-to-fluxnet2015>
     a pmap:ProfileAlignment, prof:Profile, adms:Asset ;

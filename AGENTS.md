@@ -2,7 +2,7 @@
 
 ## 1) What this project is
 
-A standalone, local dataspace simulator for research and teaching. Six containers:
+A standalone, local dataspace simulator for research and teaching. Four containers:
 
 | Service | Role | Host port |
 |---|---|---|
@@ -10,25 +10,22 @@ A standalone, local dataspace simulator for research and teaching. Six container
 | `sim-backend` | Node/Express API, policy engine, state machine, SQLite | 4001 |
 | `sim-fuseki` | Apache Jena Fuseki, RDF/DCAT store queried with SPARQL | 4030 |
 | `sim-validator` | Semantic Treehouse's SHACL validator (pyshacl), published image | 4040 |
-| `sim-agent` | Python (FastAPI) service that runs a participant with an LLM | 4050 |
-| `sim-gateway` | Python (FastMCP) MCP endpoint for agent clients, as one participant | 4060 |
 
 The semantic layer is real: metadata genuinely becomes RDF, is stored in named graphs
 partitioned by publisher and dataspace, and is queried with SPARQL. It is not mocked.
 
 Start with `docker compose up -d --build`. See `README.md` and `DOCUMENTATION.md`.
 
+Other programs act as participants through the backend's API. They rely on `/api/health`,
+`/api/scenarios`, `/api/dataspaces`, `/api/nodes`, `/api/catalog`, `/api/assets`,
+`/api/dataspaces/<id>/catalog-model`, `/api/vocabhub/profiles` and `/api/semantic/search`: do not
+change their requests or answers without saying so in the pull request.
+
 ## 2) Read these first
 
 - `TEST-LOG.md` — verified defects, with evidence. **Check before "fixing" anything**; the
   cause is often not where the symptom appears.
-- `USER-STORIES.md` — what the simulator should do, including the Vocabulary Hub alignment
-  extension (US-6) that the project is building toward.
-- `docs/architecture.md` — how AI agents act as participants (MCP gateway, agent clients,
-  Semantic Treehouse) and why. Read it before working on `agent/` or agent issues.
-- `.github/skills/scenario-run/` — the skill for running a scenario with OpenCode agents and
-  STH: setting it up, watching it, exporting and resetting it. Use it when a user asks for a
-  run.
+- `DOCUMENTATION.md`, *Alignments in the Vocabulary Hub* — the rules the search along alignments follows.
 
 ## 3) Project provenance — this matters
 
@@ -109,21 +106,16 @@ new profiles, and a dataspace that never chose one gets the first, so old entrie
 checked against a new profile. Reset the dataspace to its scenario, from its menu in the
 sidebar, to see a scenario as it now is.
 
-**Agent-published assets have their own policy.** `POST /api/assets` with `policy` creates
+**Assets published through the API can have their own policy.** `POST /api/assets` with `policy` creates
 `asset:<id>` for that asset alone, deleted with it. The UI's Publish dialog still writes
 the shared `sys-*` policies (TEST-LOG T-09). With `requireValid`, the candidate is validated
 in a scratch graph `urn:graph:validation:<uuid>` that is dropped afterwards; catalog and
 search never read those graphs.
 
-**The agent's run lives only in `sim-agent`'s memory.** Restarting or rebuilding `sim-agent`
-ends it, and nothing resumes it. The backend stops it, through `stopAgentRun`, before a reset
-or delete clears its dataspace. A new path that clears a dataspace must do the same, or the
-agent keeps acting on data that is gone.
-
-**`secrets/` belongs to `sim-gateway` alone.** It holds the participants file, with each
-participant's Semantic Treehouse token. Only `sim-gateway` mounts it. Never mount it
-elsewhere, serve it, or move it into a scenario: an agent that can read it can act as any
-participant in STH. Agent clients get only their own gateway token, from `~/.secrets`.
+**Scenario files come from two places.** `scenarios.js` reads `backend/scenarios/*.json` from the
+image and `*/*.json` from `EXTRA_SCENARIOS_DIR`. Resolve a file a scenario names with
+`scenarioFile(scenario, path)`, which looks in the scenario's own folder first. Unknown keys must
+stay allowed: scenario files from outside hold settings for other programs.
 
 ## 5) Conventions
 
@@ -136,19 +128,14 @@ Code style, commits, branches, issues and pull requests are defined in
 ```bash
 cd frontend && npx eslint src        # 59 problems is the known baseline — do not add to it
 cd frontend && npx vite build        # must succeed
-cd agent && uv run ruff check && uv run ruff format --check
-cd agent && uv run pytest            # the gateway pipeline's data boundary
 ```
 
 The backend's dependencies only exist in its Docker image, so check backend changes there
 or against the running stack.
 
-Apart from those few tests there is no test suite. Verify behaviour against the running stack:
+There is no test suite. Verify behaviour against the running stack:
 
 ```bash
-curl -s localhost:4050/health                       # 503 unless the LLM and backend answer
-curl -s localhost:4050/run                          # the agent's run, see DOCUMENTATION.md
-curl -s localhost:4060/health                       # the gateway: participants, backend, sth
 curl -s localhost:4001/api/health
 curl -s "localhost:4001/api/catalog?consumerNodeId=<id>"
 curl -s -X POST localhost:4001/api/semantic/search \

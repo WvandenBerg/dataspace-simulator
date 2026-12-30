@@ -152,6 +152,6 @@ What happens technically:
 
 ## 10) Where to read more
 
-- Overview: `simulator/README.md`
-- Presentation narrative: `simulator/PRESENTATION.md`
-- Technical details: `simulator/DOCUMENTATION.md`
+- Overview: `README.md`
+- Presentation narrative: `PRESENTATION.md`
+- Technical details: `DOCUMENTATION.md`

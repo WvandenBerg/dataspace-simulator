@@ -497,7 +497,7 @@ _:r-align-osc
 
 # The no-chaining control. nuScenes aligns to OpenLABEL, so a naive
 # implementation would offer the Waymo dataset to someone searching for
-# OpenLABEL. US-6 is single hop: it must not appear, and coverage does not
+# OpenLABEL. The search is single hop: it must not appear, and coverage does not
 # compose anyway.
 
 <urn:vocabhub:alignment:waymo-to-nuscenes>

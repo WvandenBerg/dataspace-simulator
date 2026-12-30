@@ -228,8 +228,8 @@ Future work:
 
 Before presenting:
 - `docker compose up -d --build`
-- verify UI at `http://localhost:3000`
-- verify Fuseki at `http://localhost:3030`
+- verify UI at `http://localhost:4000`
+- verify Fuseki at `http://localhost:4030`
 - create at least 2 participants with different claims
 - publish at least 2 assets with different DCAT fields and policies
 - test one allowed and one denied negotiation case
