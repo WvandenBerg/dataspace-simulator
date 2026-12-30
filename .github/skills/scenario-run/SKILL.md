@@ -46,6 +46,7 @@ templates: write them with the user first, after the FPSL ones.
 | Automations, sessions | `python3 scripts/agent-run.py status <run>` |
 | Stop | `python3 scripts/agent-run.py stop <run>` (pauses; `--delete` deletes) |
 | Save the run | `python3 scripts/agent-run.py export <run>` |
+| Replay its STH for others | `scripts/sth-replay.py`, see `sth-replay/README.md` |
 | Participant tokens | `scripts/gateway-participant.py`: **the user** runs it |
 
 `sth-project.py` logs in to a *local dev* STH as `admin` through its dev login; it does not
@@ -176,6 +177,8 @@ When the user says the run is done:
    transcript, the folders' `AGENTS.md` and `opencode.jsonc`, and the gateway's calls in the
    dataspace, in `.local/runs/<run>/`. Show the user its `README.md`. `.local/` is not
    committed; zip it to share.
+4. If others should browse the run's STH project as it was during the run, offer a replay:
+   `sth-replay/README.md`. It needs the project as the run left it, so make it before phase 7.
 
 ## Phase 7: reset
 
@@ -183,8 +186,8 @@ Ask which parts the user wants, and confirm each:
 
 1. **Automations**: `agent-run.py stop <run> --delete`, so a later run's issues never wake
    an old session. Export first if that is still wanted.
-2. **STH project**: `sth-project.py clean <project>`, show the list, and on yes run it with
-   `--yes`. Then `seed` again if the next run uses the same project. A fresh project for the
+2. **STH project**: if a replay is wanted and not made yet (phase 6), make it first. Then
+   `sth-project.py clean <project>`, show the list, and on yes run it with `--yes`. Then `seed` again if the next run uses the same project. A fresh project for the
    next run leaves this one as it is.
 3. **Dataspace**: `curl -s -X POST localhost:4001/api/dataspaces/<id>/reset`, or delete it
    with `curl -s -X DELETE localhost:4001/api/dataspaces/<id>`.

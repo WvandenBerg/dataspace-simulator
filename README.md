@@ -412,7 +412,9 @@ simulator/
       pages/             application pages
   demo-files/            Files to upload during a demo, e.g. the CCAM-DCAT-AP draft
   scripts/               A profile's vocabulary file; gateway and STH access for a participant;
-                         an STH project for a run (sth-project.py); a run's agents (agent-run.py)
+                         an STH project for a run (sth-project.py); a run's agents (agent-run.py);
+                         a run's STH as a replay (sth-replay.py)
+  sth-replay/            Read-only replay of a run's STH project with a timeline, for Cloud Run
   secrets/               Gateway participants and tokens, gitignored, mounted into sim-gateway
   docker-compose.yml
   README.md
