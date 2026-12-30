@@ -57,8 +57,7 @@ The issue number comes first so branches complete by number (`git switch 12<TAB>
 - Description: two to four lowercase words, hyphen separated, naming the outcome
   (`feat/dataspace-management`, `fix/edit-keeps-distributions`).
 - When the work implements an issue, prefix its number: `12-feat/metadata-validator`. Without
-  an issue, omit the prefix (`feat/metadata-validator`). No issues exist on GitHub yet, so no
-  branch has a prefix so far.
+  an issue, omit the prefix (`feat/metadata-validator`).
 - Branch from `main`, keep branches short-lived, delete after merge.
 - Agents must not commit directly to `main`; they work on a branch.
 
@@ -66,8 +65,7 @@ The issue number comes first so branches complete by number (`git switch 12<TAB>
 
 Issues live on GitHub, using the templates in `.github/ISSUE_TEMPLATE/` (`bug_report.md`,
 `feature_request.md`, merged in #5; they set the `bug` / `enhancement` label). Those files are
-the source of truth for the headings; do not duplicate them here. The older drafts in `issues/`
-use the same headings and are still to be filed.
+the source of truth for the headings; do not duplicate them here.
 
 **Title:** imperative or descriptive, sentence case, no type prefix. Name the problem or the
 capability, not the solution.
@@ -86,7 +84,7 @@ solution design, relevant documentation.
 
 Rules for both:
 - **Verify before filing.** Reproduce against the running stack and say so; include the
-  `curl` or query that shows it. Check `TEST-LOG.md` first.
+  `curl` or query that shows it. Check the open issues first.
 - **Evidence over assertion.** Quote output, name files and endpoints. An agent must be able to
   act on the issue without asking.
 - **Say where it belongs.** If the cause is upstream (validator, a third-party profile), file it
@@ -118,8 +116,7 @@ Trade-offs, known traps touched (see AGENTS.md), anything intentionally left out
 ```
 
 - **Before opening:** the checks in `AGENTS.md` section 6 pass; related docs (`README.md`,
-  `DOCUMENTATION.md`, `AGENTS.md`) are updated in the same PR; if a defect was fixed, `TEST-LOG.md`
-  reflects it.
+  `DOCUMENTATION.md`, `AGENTS.md`) are updated in the same PR.
 - **Agent-authored PRs** must say so in the description and must state which verification was
   actually run versus inferred.
 - Link the issue with `Closes #n` so it closes on merge.

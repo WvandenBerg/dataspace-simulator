@@ -23,8 +23,8 @@ change their requests or answers without saying so in the pull request.
 
 ## 2) Read these first
 
-- `TEST-LOG.md` — verified defects, with evidence. **Check before "fixing" anything**; the
-  cause is often not where the symptom appears.
+- The open issues on GitHub — known defects, with their cause. **Check before "fixing" anything**;
+  the cause is often not where the symptom appears.
 - `DOCUMENTATION.md`, *Alignments in the Vocabulary Hub* — the rules the search along alignments follows.
 
 ## 3) Project provenance — this matters
@@ -45,7 +45,7 @@ Before assuming a field or endpoint is wired up, grep for an actual use. Several
 
 ## 4) Known traps
 
-These are verified, not suspected. Full evidence in `TEST-LOG.md`.
+These are verified, not suspected.
 
 **Startup work runs for minutes after every restart.** `reindexAllAssetsToSemantic()` and
 `vocabhub.refreshScenarioHubs()` rewrite every dataspace in Fuseki. Until they finish,
@@ -108,7 +108,7 @@ sidebar, to see a scenario as it now is.
 
 **Assets published through the API can have their own policy.** `POST /api/assets` with `policy` creates
 `asset:<id>` for that asset alone, deleted with it. The UI's Publish dialog still writes
-the shared `sys-*` policies (TEST-LOG T-09). With `requireValid`, the candidate is validated
+the shared `sys-*` policies (#74). With `requireValid`, the candidate is validated
 in a scratch graph `urn:graph:validation:<uuid>` that is dropped afterwards; catalog and
 search never read those graphs.
 
